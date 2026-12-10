@@ -21,7 +21,7 @@ shot mars_storm
 storm dust_storm off
 wait 60
 shot mars_after_storm
-server summon foundation:buggy 6.5 201 8.5 {Fuel:{Fluid:{id:"foundation:fuel",amount:1000}}}
+server summon foundation:buggy 6.5 201 8.5 {Fuel:{stacks:[{id:"foundation:fuel",amount:1000}]}}
 wait 20
 useentity foundation:buggy
 wait 10

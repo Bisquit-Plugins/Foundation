@@ -103,7 +103,7 @@ server fill 34 200 34 36 200 36 foundation:landing_pad
 wait 5
 server setblock 7 200 35 foundation:launch_controller[facing=east]{frequency:1,destinationFrequency:2,schedulingEnabled:1b,launchSelection:3,Energy:16000000}
 server setblock 37 200 35 foundation:launch_controller[facing=east]{frequency:2,destinationFrequency:1,Energy:16000000}
-server summon foundation:rocket 5.5 200.2 35.5 {Item:{id:"foundation:tier_1_cargo_rocket",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:2000}}}
+server summon foundation:rocket 5.5 200.2 35.5 {Item:{id:"foundation:tier_1_cargo_rocket",count:1},Fuel:{stacks:[{id:"foundation:fuel",amount:2000}]}}
 server tp @s 20.5 201 12.5 0 -12
 hud off
 wait 10

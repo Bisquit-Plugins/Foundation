@@ -17,19 +17,19 @@ close
 chat clear
 hud off
 server fill -19 201 -1 -17 201 1 foundation:landing_pad
-server summon foundation:rocket -17.5 201.1875 0.5 {Item:{id:"foundation:tier_1_cargo_rocket",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Rotation:[180f,0f]}
+server summon foundation:rocket -17.5 201.1875 0.5 {Item:{id:"foundation:tier_1_cargo_rocket",count:1},Fuel:{stacks:[{id:"foundation:fuel",amount:1000}]},Rotation:[180f,0f]}
 server fill -13 201 -1 -11 201 1 foundation:landing_pad
-server summon foundation:rocket -11.5 201.1875 0.5 {Item:{id:"foundation:tier_1_rocket",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Rotation:[180f,0f]}
+server summon foundation:rocket -11.5 201.1875 0.5 {Item:{id:"foundation:tier_1_rocket",count:1},Fuel:{stacks:[{id:"foundation:fuel",amount:1000}]},Rotation:[180f,0f]}
 server fill -7 201 -1 -5 201 1 foundation:landing_pad
-server summon foundation:rocket -5.5 201.1875 0.5 {Item:{id:"foundation:tier_2_rocket",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Rotation:[180f,0f]}
+server summon foundation:rocket -5.5 201.1875 0.5 {Item:{id:"foundation:tier_2_rocket",count:1},Fuel:{stacks:[{id:"foundation:fuel",amount:1000}]},Rotation:[180f,0f]}
 server fill -1 201 -1 1 201 1 foundation:landing_pad
-server summon foundation:rocket 0.5 201.1875 0.5 {Item:{id:"foundation:tier_3_rocket",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Rotation:[180f,0f]}
+server summon foundation:rocket 0.5 201.1875 0.5 {Item:{id:"foundation:tier_3_rocket",count:1},Fuel:{stacks:[{id:"foundation:fuel",amount:1000}]},Rotation:[180f,0f]}
 server fill 5 201 -1 7 201 1 foundation:landing_pad
-server summon foundation:rocket 6.5 201.1875 0.5 {Item:{id:"foundation:rocket_tier_4",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Rotation:[180f,0f]}
+server summon foundation:rocket 6.5 201.1875 0.5 {Item:{id:"foundation:rocket_tier_4",count:1},Fuel:{stacks:[{id:"foundation:fuel",amount:1000}]},Rotation:[180f,0f]}
 server fill 11 201 -2 15 201 2 foundation:advanced_landing_pad
-server summon foundation:rocket 13.5 201.1875 0.5 {Item:{id:"foundation:rocket_tier_5",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Rotation:[180f,0f]}
+server summon foundation:rocket 13.5 201.1875 0.5 {Item:{id:"foundation:rocket_tier_5",count:1},Fuel:{stacks:[{id:"foundation:fuel",amount:1000}]},Rotation:[180f,0f]}
 server fill 19 201 -2 23 201 2 foundation:advanced_landing_pad
-server summon foundation:rocket 21.5 201.1875 0.5 {Item:{id:"foundation:rocket_tier_6",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Rotation:[180f,0f]}
+server summon foundation:rocket 21.5 201.1875 0.5 {Item:{id:"foundation:rocket_tier_6",count:1},Fuel:{stacks:[{id:"foundation:fuel",amount:1000}]},Rotation:[180f,0f]}
 wait 30
 shot lineup_front
 server tp @s 1.5 201 33.5 180 -8
@@ -210,7 +210,7 @@ server kill @e[type=foundation:rocket]
 server tp @s 1.5 203 -20.5 0 0
 fly
 wait 5
-server summon foundation:rocket -17.5 201.1875 0.5 {Item:{id:"foundation:tier_1_cargo_rocket",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Rotation:[180f,0f],Phase:1,Countdown:50}
+server summon foundation:rocket -17.5 201.1875 0.5 {Item:{id:"foundation:tier_1_cargo_rocket",count:1},Fuel:{stacks:[{id:"foundation:fuel",amount:1000}]},Rotation:[180f,0f],Phase:1,Countdown:50}
 server tp @s -14.35 201.60 -6.50 24.2 3.8
 wait 25
 shot cargo_ignited
@@ -225,7 +225,7 @@ shot cargo_climb
 server kill @e[type=foundation:rocket]
 server fill -19 201 -1 -17 201 1 foundation:landing_pad
 wait 4
-server summon foundation:rocket -11.5 201.1875 0.5 {Item:{id:"foundation:tier_1_rocket",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Rotation:[180f,0f],Phase:1,Countdown:50}
+server summon foundation:rocket -11.5 201.1875 0.5 {Item:{id:"foundation:tier_1_rocket",count:1},Fuel:{stacks:[{id:"foundation:fuel",amount:1000}]},Rotation:[180f,0f],Phase:1,Countdown:50}
 server tp @s -8.35 201.60 -6.50 24.2 -0.6
 wait 25
 shot tier_1_ignited
@@ -240,7 +240,7 @@ shot tier_1_climb
 server kill @e[type=foundation:rocket]
 server fill -13 201 -1 -11 201 1 foundation:landing_pad
 wait 4
-server summon foundation:rocket -5.5 201.1875 0.5 {Item:{id:"foundation:tier_2_rocket",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Rotation:[180f,0f],Phase:1,Countdown:50}
+server summon foundation:rocket -5.5 201.1875 0.5 {Item:{id:"foundation:tier_2_rocket",count:1},Fuel:{stacks:[{id:"foundation:fuel",amount:1000}]},Rotation:[180f,0f],Phase:1,Countdown:50}
 server tp @s -1.15 201.60 -9.18 24.2 -6.8
 wait 25
 shot tier_2_ignited
@@ -255,7 +255,7 @@ shot tier_2_climb
 server kill @e[type=foundation:rocket]
 server fill -7 201 -1 -5 201 1 foundation:landing_pad
 wait 4
-server summon foundation:rocket 0.5 201.1875 0.5 {Item:{id:"foundation:tier_3_rocket",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Rotation:[180f,0f],Phase:1,Countdown:50}
+server summon foundation:rocket 0.5 201.1875 0.5 {Item:{id:"foundation:tier_3_rocket",count:1},Fuel:{stacks:[{id:"foundation:fuel",amount:1000}]},Rotation:[180f,0f],Phase:1,Countdown:50}
 server tp @s 5.01 201.60 -9.52 24.2 -7.2
 wait 25
 shot tier_3_ignited
@@ -270,7 +270,7 @@ shot tier_3_climb
 server kill @e[type=foundation:rocket]
 server fill -1 201 -1 1 201 1 foundation:landing_pad
 wait 4
-server summon foundation:rocket 6.5 201.1875 0.5 {Item:{id:"foundation:rocket_tier_4",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Rotation:[180f,0f],Phase:1,Countdown:50}
+server summon foundation:rocket 6.5 201.1875 0.5 {Item:{id:"foundation:rocket_tier_4",count:1},Fuel:{stacks:[{id:"foundation:fuel",amount:1000}]},Rotation:[180f,0f],Phase:1,Countdown:50}
 server tp @s 12.33 201.60 -12.46 24.2 -9.8
 wait 25
 shot tier_4_ignited
@@ -285,7 +285,7 @@ shot tier_4_climb
 server kill @e[type=foundation:rocket]
 server fill 5 201 -1 7 201 1 foundation:landing_pad
 wait 4
-server summon foundation:rocket 13.5 201.1875 0.5 {Item:{id:"foundation:rocket_tier_5",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Rotation:[180f,0f],Phase:1,Countdown:50}
+server summon foundation:rocket 13.5 201.1875 0.5 {Item:{id:"foundation:rocket_tier_5",count:1},Fuel:{stacks:[{id:"foundation:fuel",amount:1000}]},Rotation:[180f,0f],Phase:1,Countdown:50}
 server tp @s 19.48 201.60 -12.79 24.2 -10.0
 wait 25
 shot tier_5_ignited
@@ -300,7 +300,7 @@ shot tier_5_climb
 server kill @e[type=foundation:rocket]
 server fill 11 201 -2 15 201 2 foundation:advanced_landing_pad
 wait 4
-server summon foundation:rocket 21.5 201.1875 0.5 {Item:{id:"foundation:rocket_tier_6",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Rotation:[180f,0f],Phase:1,Countdown:50}
+server summon foundation:rocket 21.5 201.1875 0.5 {Item:{id:"foundation:rocket_tier_6",count:1},Fuel:{stacks:[{id:"foundation:fuel",amount:1000}]},Rotation:[180f,0f],Phase:1,Countdown:50}
 server tp @s 28.69 201.60 -15.49 24.2 -11.4
 wait 25
 shot tier_6_ignited
@@ -315,7 +315,7 @@ shot tier_6_climb
 server kill @e[type=foundation:rocket]
 server fill 19 201 -2 23 201 2 foundation:advanced_landing_pad
 wait 4
-server summon foundation:rocket -17.5 262 0.5 {Item:{id:"foundation:tier_1_cargo_rocket",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Rotation:[180f,0f],Phase:4,Destination:{Frequency:0,Dimension:"minecraft:overworld",Pad:-4947802324791L}}
+server summon foundation:rocket -17.5 262 0.5 {Item:{id:"foundation:tier_1_cargo_rocket",count:1},Fuel:{stacks:[{id:"foundation:fuel",amount:1000}]},Rotation:[180f,0f],Phase:4,Destination:{Frequency:0,Dimension:"minecraft:overworld",Pad:[I;-18,201,0]}}
 server tp @s -8.50 203.00 -11.50 36.9 -61.3
 wait 50
 shot cargo_landing_high
@@ -325,7 +325,7 @@ shot cargo_landing_low
 wait 140
 shot cargo_landed
 server kill @e[type=foundation:rocket]
-server summon foundation:rocket 13.5 262 0.5 {Item:{id:"foundation:rocket_tier_5",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Rotation:[180f,0f],Phase:4,Destination:{Frequency:0,Dimension:"minecraft:overworld",Pad:3573412790473L}}
+server summon foundation:rocket 13.5 262 0.5 {Item:{id:"foundation:rocket_tier_5",count:1},Fuel:{stacks:[{id:"foundation:fuel",amount:1000}]},Rotation:[180f,0f],Phase:4,Destination:{Frequency:0,Dimension:"minecraft:overworld",Pad:[I;13,201,0]}}
 server tp @s 22.50 203.00 -11.50 36.9 -61.3
 wait 50
 shot tier_5_landing_high
@@ -335,7 +335,7 @@ shot tier_5_landing_low
 wait 140
 shot tier_5_landed
 server kill @e[type=foundation:rocket]
-server summon foundation:rocket 21.5 262 0.5 {Item:{id:"foundation:rocket_tier_6",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Rotation:[180f,0f],Phase:4,Destination:{Frequency:0,Dimension:"minecraft:overworld",Pad:5772436046025L}}
+server summon foundation:rocket 21.5 262 0.5 {Item:{id:"foundation:rocket_tier_6",count:1},Fuel:{stacks:[{id:"foundation:fuel",amount:1000}]},Rotation:[180f,0f],Phase:4,Destination:{Frequency:0,Dimension:"minecraft:overworld",Pad:[I;21,201,0]}}
 server tp @s 30.50 203.00 -11.50 36.9 -61.3
 wait 50
 shot tier_6_landing_high

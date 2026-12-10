@@ -14,7 +14,7 @@ wait 20
 chat clear
 gear mask=foundation:oxygen_mask gear=foundation:oxygen_gear left_tank=foundation:heavy_oxygen_tank right_tank=foundation:heavy_oxygen_tank parachute=foundation:red_parachute
 schematics
-server summon foundation:rocket 0.5 1150 0.5 {Item:{id:"foundation:tier_1_rocket",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Phase:2}
+server summon foundation:rocket 0.5 1150 0.5 {Item:{id:"foundation:tier_1_rocket",count:1},Fuel:{stacks:[{id:"foundation:fuel",amount:1000}]},Phase:2}
 wait 5
 server ride @s mount @e[type=foundation:rocket,limit=1,sort=nearest]
 wait 200

@@ -26,11 +26,18 @@ def packed(x, y, z):
 
 
 def item(slot, name, count=1):
+    return (slot, f'{{id:"{name}",count:{count}}}')
+
+
+def cargo_item(slot, name, count=1):
     return f'{{Slot:{slot}b,id:"{name}",count:{count}}}'
 
 
 def machine_items(size, *stacks):
-    return f'Items:{{Size:{size},Items:[{",".join(stacks)}]}}'
+    slots = ['{}'] * size
+    for slot, entry in stacks:
+        slots[slot] = entry
+    return f'Items:{{stacks:[{",".join(slots)}]}}'
 
 
 def power_setup(base, end):
@@ -70,12 +77,12 @@ def setup():
     for x, name, capacity in [(46, 'oxygen_sealer', 10000), (50, 'oxygen_distributor', 6000)]:
         commands += [
             f'setblock {main+x} {y} {z+21} foundation:{name}',
-            f'data merge block {main+x} {y} {z+21} {{Energy:20000,Tank:{{Fluid:{{id:"foundation:oxygen",amount:{capacity}}}}},cooldown:1,radius:2.75f,{machine_items(3 if x == 46 else 2, item(0, "foundation:infinite_battery"), item(1, "foundation:infinite_oxygen"))}}}',
+            f'data merge block {main+x} {y} {z+21} {{Energy:20000,Tank:{{id:"foundation:oxygen",amount:{capacity}}},cooldown:1,radius:2.75f,{machine_items(3 if x == 46 else 2, item(0, "foundation:infinite_battery"), item(1, "foundation:infinite_oxygen"))}}}',
         ]
     commands += [
         f'fill {main+55} {y} {z+7} {main+57} {y} {z+9} foundation:landing_pad',
         f'fill {main+75} {y} {z+7} {main+77} {y} {z+9} foundation:landing_pad',
-        f'summon foundation:rocket {main+56.5} {y+0.35} {z+8.5} {{Tags:["persistence_rocket"],Item:{{id:"foundation:tier_1_cargo_rocket",count:1}},Fuel:{{Fluid:{{id:"foundation:fuel",amount:1371}}}},Items:[{item(2, "minecraft:diamond", 7)},{item(17, "minecraft:gold_ingot", 13)}],Destination:{{Frequency:2002,Dimension:"minecraft:overworld",Pad:{packed(main+76,y,z+8)}L}},RetainPad:1b}}',
+        f'summon foundation:rocket {main+56.5} {y+0.35} {z+8.5} {{Tags:["persistence_rocket"],Item:{{id:"foundation:tier_1_cargo_rocket",count:1}},Fuel:{{stacks:[{{id:"foundation:fuel",amount:1371}}]}},Items:[{cargo_item(2, "minecraft:diamond", 7)},{cargo_item(17, "minecraft:gold_ingot", 13)}],Destination:{{Frequency:2002,Dimension:"minecraft:overworld",Pad:[I;{main+76},{y},{z+8}]}},RetainPad:1b}}',
         f'setblock {main+54} {y} {z+8} foundation:cargo_loader',
         f'data merge block {main+54} {y} {z+8} {{Energy:10000,{machine_items(15, item(0, "foundation:infinite_battery"), item(1, "minecraft:iron_ingot", 64))}}}',
     ]
@@ -123,7 +130,7 @@ def snapshots(phase):
     for index in range(3):
         commands.append(block_read(f'pipe.buffer{index}', main+15+index, 12, 'Buffer.amount'))
     for prefix, x in [('sealer', 46), ('distributor', 50)]:
-        commands += [block_read(prefix+'.oxygen', main+x, 21, 'Tank.Fluid.amount'),
+        commands += [block_read(prefix+'.oxygen', main+x, 21, 'Tank.amount'),
                      block_read(prefix+'.energy', main+x, 21, 'Energy')]
     commands += [block_read('sealer.sealed', main+46, 21, 'sealed'),
                  block_read('distributor.radius', main+50, 21, 'radius'),
@@ -135,11 +142,11 @@ def snapshots(phase):
     for index, x in enumerate([14,18]):
         commands.append(block_read(f'beam.link{index}', main+x, 33, 'Target'))
     commands += [block_read('beam.source', main+13, 33, 'Energy'), block_read('beam.target', main+23, 33, 'Energy')]
-    commands.append(block_read('cargo.loader', main+54, 8, 'Items.Items[{Slot:1}].count'))
+    commands.append(block_read('cargo.loader', main+54, 8, 'Items.stacks[1].count'))
     for index, x in enumerate([58,78]):
         for field in ['OwnerName','frequency','destinationFrequency','frequencyValid','destinationValid','schedulingEnabled','padRemovalDisabled']:
             commands.append(block_read(f'controller{index}.{field}', main+x, 8, field))
-    for path in ['Fuel.Fluid.amount', 'Items', 'Destination', 'Item', 'RetainPad', 'UUID', 'Items[{id:"minecraft:iron_ingot"}].count']:
+    for path in ['Fuel.stacks[0].amount', 'Items', 'Destination', 'Item', 'RetainPad', 'UUID', 'Items[{id:"minecraft:iron_ingot"}].count']:
         command = f'data get entity @e[type=foundation:rocket,tag=persistence_rocket,limit=1] {path}'
         reads[command] = 'rocket.'+path
         commands.append(command)
@@ -233,7 +240,7 @@ for stage in [1,2,3]:
     check(stage, 'sealed room resumes', number('sealer.sealed') == 1 and 'PERSIST_ROOM_OK' in markers and number('sealer.oxygen') > 0)
     check(stage, 'distributor resumes', number('distributor.radius') > number('distributor.radius',before) and number('distributor.oxygen') > 0)
     check(stage, 'rocket keeps fuel, cargo, destination and pad', all(after.get('rocket.'+key) == before.get('rocket.'+key)
-          for key in ['Fuel.Fluid.amount','Destination','Item','RetainPad','UUID']) and number('rocket.Fuel.Fluid.amount') == 1371
+          for key in ['Fuel.stacks[0].amount','Destination','Item','RetainPad','UUID']) and number('rocket.Fuel.stacks[0].amount') == 1371
           and all(f'count: {count}, Slot: {slot}b, id: "minecraft:{name}"' in str(after.get('rocket.Items')) for count,slot,name in [(7,2,'diamond'),(13,17,'gold_ingot')])
           and 'PERSIST_PAD_OK' in markers)
     cargo_key = 'rocket.Items[{id:"minecraft:iron_ingot"}].count'
@@ -247,7 +254,7 @@ for stage in [1,2,3]:
     check(stage, 'linked beams resume transfer', number('beam.target') > number('beam.target',before) and all(after.get(f'beam.link{i}') == before.get(f'beam.link{i}') for i in range(2)))
     check(stage, 'terraformer keeps disabled options', number('terraformer.trees') == number('terraformer.grass') == 1)
     if previous:
-        stable = ['wire.items','reloaded_wire.items','rocket.Fuel.Fluid.amount','rocket.Destination','rocket.Item','rocket.UUID',
+        stable = ['wire.items','reloaded_wire.items','rocket.Fuel.stacks[0].amount','rocket.Destination','rocket.Item','rocket.UUID',
                   'telepad0.address','telepad1.address','telepad0.Owner','telepad1.Owner','beam.link0','beam.link1']
         check(stage, 'saved state matches previous shutdown', all(before.get(key) == previous.get(key) for key in stable)
               and number('reloaded_wire.progress',before) == number('reloaded_wire.progress',previous)
@@ -260,6 +267,7 @@ if audit_log.exists():
         'astro_miners': 'miners: UUID -> dimension, chunk, creative; copy on death',
         'miner_count_adjustment': 'integer count correction; copy on death',
         'cryogenic_cooldown': 'remaining cooldown ticks; copy on death',
+        'earth_gravity': 'earth-gravity toggle; BOOL codec, copy on death',
         'glass_palette': 'glass, clearGlass, strongGlass colors; copy on death',
         'just_landed': 'one-tick arrival flag; deliberately not serialized or copied',
         'lighting_panel_bases': 'panel id -> exact BlockState; copy on death',
@@ -274,8 +282,9 @@ if audit_log.exists():
         'unlocked_schematics': 'earned page ids; copy on death',
     }
     component_state = {
-        'canister_contents': 'fluid registry id, amount and fluid components; SimpleFluidContent.CODEC',
+        'canister_contents': 'fluid registry id, amount and fluid components; FluidStackTemplate.CODEC',
         'energy': 'stored FE; NON_NEGATIVE_INT codec',
+        'meteor_cools_at': 'game tick when a hot meteor finishes cooling; LONG codec',
         'rocket_engine': 'RocketEngine enum; RocketEngine.CODEC',
         'rocket_fuel': 'fuel amount; INT codec',
         'shield_time': 'remaining corrosion-shield seconds; INT codec',
