@@ -1,6 +1,9 @@
 {
   "credit": "Made with Blockbench",
   "parent": "foundation:gc5/item/template_wire",
+  "textures": {
+    "particle": "#layer0"
+  },
   "elements": [
     {
       "from": [

@@ -36,6 +36,7 @@ else
 fi
 
 # Skip the first-run screens and keep ticking when the window loses focus.
+[ -f run/config/neoforge-client.toml ] && sed -i '' 's/showLoadWarnings = true/showLoadWarnings = false/' run/config/neoforge-client.toml
 cat >run/options.txt <<OPTIONS
 version:5023
 onboardAccessibility:false

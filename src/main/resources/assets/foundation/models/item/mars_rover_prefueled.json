@@ -5,7 +5,8 @@
   "automatic_culling": false,
   "gui_light": "front",
   "textures": {
-    "particle": "foundation:model/mars_rover"
+    "particle": "foundation:model/mars_rover",
+    "foundation:model/mars_rover": "foundation:model/mars_rover"
   },
   "visibility": {
     "wheel": false,

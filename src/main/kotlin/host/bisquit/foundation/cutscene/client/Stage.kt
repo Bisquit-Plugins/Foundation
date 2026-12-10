@@ -201,17 +201,16 @@ internal class Stage(
         val transforms = RenderSystem.getDynamicUniforms().writeTransform(Matrix4f(projection).mul(view).mul(model))
         val indices = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS)
         val count = mesh.vertices / 4 * 6
+        val indexBuffer = indices.getBuffer(count)
+        val texture = mesh.texture?.let(Minecraft.getInstance().textureManager::getTexture)
         RenderSystem.getDevice().createCommandEncoder()
             .createRenderPass({ "Cutscene" }, color, Optional.empty(), depthView, OptionalDouble.empty()).use { pass ->
                 pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline))
                 pass.setUniform("Projection", projectionBuffer)
                 pass.setUniform("DynamicTransforms", transforms)
-                mesh.texture?.let {
-                    val texture = Minecraft.getInstance().textureManager.getTexture(it)
-                    pass.setUniform("Sampler0", texture.textureView, texture.sampler)
-                }
+                texture?.let { pass.setUniform("Sampler0", it.textureView, it.sampler) }
                 pass.setVertexBuffer(0, buffer.slice())
-                pass.setIndexBuffer(indices.getBuffer(count), indices.type())
+                pass.setIndexBuffer(indexBuffer, indices.type())
                 pass.drawIndexed(count, 1, 0, 0, 0)
             }
     }

@@ -3,6 +3,7 @@
   "model": "foundation:models/obj/gc5/rocket_workbench.obj",
   "flip_v": false,
   "textures": {
-    "particle": "foundation:gc5/model/rocket_workbench"
+    "particle": "foundation:gc5/model/rocket_workbench",
+    "foundation:gc5/model/rocket_workbench": "foundation:gc5/model/rocket_workbench"
   }
 }

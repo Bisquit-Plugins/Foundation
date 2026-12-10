@@ -35,15 +35,16 @@ class SmallAsteroid(type: EntityType<out SmallAsteroid>, level: Level) : Entity(
     }
 
     override fun tick() {
+        super.tick()
+        xRot += spinPitch
+        yRot += spinYaw
+        if (level().isClientSide) return
         val previous = previousPosition
         if (previous != null && (abs(x - previous.x) + abs(z - previous.z) <= 0 || y > 288 || y < -32 || tickCount > 3000)) {
             discard()
             return
         }
         previousPosition = position()
-        super.tick()
-        xRot += spinPitch
-        yRot += spinYaw
         if (deltaMovement.lengthSqr() < 0.05) deltaMovement = deltaMovement.scale(1.001)
         move(MoverType.SELF, deltaMovement)
     }

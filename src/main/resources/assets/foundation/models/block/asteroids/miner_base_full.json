@@ -23,5 +23,9 @@
       0,
       0
     ]
+  },
+  "textures": {
+    "foundation:block/minerbase": "foundation:block/minerbase",
+    "particle": "foundation:block/minerbase"
   }
 }

@@ -13,6 +13,7 @@
     "solar_cell.003_panels": false
   },
   "textures": {
-    "particle": "foundation:model/modern_solarpanel"
+    "particle": "foundation:model/modern_solarpanel",
+    "foundation:model/modern_solarpanel": "foundation:model/modern_solarpanel"
   }
 }

@@ -20,6 +20,7 @@ import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.renderer.oit.OitRenderPassProvider
 import net.minecraft.client.renderer.oit.OitStage
 import net.minecraft.client.renderer.state.level.LevelRenderState
+import net.minecraft.client.renderer.texture.AbstractTexture
 import net.minecraft.util.LightCoordsUtil
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.client.CustomCloudsRenderer
@@ -43,12 +44,14 @@ class SpaceCloudRenderer(private val profile: SkyProfile) : CustomCloudsRenderer
     private val layers = levels.map { Layer<Settings>() }
     private val baseLayer = Layer<BaseSettings>()
     private val draws = mutableListOf<Draw>()
+    private var texture: AbstractTexture? = null
     private var cloudTicks = 0.0
     private var lastTicks: Long? = null
 
     override fun prepare(levelRenderState: LevelRenderState, camPos: Vec3, cloudStatus: CloudStatus, cloudColor: Int, cloudHeight: Float,
         cloudRange: Int, modelViewMatrix: Matrix4fc) {
         draws.clear()
+        texture = Minecraft.getInstance().textureManager.getTexture(SkyData.cloudTexture)
         val ticks = levelRenderState.gameTime
         val partialTick = levelRenderState.worldPartialTicks
         val elapsed = lastTicks?.let { (ticks - it).coerceAtLeast(0L) } ?: 0L
@@ -77,7 +80,7 @@ class SpaceCloudRenderer(private val profile: SkyProfile) : CustomCloudsRenderer
 
     private fun draw(pass: RenderPass, pipeline: RenderPipeline, view: Matrix4fc) {
         if (draws.isEmpty()) return
-        val texture = Minecraft.getInstance().textureManager.getTexture(SkyData.cloudTexture)
+        val texture = texture ?: return
         val indices = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS)
         RenderSystem.bindDefaultUniforms(pass)
         pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline))

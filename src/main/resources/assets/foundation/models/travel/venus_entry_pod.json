@@ -5,5 +5,10 @@
   "automatic_culling": false,
   "visibility": {
     "Flame_Sphere": false
+  },
+  "textures": {
+    "foundation:block/pod_flame": "foundation:block/pod_flame",
+    "foundation:block/space_pod": "foundation:block/space_pod",
+    "particle": "foundation:block/pod_flame"
   }
 }

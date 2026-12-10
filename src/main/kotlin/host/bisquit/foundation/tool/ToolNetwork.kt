@@ -94,18 +94,23 @@ internal data class FootprintsPayload(
 
 internal fun registerToolPayloads(event: RegisterPayloadHandlersEvent) {
     val registrar = event.registrar("1")
-    registrar.playBidirectional(ChecklistPayload.TYPE, ChecklistPayload.CODEC) { payload, context ->
-        val player = context.player()
-        if (player.level().isClientSide) {
+    registrar.playBidirectional(
+        ChecklistPayload.TYPE,
+        ChecklistPayload.CODEC,
+        { payload, context ->
+            val player = context.player()
+            if (player.isAlive && !player.isSpectator && payload.state.checked.size <= 256 &&
+                payload.state.checked.all { it.length <= 128 } &&
+                (player.mainHandItem.item is PrelaunchChecklistItem || player.offhandItem.item is PrelaunchChecklistItem)) {
+                val keys = checklistSections(player.level()).flatMap { section -> listOf(section.id) + section.entries.map { "${section.id}.$it" } }.toSet()
+                val stack = if (player.mainHandItem.item is PrelaunchChecklistItem) player.mainHandItem else player.offhandItem
+                saveChecklist(stack, ChecklistState(payload.state.checked.intersect(keys)))
+            }
+        },
+        { payload, _ ->
             if (FMLEnvironment.getDist().isClient) ToolClient.checklist(payload)
-        } else if (player.isAlive && !player.isSpectator && payload.state.checked.size <= 256 &&
-            payload.state.checked.all { it.length <= 128 } &&
-            (player.mainHandItem.item is PrelaunchChecklistItem || player.offhandItem.item is PrelaunchChecklistItem)) {
-            val keys = checklistSections(player.level()).flatMap { section -> listOf(section.id) + section.entries.map { "${section.id}.$it" } }.toSet()
-            val stack = if (player.mainHandItem.item is PrelaunchChecklistItem) player.mainHandItem else player.offhandItem
-            saveChecklist(stack, ChecklistState(payload.state.checked.intersect(keys)))
-        }
-    }
+        },
+    )
     registrar.playToClient(DungeonTargetPayload.TYPE, DungeonTargetPayload.CODEC) { payload, _ ->
         if (FMLEnvironment.getDist().isClient) ToolClient.dungeon(payload)
     }

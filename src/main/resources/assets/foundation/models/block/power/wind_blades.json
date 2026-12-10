@@ -48,6 +48,7 @@
     "hexadecagon_7": false
   },
   "textures": {
-    "particle": "foundation:model/windmill_straight"
+    "particle": "foundation:model/windmill_straight",
+    "foundation:model/windmill_straight": "foundation:model/windmill_straight"
   }
 }

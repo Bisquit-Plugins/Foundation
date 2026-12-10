@@ -25,6 +25,8 @@
     ]
   },
   "textures": {
-    "particle": "foundation:block/beam_receiver"
+    "particle": "foundation:block/beam_receiver",
+    "minecraft:block/white_concrete": "minecraft:block/white_concrete",
+    "foundation:block/beam_receiver": "foundation:block/beam_receiver"
   }
 }

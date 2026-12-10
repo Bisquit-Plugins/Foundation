@@ -2,7 +2,8 @@
   "textures": {
     "bottom": "foundation:block/platform_base",
     "top": "foundation:block/platform_top",
-    "side": "foundation:block/platform_side"
+    "side": "foundation:block/platform_side",
+    "particle": "foundation:block/platform_top"
   },
   "elements": [
     {

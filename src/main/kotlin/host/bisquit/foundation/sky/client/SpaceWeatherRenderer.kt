@@ -19,6 +19,7 @@ import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.renderer.oit.OitStage
 import net.minecraft.client.renderer.state.level.LevelRenderState
 import net.minecraft.client.renderer.state.level.WeatherRenderState
+import net.minecraft.client.renderer.texture.AbstractTexture
 import net.minecraft.core.BlockPos
 import net.minecraft.util.LightCoordsUtil
 import net.minecraft.util.context.ContextKey
@@ -41,6 +42,7 @@ class SpaceWeatherRenderer(private val weather: Weather) : CustomWeatherEffectRe
     private val memory = ByteBufferBuilder(16384)
     private var buffer: GpuBuffer? = null
     private var indexCount = 0
+    private var loadedTexture: AbstractTexture? = null
 
     private val texture = if (weather == Weather.DUST) SkyData.dustTexture else SkyData.rainTexture
 
@@ -88,6 +90,7 @@ class SpaceWeatherRenderer(private val weather: Weather) : CustomWeatherEffectRe
     override fun prepare(levelRenderState: LevelRenderState, weatherRenderState: WeatherRenderState, camPos: Vec3) {
         indexCount = 0
         val columns = levelRenderState.getRenderData(COLUMNS) ?: return
+        loadedTexture = Minecraft.getInstance().textureManager.getTexture(texture)
         val builder = BufferBuilder(memory, PrimitiveTopology.QUADS, DefaultVertexFormat.PARTICLE)
         val (red, green, blue) = if (weather == Weather.VENUS) Triple(1f, 1f, 1f) else Triple(.8f, .4f, .6f)
         for (column in columns) {
@@ -126,7 +129,7 @@ class SpaceWeatherRenderer(private val weather: Weather) : CustomWeatherEffectRe
     private fun draw(pass: RenderPass, pipeline: RenderPipeline) {
         val vertices = buffer ?: return
         if (indexCount == 0) return
-        val loaded = Minecraft.getInstance().textureManager.getTexture(texture)
+        val loaded = loadedTexture ?: return
         val indices = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS)
         RenderSystem.bindDefaultUniforms(pass)
         pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline))

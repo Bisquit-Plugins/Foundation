@@ -7,7 +7,8 @@
     "V1": false
   },
   "textures": {
-    "particle": "foundation:model/armor/jetpack"
+    "particle": "foundation:model/armor/jetpack",
+    "foundation:model/armor/jetpack": "foundation:model/armor/jetpack"
   },
   "display": {
     "gui": {

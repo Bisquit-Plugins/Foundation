@@ -1,0 +1,9 @@
+{
+  "loader": "neoforge:obj",
+  "model": "foundation:models/obj/grapple.obj",
+  "flip_v": true,
+  "textures": {
+    "foundation:model/grapple": "foundation:model/grapple",
+    "particle": "foundation:model/grapple"
+  }
+}

@@ -2,5 +2,9 @@
   "loader": "neoforge:obj",
   "model": "foundation:models/obj/sphere.obj",
   "flip_v": true,
-  "shade_quads": false
+  "shade_quads": false,
+  "textures": {
+    "foundation:block/bubble": "foundation:block/bubble",
+    "particle": "foundation:block/bubble"
+  }
 }

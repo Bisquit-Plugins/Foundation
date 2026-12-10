@@ -5,7 +5,8 @@
   "automatic_culling": false,
   "gui_light": "front",
   "textures": {
-    "particle": "foundation:model/rocket_tier_1"
+    "particle": "foundation:model/rocket_tier_1",
+    "foundation:model/rocket_tier_1": "foundation:model/rocket_tier_1"
   },
   "visibility": {
     "burn": false

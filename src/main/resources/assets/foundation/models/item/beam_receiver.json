@@ -122,5 +122,10 @@
         0.35
       ]
     }
+  },
+  "textures": {
+    "minecraft:block/white_concrete": "minecraft:block/white_concrete",
+    "foundation:block/beam_receiver": "foundation:block/beam_receiver",
+    "particle": "minecraft:block/white_concrete"
   }
 }

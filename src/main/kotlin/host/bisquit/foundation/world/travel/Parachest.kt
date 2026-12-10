@@ -66,7 +66,7 @@ class Parachest(type: EntityType<Parachest>, level: Level) : Entity(type, level)
             return
         }
         deltaMovement = Vec3(0.0, -0.35, 0.0)
-        move(MoverType.SELF, deltaMovement)
+        if (level is ServerLevel) move(MoverType.SELF, deltaMovement)
     }
 
     private fun land(level: ServerLevel) {

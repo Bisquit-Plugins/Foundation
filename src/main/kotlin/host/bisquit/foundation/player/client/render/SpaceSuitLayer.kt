@@ -22,9 +22,7 @@ internal class SpaceSuitLayer(renderer: PlayerLayerParent, models: EntityModelSe
     )
 
     override fun draw(pose: PoseStack, collector: SubmitNodeCollector, light: Int, state: AvatarRenderState, gear: GearState) {
-        val equipment = mapOf(EquipmentSlot.HEAD to state.headEquipment, EquipmentSlot.CHEST to state.chestEquipment,
-            EquipmentSlot.LEGS to state.legsEquipment, EquipmentSlot.FEET to state.feetEquipment)
-        for ((slot, stack) in equipment) {
+        for ((slot, stack) in gear.armor) {
             when (suitAppearance(stack)) {
                 SuitAppearance.LIGHT_SUIT -> {
                     val texture = Foundation.id("textures/model/armor/spacesuit_light_${if (slot == EquipmentSlot.LEGS) 2 else 1}.png")

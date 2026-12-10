@@ -88,5 +88,10 @@
         0.1
       ]
     }
+  },
+  "textures": {
+    "foundation:block/telepad_short0": "foundation:block/telepad_short0",
+    "foundation:block/telepad_short": "foundation:block/telepad_short",
+    "particle": "foundation:block/telepad_short0"
   }
 }

@@ -78,5 +78,9 @@
         0.8
       ]
     }
+  },
+  "textures": {
+    "foundation:block/astro_miner_off": "foundation:block/astro_miner_off",
+    "particle": "foundation:block/astro_miner_off"
   }
 }

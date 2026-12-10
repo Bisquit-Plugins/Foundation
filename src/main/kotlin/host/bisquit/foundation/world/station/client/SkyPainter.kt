@@ -29,7 +29,19 @@ import java.util.OptionalDouble
  * Draws the station skies, one render pass per frame, from a handful of unit shapes placed by the pose: colored and
  * textured squares in the sky plane, additive textured squares for the sun and moon, and baked star fields.
  */
-internal class SkyPainter private constructor(private val pass: RenderPass, private val view: Matrix4fc) {
+internal class SkyPainter private constructor(private val view: Matrix4fc) {
+    private class Command(
+        val pipeline: RenderPipeline,
+        val buffer: GpuBuffer,
+        val indexCount: Int,
+        val baseVertex: Int,
+        val matrix: Matrix4f,
+        val color: Vector4f,
+        val texture: Identifier? = null,
+    )
+
+    private val draws = mutableListOf<Command>()
+
     /** A [color] square over [x0]..[x1] by [z0]..[z1] at [height]. */
     fun rectangle(pose: PoseStack, x0: Float, z0: Float, x1: Float, z1: Float, height: Float, color: SkyColor, alpha: Float = 1f) =
         draw(COLOR, shapes.square, 0, place(pose, x0, z0, x1, z1, height), Vector4f(color.red, color.green, color.blue, alpha.coerceIn(0f, 1f)))
@@ -44,30 +56,39 @@ internal class SkyPainter private constructor(private val pass: RenderPass, priv
         draw(GLOW, shapes.glows, phase?.let { it % 8 + 1 } ?: 0, place(pose, -size, -size, size, size, height), Vector4f(1f, 1f, 1f, 1f), texture)
 
     fun stars(pose: PoseStack, field: StarField, brightness: Float) {
-        val transforms = RenderSystem.getDynamicUniforms().writeTransform(Matrix4f(view).mul(pose.last().pose()),
-            Vector4f(brightness, brightness, brightness, brightness))
-        pass.setPipeline(RenderSystem.getCompiledPipeline(RenderPipelines.STARS))
-        RenderSystem.bindDefaultUniforms(pass)
-        pass.setUniform("DynamicTransforms", transforms)
-        pass.setVertexBuffer(0, field.buffer.slice())
-        pass.setIndexBuffer(quadIndices.getBuffer(field.indexCount), quadIndices.type())
-        pass.drawIndexed(field.indexCount, 1, 0, 0, 0)
+        draws += Command(
+            RenderPipelines.STARS, field.buffer, field.indexCount, 0,
+            Matrix4f(view).mul(pose.last().pose()), Vector4f(brightness, brightness, brightness, brightness),
+        )
     }
 
     private fun place(pose: PoseStack, x0: Float, z0: Float, x1: Float, z1: Float, height: Float): Matrix4f =
         Matrix4f(view).mul(pose.last().pose()).translate(x0, height, z0).scale(x1 - x0, 1f, z1 - z0)
 
     private fun draw(pipeline: RenderPipeline, buffer: GpuBuffer, quad: Int, matrix: Matrix4f, color: Vector4f, texture: Identifier? = null) {
-        pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline))
-        RenderSystem.bindDefaultUniforms(pass)
-        pass.setUniform("DynamicTransforms", RenderSystem.getDynamicUniforms().writeTransform(matrix, color))
-        if (texture != null) {
-            val loaded = Minecraft.getInstance().textureManager.getTexture(texture)
-            pass.setUniform("Sampler0", loaded.textureView, loaded.sampler)
-        }
-        pass.setVertexBuffer(0, buffer.slice())
-        pass.setIndexBuffer(quadIndices.getBuffer(6), quadIndices.type())
-        pass.drawIndexed(6, 1, 0, quad * 4, 0)
+        draws += Command(pipeline, buffer, 6, quad * 4, matrix, color, texture)
+    }
+
+    private fun flush() {
+        if (draws.isEmpty()) return
+        val target = Minecraft.getInstance().gameRenderer.mainRenderTarget()
+        val color = target.colorTextureView ?: return
+        val textureManager = Minecraft.getInstance().textureManager
+        val textures = draws.mapNotNull { it.texture }.distinct().associateWith(textureManager::getTexture)
+        val indexBuffer = quadIndices.getBuffer(draws.maxOf { it.indexCount })
+        RenderSystem.getDevice().createCommandEncoder()
+            .createRenderPass({ "Station sky" }, color, Optional.empty(), target.depthTextureView, OptionalDouble.empty())
+            .use { pass ->
+                RenderSystem.bindDefaultUniforms(pass)
+                for (command in draws) {
+                    pass.setPipeline(RenderSystem.getCompiledPipeline(command.pipeline))
+                    pass.setUniform("DynamicTransforms", RenderSystem.getDynamicUniforms().writeTransform(command.matrix, command.color))
+                    command.texture?.let(textures::getValue)?.let { pass.setUniform("Sampler0", it.textureView, it.sampler) }
+                    pass.setVertexBuffer(0, command.buffer.slice())
+                    pass.setIndexBuffer(indexBuffer, quadIndices.type())
+                    pass.drawIndexed(command.indexCount, 1, 0, command.baseVertex, 0)
+                }
+            }
     }
 
     /** Star quads baked once into a vertex buffer, as 1.12 compiled its star display lists. */
@@ -148,11 +169,7 @@ internal class SkyPainter private constructor(private val pass: RenderPass, priv
 
         /** Opens a pass over the main target, with [view] the camera's rotation, and lets [paint] draw in it. */
         fun paint(view: Matrix4fc, paint: SkyPainter.() -> Unit) {
-            val target = Minecraft.getInstance().gameRenderer.mainRenderTarget()
-            val color = target.colorTextureView ?: return
-            RenderSystem.getDevice().createCommandEncoder()
-                .createRenderPass({ "Station sky" }, color, Optional.empty(), target.depthTextureView, OptionalDouble.empty())
-                .use { pass -> SkyPainter(pass, view).paint() }
+            SkyPainter(view).apply(paint).flush()
         }
     }
 }

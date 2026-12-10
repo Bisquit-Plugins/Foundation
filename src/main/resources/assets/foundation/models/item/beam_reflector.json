@@ -122,5 +122,9 @@
         0.35
       ]
     }
+  },
+  "textures": {
+    "foundation:block/beam_reflector": "foundation:block/beam_reflector",
+    "particle": "foundation:block/beam_reflector"
   }
 }

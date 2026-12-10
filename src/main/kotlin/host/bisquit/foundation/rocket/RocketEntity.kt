@@ -170,7 +170,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
             Phase.LANDING -> landingMotion()
             else -> Vec3.ZERO
         }
-        if (phase == Phase.LAUNCHED || phase == Phase.LANDING) move(MoverType.SELF, deltaMovement)
+        if ((phase == Phase.LAUNCHED || phase == Phase.LANDING) && canSimulateMovement()) move(MoverType.SELF, deltaMovement)
 
         val level = level()
         if (level !is ServerLevel) {

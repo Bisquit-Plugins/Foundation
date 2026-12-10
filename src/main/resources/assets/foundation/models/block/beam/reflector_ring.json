@@ -10,6 +10,7 @@
     "Ring": true
   },
   "textures": {
-    "particle": "foundation:block/beam_reflector"
+    "particle": "foundation:block/beam_reflector",
+    "foundation:block/beam_reflector": "foundation:block/beam_reflector"
   }
 }

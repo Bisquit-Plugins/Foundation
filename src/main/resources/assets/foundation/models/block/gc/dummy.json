@@ -1,4 +1,7 @@
 {
+  "textures": {
+    "particle": "foundation:block/space_station_side"
+  },
   "elements": [
     {
       "from": [
@@ -19,7 +22,7 @@
             0,
             0
           ],
-          "texture": "galacticraftcore:blocks/space_station_side"
+          "texture": "#particle"
         }
       }
     }

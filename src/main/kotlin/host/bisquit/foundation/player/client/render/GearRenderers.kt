@@ -7,6 +7,7 @@ import net.minecraft.client.renderer.entity.player.AvatarRenderer
 import net.minecraft.client.renderer.entity.state.AvatarRenderState
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener
 import net.minecraft.world.entity.Avatar
+import net.minecraft.world.entity.EquipmentSlot
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent
 import net.neoforged.neoforge.client.event.EntityRenderersEvent
@@ -20,7 +21,11 @@ internal object GearRenderers {
         modBus.addListener { event: RegisterRenderStateModifiersEvent ->
             event.registerAvatarEntityModifier(object : AvatarRenderStateModifier() {
                 override fun <T> accept(avatar: T, renderState: AvatarRenderState) where T : Avatar, T : ClientAvatarEntity {
-                    if (avatar is AbstractClientPlayer) renderState.setRenderData(GearState.KEY, GearState.of(avatar))
+                    if (avatar is AbstractClientPlayer) {
+                        val gear = GearState.of(avatar)
+                        renderState.setRenderData(GearState.KEY, gear)
+                        if (suitAppearance(gear.armor.getValue(EquipmentSlot.HEAD)) != null) renderState.headItem.clear()
+                    }
                 }
             })
         }

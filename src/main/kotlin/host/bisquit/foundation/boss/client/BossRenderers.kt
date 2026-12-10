@@ -53,7 +53,7 @@ open class BossRenderer<T : Boss, S : LivingEntityRenderState, M : EntityModel<i
 class SkeletonBossRenderer(context: EntityRendererProvider.Context) : BossRenderer<SkeletonBoss, SkeletonBossRenderState, SkeletonBossModel>(
     context, SkeletonBossModel(context.bakeLayer(BossClient.SKELETON)), "skeletonboss", 1.2f, 0.9f, ::SkeletonBossRenderState,
 ) {
-    private val bow = ItemStack(Items.BOW)
+    private val bow by lazy { ItemStack(Items.BOW) }
 
     init { addLayer(Bows()) }
 
@@ -133,9 +133,13 @@ internal object QueenWeb {
 
     val unbaked = object : UnbakedStandaloneModel<QuadCollection> {
         override fun resolveDependencies(resolver: ResolvableModel.Resolver) {}
-        override fun bake(baker: ModelBaker, name: ModelDebugName) =
-            ObjLoader.INSTANCE.loadGeometry(ObjGeometry.Settings(Foundation.id("models/obj/web.obj"), false, false, true, false, null))
-                .bake(TextureSlots.EMPTY, baker, BlockModelRotation.IDENTITY, name, ContextMap.EMPTY)
+        override fun bake(baker: ModelBaker, name: ModelDebugName): QuadCollection {
+            val slots = TextureSlots.Resolver()
+                .addLast(TextureSlots.Data.Builder().addTexture("foundation:block/web", net.minecraft.client.resources.model.sprite.Material(Foundation.id("block/web"))).build())
+                .resolve(name)
+            return ObjLoader.INSTANCE.loadGeometry(ObjGeometry.Settings(Foundation.id("models/obj/web.obj"), false, false, true, false, null))
+                .bake(slots, baker, BlockModelRotation.IDENTITY, name, ContextMap.EMPTY)
+        }
     }
 
     fun submit(pose: PoseStack, collector: SubmitNodeCollector, light: Int) {

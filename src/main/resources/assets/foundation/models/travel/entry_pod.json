@@ -2,5 +2,9 @@
   "loader": "neoforge:obj",
   "model": "foundation:models/obj/pod.obj",
   "flip_v": true,
-  "automatic_culling": false
+  "automatic_culling": false,
+  "textures": {
+    "foundation:block/space_pod": "foundation:block/space_pod",
+    "particle": "foundation:block/space_pod"
+  }
 }

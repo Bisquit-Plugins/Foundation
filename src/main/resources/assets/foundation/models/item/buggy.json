@@ -5,7 +5,10 @@
   "automatic_culling": false,
   "gui_light": "front",
   "textures": {
-    "particle": "foundation:model/buggy_main"
+    "particle": "foundation:model/buggy_main",
+    "foundation:model/buggy_main": "foundation:model/buggy_main",
+    "foundation:model/buggy_wheels": "foundation:model/buggy_wheels",
+    "foundation:model/buggy_storage": "foundation:model/buggy_storage"
   },
   "display": {
     "gui": {

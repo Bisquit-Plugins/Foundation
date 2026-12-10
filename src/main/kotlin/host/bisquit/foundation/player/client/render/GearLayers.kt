@@ -21,7 +21,9 @@ import net.minecraft.client.renderer.texture.OverlayTexture
 import net.minecraft.resources.Identifier
 import net.minecraft.util.ARGB
 import net.minecraft.util.context.ContextKey
+import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.player.Player
+import net.minecraft.world.item.ItemStack
 import org.joml.Quaternionf
 import kotlin.math.cos
 import kotlin.math.sin
@@ -29,12 +31,17 @@ import kotlin.math.sin
 fun isParachuteDeployed(player: Player) = Parachutes.deployed(player)
 
 /** What the gear layers draw for one player this frame, extracted onto its render state by [GearRenderers]. */
-internal class GearState(val look: GearLook, val parachute: Boolean, val temperature: Float) {
+internal class GearState(val look: GearLook, val parachute: Boolean, val temperature: Float, val armor: Map<EquipmentSlot, ItemStack>) {
     companion object {
         val KEY = ContextKey<GearState>(Foundation.id("player_gear"))
+        private val ARMOR_SLOTS = listOf(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET)
 
-        fun of(player: AbstractClientPlayer) = GearState(gearOf(player).look, isParachuteDeployed(player),
-            player.level().celestialBody?.value()?.environment?.temperature ?: 0f)
+        fun of(player: AbstractClientPlayer) = GearState(
+            gearOf(player).look,
+            isParachuteDeployed(player),
+            player.level().celestialBody?.value()?.environment?.temperature ?: 0f,
+            ARMOR_SLOTS.associateWith { player.getItemBySlot(it).copy() },
+        )
     }
 }
 

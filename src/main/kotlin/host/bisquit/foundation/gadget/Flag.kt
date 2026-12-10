@@ -46,8 +46,10 @@ class Flag(type: EntityType<out Flag>, level: Level) : Entity(type, level) {
                 .firstOrNull { ownerName in it.members.values }?.flag ?: FlagDesign.DEFAULT
             if (design != current) design = current
         }
-        if (level().isEmptyBlock(blockPosition().below())) deltaMovement = deltaMovement.add(0.0, -0.02, 0.0)
-        move(MoverType.SELF, deltaMovement)
+        if (world != null) {
+            if (level().isEmptyBlock(blockPosition().below())) deltaMovement = deltaMovement.add(0.0, -0.02, 0.0)
+            move(MoverType.SELF, deltaMovement)
+        }
     }
 
     override fun isPickable() = true

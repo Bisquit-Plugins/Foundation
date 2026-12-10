@@ -8,6 +8,7 @@
     "outer_Icosphere.001": false
   },
   "textures": {
-    "particle": "foundation:block/laser"
+    "particle": "foundation:block/laser",
+    "foundation:block/orb": "foundation:block/orb"
   }
 }
