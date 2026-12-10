@@ -8,9 +8,7 @@
         "predicate_type": "minecraft:block_match",
         "block": "foundation:titan_grunt"
       },
-      "state": {
-        "Name": "foundation:titan_subgrunt"
-      }
+      "state": "foundation:titan_subgrunt"
     }
   ]
 }

@@ -4,9 +4,7 @@
   "size": 6,
   "targets": [
     {
-      "state": {
-        "Name": "foundation:proxima_b_tin_ore"
-      },
+      "state": "foundation:proxima_b_tin_ore",
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "foundation:proxima_b_stone"

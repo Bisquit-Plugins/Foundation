@@ -163,7 +163,9 @@ object StationGameTests {
     private fun profile(name: String) = NameAndId(UUID.nameUUIDFromBytes(name.toByteArray()), name)
 
     private fun player(helper: GameTestHelper, name: String) =
-        ServerPlayer(helper.level.server, helper.level, GameProfile(UUID.randomUUID(), name), ClientInformation.createDefault())
+        ServerPlayer(helper.level.server, helper.level, GameProfile(UUID.randomUUID(), name), ClientInformation.createDefault()).apply {
+            GameType.SURVIVAL.updatePlayerAbilities(abilities)
+        }
 
     private fun item(id: String) = BuiltInRegistries.ITEM.getValue(if (':' in id) Identifier.parse(id) else Foundation.id(id))
 

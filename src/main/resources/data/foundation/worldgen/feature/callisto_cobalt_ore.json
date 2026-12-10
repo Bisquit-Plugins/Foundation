@@ -8,9 +8,7 @@
         "predicate_type": "minecraft:block_match",
         "block": "foundation:callisto_stone"
       },
-      "state": {
-        "Name": "foundation:callisto_cobalt_ore"
-      }
+      "state": "foundation:callisto_cobalt_ore"
     }
   ]
 }

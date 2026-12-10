@@ -4,9 +4,7 @@
   "size": 30,
   "targets": [
     {
-      "state": {
-        "Name": "foundation:europa_brown_ice"
-      },
+      "state": "foundation:europa_brown_ice",
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "minecraft:packed_ice"

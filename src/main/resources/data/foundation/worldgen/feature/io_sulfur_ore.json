@@ -8,9 +8,7 @@
         "predicate_type": "minecraft:block_match",
         "block": "foundation:io_stone"
       },
-      "state": {
-        "Name": "foundation:io_sulfur_ore"
-      }
+      "state": "foundation:io_sulfur_ore"
     }
   ]
 }

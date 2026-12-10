@@ -4,9 +4,7 @@
   "size": 10,
   "targets": [
     {
-      "state": {
-        "Name": "foundation:enceladus_coal_ore"
-      },
+      "state": "foundation:enceladus_coal_ore",
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "foundation:enceladus_grunt"

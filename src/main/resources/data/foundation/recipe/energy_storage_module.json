@@ -14,8 +14,10 @@
     "B": {
       "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:battery",
-      "components": {},
-      "strict": true
+      "components": {
+        "!foundation:energy": {}
+      },
+      "strict": false
     },
     "S": "#c:plates/steel"
   }

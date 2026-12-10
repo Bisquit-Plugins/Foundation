@@ -117,7 +117,7 @@ class AssemblyBlockEntity(pos: BlockPos, state: BlockState, val rocket: Boolean)
             val first = pair[0]
             val remaining = first.maxDamage - first.damageValue + pair[1].maxDamage - pair[1].damageValue + first.maxDamage * 5 / 100
             val repaired = ItemStack(first.item).apply { damageValue = (maxDamage - remaining).coerceAtLeast(0) }
-            return AssemblyRecipe(emptyList(), false, repaired, false)
+            return AssemblyRecipe(emptyList(), false, net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(repaired), false)
         }
         return recipes.getRecipeFor(MachineInput(inputs), level).orElse(null)?.value()
     }

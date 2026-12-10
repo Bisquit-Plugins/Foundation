@@ -12,6 +12,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.ItemStackTemplate
 import net.minecraft.world.item.crafting.CraftingInput
 import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.item.crafting.ShapedRecipePattern
@@ -20,7 +21,7 @@ import net.neoforged.neoforge.common.util.RecipeMatcher
 import kotlin.jvm.optionals.getOrNull
 
 /** A compressor recipe over the 3x3 compressing grid, shaped or shapeless like crafting. */
-sealed class CompressingRecipe(result: ItemStack) : MachineRecipe<CraftingInput>(result) {
+sealed class CompressingRecipe(override val resultTemplate: ItemStackTemplate) : MachineRecipe<CraftingInput>(resultTemplate) {
     override fun getType() = Compressors.COMPRESSING.get()
 
     override fun assemble(input: CraftingInput): ItemStack =
@@ -28,7 +29,7 @@ sealed class CompressingRecipe(result: ItemStack) : MachineRecipe<CraftingInput>
             .path.startsWith("compressed_")) 2 else 1)
 }
 
-class ShapedCompressingRecipe(val pattern: ShapedRecipePattern, result: ItemStack) : CompressingRecipe(result) {
+class ShapedCompressingRecipe(val pattern: ShapedRecipePattern, result: ItemStackTemplate) : CompressingRecipe(result) {
     override val ingredients: List<Ingredient> = pattern.ingredients().mapNotNull { it.getOrNull() }
     override fun matches(input: CraftingInput, level: Level) = pattern.matches(input)
     override fun getSerializer() = Compressors.SHAPED.get()
@@ -37,18 +38,18 @@ class ShapedCompressingRecipe(val pattern: ShapedRecipePattern, result: ItemStac
         val CODEC: MapCodec<ShapedCompressingRecipe> = RecordCodecBuilder.mapCodec { instance ->
             instance.group(
                 ShapedRecipePattern.MAP_CODEC.forGetter(ShapedCompressingRecipe::pattern),
-                MachineRecipe.RESULT_CODEC.fieldOf("result").forGetter(ShapedCompressingRecipe::result),
+                ItemStackTemplate.CODEC.fieldOf("result").forGetter(ShapedCompressingRecipe::resultTemplate),
             ).apply(instance, ::ShapedCompressingRecipe)
         }
         val STREAM_CODEC: StreamCodec<RegistryFriendlyByteBuf, ShapedCompressingRecipe> = StreamCodec.composite(
             ShapedRecipePattern.STREAM_CODEC, ShapedCompressingRecipe::pattern,
-            ItemStack.STREAM_CODEC, ShapedCompressingRecipe::result,
+            ItemStackTemplate.STREAM_CODEC, ShapedCompressingRecipe::resultTemplate,
             ::ShapedCompressingRecipe,
         )
     }
 }
 
-class ShapelessCompressingRecipe(override val ingredients: List<Ingredient>, result: ItemStack) : CompressingRecipe(result) {
+class ShapelessCompressingRecipe(override val ingredients: List<Ingredient>, result: ItemStackTemplate) : CompressingRecipe(result) {
     override fun matches(input: CraftingInput, level: Level) =
         ChallengeRecipes.allowSteel(input, result) &&
             input.ingredientCount() == ingredients.size && RecipeMatcher.findMatches(input.items().filterNot(ItemStack::isEmpty), ingredients) != null
@@ -63,12 +64,12 @@ class ShapelessCompressingRecipe(override val ingredients: List<Ingredient>, res
         val CODEC: MapCodec<ShapelessCompressingRecipe> = RecordCodecBuilder.mapCodec { instance ->
             instance.group(
                 INGREDIENTS.fieldOf("ingredients").forGetter(ShapelessCompressingRecipe::ingredients),
-                MachineRecipe.RESULT_CODEC.fieldOf("result").forGetter(ShapelessCompressingRecipe::result),
+                ItemStackTemplate.CODEC.fieldOf("result").forGetter(ShapelessCompressingRecipe::resultTemplate),
             ).apply(instance, ::ShapelessCompressingRecipe)
         }
         val STREAM_CODEC: StreamCodec<RegistryFriendlyByteBuf, ShapelessCompressingRecipe> = StreamCodec.composite(
             Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list()), ShapelessCompressingRecipe::ingredients,
-            ItemStack.STREAM_CODEC, ShapelessCompressingRecipe::result,
+            ItemStackTemplate.STREAM_CODEC, ShapelessCompressingRecipe::resultTemplate,
             ::ShapelessCompressingRecipe,
         )
     }

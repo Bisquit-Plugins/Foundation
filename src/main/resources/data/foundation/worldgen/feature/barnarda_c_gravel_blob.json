@@ -4,9 +4,7 @@
   "size": 15,
   "targets": [
     {
-      "state": {
-        "Name": "minecraft:gravel"
-      },
+      "state": "minecraft:gravel",
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "foundation:barnarda_c_stone"

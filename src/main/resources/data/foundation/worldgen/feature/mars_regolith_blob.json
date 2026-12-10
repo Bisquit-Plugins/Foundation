@@ -4,9 +4,7 @@
   "size": 32,
   "targets": [
     {
-      "state": {
-        "Name": "foundation:mars_regolith"
-      },
+      "state": "foundation:mars_regolith",
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "foundation:mars_stone"

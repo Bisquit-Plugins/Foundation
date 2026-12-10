@@ -30,7 +30,7 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.SimpleFluidContent
+import net.neoforged.neoforge.fluids.FluidStackTemplate
 import net.neoforged.neoforge.transfer.fluid.FluidResource
 
 object GapsGameTests {
@@ -58,7 +58,7 @@ object GapsGameTests {
     fun refillRequiresTheListedTankAndCanisterStates(helper: GameTestHelper) {
         val tank = stack("heavy_oxygen_tank").apply { damageValue = 2700 }
         val canister = stack("liquid_oxygen_canister").apply {
-            set(CanisterItem.CONTENTS, SimpleFluidContent.copyOf(FluidStack(SpaceFluids.LIQUID_OXYGEN.source.get(), 250)))
+            set(CanisterItem.CONTENTS, FluidStackTemplate(SpaceFluids.LIQUID_OXYGEN.source, 250))
         }
         val input = CraftingInput.of(2, 1, listOf(canister, tank))
         val holder = helper.level.recipeAccess().getRecipeFor(RecipeType.CRAFTING, input, helper.level).orElseThrow()
@@ -68,7 +68,7 @@ object GapsGameTests {
         tank.damageValue = 2699
         helper.assertTrue(!holder.value().matches(input, helper.level), "Refill must reject a different tank state")
         tank.damageValue = 2700
-        canister.set(CanisterItem.CONTENTS, SimpleFluidContent.copyOf(FluidStack(SpaceFluids.LIQUID_OXYGEN.source.get(), 249)))
+        canister.set(CanisterItem.CONTENTS, FluidStackTemplate(SpaceFluids.LIQUID_OXYGEN.source, 249))
         helper.assertTrue(!holder.value().matches(input, helper.level), "Refill must reject insufficient LOX")
         helper.succeed()
     }

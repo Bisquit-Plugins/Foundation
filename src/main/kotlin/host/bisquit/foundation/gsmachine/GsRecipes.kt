@@ -13,6 +13,7 @@ import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.resources.Identifier
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.ItemStackTemplate
 import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.item.crafting.RecipeInput
 import net.minecraft.world.level.Level
@@ -30,8 +31,8 @@ class MachineInput(val stacks: List<ItemStack>) : RecipeInput {
  * Assembly uses a 3x3 grid whose empty cells are `[]`; rocket assembly matches its twelve occupied component positions
  * shapelessly.
  */
-class AssemblyRecipe(val inputs: List<Optional<Ingredient>>, val shaped: Boolean, result: ItemStack, val rocket: Boolean) :
-    MachineRecipe<MachineInput>(result) {
+class AssemblyRecipe(val inputs: List<Optional<Ingredient>>, val shaped: Boolean, override val resultTemplate: ItemStackTemplate, val rocket: Boolean) :
+    MachineRecipe<MachineInput>(resultTemplate) {
     override fun getType() = if (rocket) GsRecipes.ROCKET_ASSEMBLING.get() else GsRecipes.ASSEMBLING.get()
     override fun getSerializer() = if (rocket) GsRecipes.ROCKET_SERIALIZER.get() else GsRecipes.ASSEMBLY_SERIALIZER.get()
     override val ingredients = inputs.mapNotNull { it.getOrNull() }
@@ -59,28 +60,30 @@ class AssemblyRecipe(val inputs: List<Optional<Ingredient>>, val shaped: Boolean
             instance.group(
                 CELL.listOf().fieldOf("ingredients").forGetter(AssemblyRecipe::inputs),
                 Codec.BOOL.optionalFieldOf("shaped", false).forGetter(AssemblyRecipe::shaped),
-                MachineRecipe.RESULT_CODEC.fieldOf("result").forGetter(AssemblyRecipe::result),
+                ItemStackTemplate.CODEC.fieldOf("result").forGetter(AssemblyRecipe::resultTemplate),
             ).apply(instance) { ingredients, shaped, result -> AssemblyRecipe(ingredients, shaped, result, rocket) }
         }
 
         fun streamCodec(rocket: Boolean): StreamCodec<RegistryFriendlyByteBuf, AssemblyRecipe> = StreamCodec.composite(
             Ingredient.OPTIONAL_CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list()), AssemblyRecipe::inputs,
             ByteBufCodecs.BOOL, AssemblyRecipe::shaped,
-            ItemStack.STREAM_CODEC, AssemblyRecipe::result,
+            ItemStackTemplate.STREAM_CODEC, AssemblyRecipe::resultTemplate,
         ) { ingredients, shaped, result -> AssemblyRecipe(ingredients, shaped, result, rocket) }
     }
 }
 
-data class RecyclingOutput(val stack: ItemStack, val chance: Int) {
+data class RecyclingOutput(val template: ItemStackTemplate, val chance: Int) {
+    val stack: ItemStack get() = template.create()
+
     companion object {
         val CODEC: Codec<RecyclingOutput> = RecordCodecBuilder.create { instance ->
             instance.group(
-                MachineRecipe.RESULT_CODEC.fieldOf("stack").forGetter(RecyclingOutput::stack),
+                ItemStackTemplate.CODEC.fieldOf("stack").forGetter(RecyclingOutput::template),
                 Codec.intRange(0, 100).fieldOf("chance").forGetter(RecyclingOutput::chance),
             ).apply(instance, ::RecyclingOutput)
         }
         val STREAM_CODEC: StreamCodec<RegistryFriendlyByteBuf, RecyclingOutput> = StreamCodec.composite(
-            ItemStack.STREAM_CODEC, RecyclingOutput::stack, ByteBufCodecs.VAR_INT, RecyclingOutput::chance, ::RecyclingOutput,
+            ItemStackTemplate.STREAM_CODEC, RecyclingOutput::template, ByteBufCodecs.VAR_INT, RecyclingOutput::chance, ::RecyclingOutput,
         )
     }
 }
@@ -102,7 +105,7 @@ data class RecyclingFluid(val id: String, val amount: Int) {
 }
 
 class RecyclingRecipe(val input: Ingredient, val count: Int, val outputs: List<RecyclingOutput>, val fluid: RecyclingFluid) :
-    MachineRecipe<MachineInput>(outputs.firstOrNull()?.stack ?: ItemStack.EMPTY) {
+    MachineRecipe<MachineInput>(outputs.firstOrNull()?.template) {
     override fun matches(input: MachineInput, level: Level) = input.size() == 1 && this.input.test(input.getItem(0)) && input.getItem(0).count >= count
     override val ingredients = listOf(input)
     override fun getType() = GsRecipes.RECYCLING.get()

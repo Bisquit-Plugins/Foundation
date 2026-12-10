@@ -4,9 +4,7 @@
   "size": 25,
   "targets": [
     {
-      "state": {
-        "Name": "foundation:europa_grunt"
-      },
+      "state": "foundation:europa_grunt",
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "foundation:europa_surface_ice_2"

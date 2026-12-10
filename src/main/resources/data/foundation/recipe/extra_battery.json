@@ -18,8 +18,10 @@
     "R": {
       "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:modern_battery",
-      "components": {},
-      "strict": true
+      "components": {
+        "!foundation:energy": {}
+      },
+      "strict": false
     },
     "C": "minecraft:redstone",
     "Y": "foundation:sulfur"

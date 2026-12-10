@@ -38,7 +38,7 @@ object OxygenRefillRecipe : CustomRecipe() {
     }
 
     private fun available(supply: ItemStack) = if (supply.`is`(Protection.INFINITE_OXYGEN)) supply.maxDamage - supply.damageValue
-        else supply.getOrDefault(CanisterItem.CONTENTS, SimpleFluidContent.EMPTY).amount
+        else supply.get(CanisterItem.CONTENTS)?.amount ?: 0
 
     override fun matches(input: CraftingInput, level: Level) = contents(input) != null
 

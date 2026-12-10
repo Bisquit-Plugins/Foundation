@@ -8,18 +8,14 @@
         "predicate_type": "minecraft:block_match",
         "block": "minecraft:stone"
       },
-      "state": {
-        "Name": "foundation:aluminum_ore"
-      }
+      "state": "foundation:aluminum_ore"
     },
     {
       "target": {
         "predicate_type": "minecraft:tag_match",
         "tag": "minecraft:deepslate_ore_replaceables"
       },
-      "state": {
-        "Name": "foundation:deepslate_aluminum_ore"
-      }
+      "state": "foundation:deepslate_aluminum_ore"
     }
   ]
 }

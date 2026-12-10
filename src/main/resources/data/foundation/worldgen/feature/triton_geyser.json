@@ -9,19 +9,17 @@
     {
       "height": 1,
       "provider": {
-        "type": "minecraft:simple_state_provider",
-        "state": {
-          "Name": "foundation:triton_geyser"
-        }
+        "type": "minecraft:simple",
+        "state": "foundation:triton_geyser"
       }
     },
     {
       "height": 1,
       "provider": {
-        "type": "minecraft:simple_state_provider",
+        "type": "minecraft:simple",
         "state": {
-          "Name": "minecraft:water",
-          "Properties": {
+          "id": "minecraft:water",
+          "properties": {
             "level": "0"
           }
         }

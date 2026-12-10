@@ -11,8 +11,10 @@
     {
       "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:advanced_battery",
-      "components": {},
-      "strict": true
+      "components": {
+        "!foundation:energy": {}
+      },
+      "strict": false
     },
     "foundation:compressed_titanium"
   ],

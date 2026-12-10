@@ -39,7 +39,7 @@
           "potion": "minecraft:healing"
         }
       },
-      "strict": true
+      "strict": false
     },
     "H": {
       "neoforge:ingredient_type": "neoforge:components",
@@ -49,7 +49,7 @@
           "potion": "minecraft:long_night_vision"
         }
       },
-      "strict": true
+      "strict": false
     },
     "I": "foundation:red_parachute"
   }

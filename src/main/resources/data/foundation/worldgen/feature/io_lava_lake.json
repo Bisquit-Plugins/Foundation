@@ -1,25 +1,19 @@
 {
   "type": "foundation:io_surface_lake",
   "fluid": {
-    "type": "minecraft:simple_state_provider",
-    "state": {
-      "Name": "minecraft:lava"
-    }
+    "type": "minecraft:simple",
+    "state": "minecraft:lava"
   },
   "barrier": {
-    "type": "minecraft:weighted_state_provider",
+    "type": "minecraft:weighted",
     "entries": [
       {
         "weight": 15,
-        "data": {
-          "Name": "foundation:io_grunt"
-        }
+        "data": "foundation:io_grunt"
       },
       {
         "weight": 1,
-        "data": {
-          "Name": "foundation:io_volcanic_ore"
-        }
+        "data": "foundation:io_volcanic_ore"
       }
     ]
   }

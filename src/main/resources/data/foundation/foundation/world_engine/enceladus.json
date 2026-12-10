@@ -1,7 +1,5 @@
 {
-  "stone": {
-    "Name": "foundation:enceladus_grunt"
-  },
+  "stone": "foundation:enceladus_grunt",
   "sea_level": 64,
   "biome_map": {
     "height": 0,
@@ -25,9 +23,7 @@
       "blend_radius": 15,
       "layers": [
         {
-          "block": {
-            "Name": "minecraft:packed_ice"
-          },
+          "block": "minecraft:packed_ice",
           "replace": "foundation:enceladus_grunt",
           "top": {
             "surface": 0
@@ -38,9 +34,7 @@
           }
         },
         {
-          "block": {
-            "Name": "foundation:enceladus_snow"
-          },
+          "block": "foundation:enceladus_snow",
           "replace": "minecraft:packed_ice",
           "top": {
             "surface": 0
@@ -51,9 +45,7 @@
           }
         },
         {
-          "block": {
-            "Name": "minecraft:bedrock"
-          },
+          "block": "minecraft:bedrock",
           "top": {
             "y": 0,
             "jitter": 2
@@ -78,9 +70,7 @@
       "blend_radius": 10,
       "layers": [
         {
-          "block": {
-            "Name": "minecraft:packed_ice"
-          },
+          "block": "minecraft:packed_ice",
           "replace": "foundation:enceladus_grunt",
           "top": {
             "surface": 0
@@ -91,9 +81,7 @@
           }
         },
         {
-          "block": {
-            "Name": "foundation:enceladus_snow"
-          },
+          "block": "foundation:enceladus_snow",
           "replace": "minecraft:packed_ice",
           "top": {
             "surface": 0
@@ -104,9 +92,7 @@
           }
         },
         {
-          "block": {
-            "Name": "minecraft:bedrock"
-          },
+          "block": "minecraft:bedrock",
           "top": {
             "y": 0,
             "jitter": 2
@@ -131,9 +117,7 @@
       "blend_radius": 5,
       "layers": [
         {
-          "block": {
-            "Name": "minecraft:packed_ice"
-          },
+          "block": "minecraft:packed_ice",
           "replace": "foundation:enceladus_grunt",
           "top": {
             "surface": 0
@@ -144,9 +128,7 @@
           }
         },
         {
-          "block": {
-            "Name": "foundation:enceladus_snow"
-          },
+          "block": "foundation:enceladus_snow",
           "replace": "minecraft:packed_ice",
           "top": {
             "surface": 0
@@ -157,9 +139,7 @@
           }
         },
         {
-          "block": {
-            "Name": "minecraft:bedrock"
-          },
+          "block": "minecraft:bedrock",
           "top": {
             "y": 0,
             "jitter": 2

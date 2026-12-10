@@ -1,15 +1,11 @@
 {
   "type": "foundation:surface_lake",
   "fluid": {
-    "type": "minecraft:simple_state_provider",
-    "state": {
-      "Name": "minecraft:lava"
-    }
+    "type": "minecraft:simple",
+    "state": "minecraft:lava"
   },
   "barrier": {
-    "type": "minecraft:simple_state_provider",
-    "state": {
-      "Name": "foundation:miranda_stone"
-    }
+    "type": "minecraft:simple",
+    "state": "foundation:miranda_stone"
   }
 }

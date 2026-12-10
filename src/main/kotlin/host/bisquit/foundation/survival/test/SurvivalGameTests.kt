@@ -251,6 +251,7 @@ object SurvivalGameTests {
     /** Advances [ticks] player ticks of the survival rules in [environment]. */
     private fun Player.live(environment: Environment, ticks: Int) = repeat(ticks) {
         tickCount++
+        if (damageCooldownTime > 0) damageCooldownTime--
         if (invulnerableTime > 0) invulnerableTime--
         SurvivalFeature.tick(this, environment)
     }

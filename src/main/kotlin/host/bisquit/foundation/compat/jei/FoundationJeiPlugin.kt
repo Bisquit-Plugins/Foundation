@@ -218,8 +218,8 @@ private object TankSubtype : ISubtypeInterpreter<ItemStack> {
 
 private object CanisterSubtype : ISubtypeInterpreter<ItemStack> {
     override fun getSubtypeData(ingredient: ItemStack, context: UidContext): String {
-        val contents = ingredient.getOrDefault(CanisterItem.CONTENTS, SimpleFluidContent.EMPTY)
-        return "${BuiltInRegistries.FLUID.getKey(contents.fluid)}:${contents.amount}"
+        val contents = ingredient.get(CanisterItem.CONTENTS)
+        return contents?.let { "${BuiltInRegistries.FLUID.getKey(it.fluid.value())}:${it.amount}" } ?: "minecraft:empty:0"
     }
 }
 

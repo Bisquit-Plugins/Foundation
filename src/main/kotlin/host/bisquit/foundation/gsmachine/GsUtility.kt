@@ -3,19 +3,18 @@ package host.bisquit.foundation.gsmachine
 import host.bisquit.foundation.content.gs.blocks.ActivePadBlock
 import host.bisquit.foundation.content.gs.blocks.StorageModuleBlock
 import host.bisquit.foundation.energy.EnergyBuffer
+import host.bisquit.foundation.energy.energyHandler
 import host.bisquit.foundation.energy.gj
 import host.bisquit.foundation.machine.*
 import net.minecraft.core.BlockPos
+import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
+import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.AABB
-import net.neoforged.neoforge.capabilities.Capabilities
-import net.neoforged.neoforge.transfer.ResourceHandler
-import net.neoforged.neoforge.transfer.access.ItemAccess
-import net.neoforged.neoforge.transfer.item.ItemResource
-import net.neoforged.neoforge.transfer.item.PlayerInventoryWrapper
 
 object GsUtility : MachineFamily() {
     val STORAGE = blockEntity("modern_storage_module", ::ModernStorageBlockEntity)
@@ -53,21 +52,23 @@ class EnergyPadBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntit
 
     fun chargeStanding(entity: LivingEntity): Boolean {
         if (entity !is Player || disabled || redstoneOff || energy.stored <= gj(200)) return false
-        val inventory = PlayerInventoryWrapper.of(entity)
-        var charged = chargeFirst(inventory.armorSlots)
-        charged = chargeFirst(inventory.mainSlots) || charged
+        var charged = chargeFirst(ARMOR_SLOTS.map(entity::getItemBySlot))
+        charged = chargeFirst((0 until Inventory.INVENTORY_SIZE).map(entity.inventory::getItem)) || charged
         return charged
     }
 
-    private fun chargeFirst(slots: ResourceHandler<ItemResource>): Boolean {
-        for (index in 0 until slots.size()) {
-            if (slots.getResource(index).isEmpty) continue
-            val receiver = ItemAccess.forHandlerIndexStrict(slots, index).getCapability(Capabilities.Energy.ITEM) ?: continue
+    private fun chargeFirst(stacks: List<ItemStack>): Boolean {
+        for (stack in stacks) {
+            val receiver = stack.energyHandler ?: continue
             if (transact { receiver.insert(gj(350), it) } <= 0) continue
             energy.stored -= gj(200)
             return true
         }
         return false
+    }
+
+    companion object {
+        private val ARMOR_SLOTS = listOf(EquipmentSlot.FEET, EquipmentSlot.LEGS, EquipmentSlot.CHEST, EquipmentSlot.HEAD)
     }
 
     override fun tick() {

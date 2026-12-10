@@ -21,7 +21,7 @@ object PlayerFeature : Feature {
     private val menus = DeferredRegister.create(Registries.MENU, Foundation.ID)
     internal val gear = attachments.register("player_gear") { ->
         AttachmentType.builder { holder -> GearInventory(holder as? Player) }
-            .serialize(GearInventory.Serializer).copyOnDeath().build()
+            .serialize(GearInventory.Serializer).build()
     }
     internal val glassPalette = attachments.register("glass_palette") { ->
         AttachmentType.builder { -> GlassPalette() }.serialize(GlassPalette.CODEC).copyOnDeath()
@@ -36,6 +36,7 @@ object PlayerFeature : Feature {
         menus.register(modBus)
         modBus.addListener(GearNetwork::register)
         NeoForge.EVENT_BUS.addListener(PlayerGear::onDrops)
+        NeoForge.EVENT_BUS.addListener(PlayerGear::onClone)
         NeoForge.EVENT_BUS.addListener(PlayerGear::onTick)
         NeoForge.EVENT_BUS.addListener(PlayerGear::onLogin)
         NeoForge.EVENT_BUS.addListener(PlayerGear::onTracking)

@@ -8,9 +8,7 @@
         "predicate_type": "minecraft:block_match",
         "block": "foundation:moon_rock"
       },
-      "state": {
-        "Name": "foundation:moon_cheese_ore"
-      }
+      "state": "foundation:moon_cheese_ore"
     }
   ]
 }

@@ -4,9 +4,7 @@
   "size": 4,
   "targets": [
     {
-      "state": {
-        "Name": "foundation:oxygen_ice"
-      },
+      "state": "foundation:oxygen_ice",
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "foundation:haumea_stone"

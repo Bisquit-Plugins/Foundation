@@ -70,11 +70,11 @@ object RecipeGameTests {
             helper.assertTrue(result.`is`(tank.item) && result.damageValue == resultDamage && tank.damageValue == damage,
                 "Refill must copy and fill the tank with legacy rounding")
             val left = recipe.getRemainingItems(input)[0]
-            helper.assertTrue(left.getOrDefault(CanisterItem.CONTENTS, SimpleFluidContent.EMPTY).amount == remainder,
+            helper.assertTrue((left.get(CanisterItem.CONTENTS)?.amount ?: 0) == remainder,
                 "Refill must return $remainder mB of LOX")
             if (remainder == 0) helper.assertTrue(left.`is`(BuiltInRegistries.ITEM.getValue(Foundation.id("oil_canister"))),
                 "Exhausted LOX must return an empty canister")
-            helper.assertTrue(supply.getOrDefault(CanisterItem.CONTENTS, SimpleFluidContent.EMPTY).amount == amount, "Recipe preview must not consume LOX")
+            helper.assertTrue((supply.get(CanisterItem.CONTENTS)?.amount ?: 0) == amount, "Recipe preview must not consume LOX")
         }
         check(1000, 2700, 0, 750)
         check(250, 2700, 0, 0)

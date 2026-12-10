@@ -5,6 +5,7 @@ import host.bisquit.foundation.gsmachine.installedModules
 import host.bisquit.foundation.oxygen.Air
 import host.bisquit.foundation.oxygen.Breathability
 import net.minecraft.network.chat.Component
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.SimpleMenuProvider
 import net.minecraft.world.entity.player.Player
@@ -41,6 +42,14 @@ object PlayerGear {
             player.createItemStackToDrop(inventory.removeItemNoUpdate(slot.ordinal), true, false)?.let(event.drops::add)
         }
         inventory.setChanged()
+    }
+
+    internal fun onClone(event: PlayerEvent.Clone) {
+        val level = event.entity.level() as? ServerLevel ?: return
+        if (!event.isWasDeath) return
+        if (level.gameRules.get(GameRules.KEEP_INVENTORY)) {
+            event.entity.setData(PlayerFeature.gear, event.original.getData(PlayerFeature.gear).copyFor(event.entity))
+        }
     }
 
     internal fun onTick(event: PlayerTickEvent.Post) {

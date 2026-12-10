@@ -235,6 +235,7 @@ object FluidGameTests {
         val before = victim.health
         acid.entityInside(helper.level, pos, victim, InsideBlockEffectApplier.NOOP, true)
         helper.assertTrue(victim.health == before - 3f, "Acid must deal 3 damage")
+        victim.damageCooldownTime = 0
         victim.invulnerableTime = 0
         victim.tickCount = 2
         acid.entityInside(helper.level, pos, victim, InsideBlockEffectApplier.NOOP, true)

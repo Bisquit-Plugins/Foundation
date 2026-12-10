@@ -1,11 +1,7 @@
 {
-  "stone": {
-    "Name": "foundation:proxima_b_stone"
-  },
+  "stone": "foundation:proxima_b_stone",
   "sea_level": 70,
-  "sea": {
-    "Name": "minecraft:water"
-  },
+  "sea": "minecraft:water",
   "biome_map": {
     "height": 0,
     "persistence": 1,
@@ -28,9 +24,7 @@
       "blend_radius": 10,
       "layers": [
         {
-          "block": {
-            "Name": "foundation:proxima_b_rocky_surface"
-          },
+          "block": "foundation:proxima_b_rocky_surface",
           "replace": "foundation:proxima_b_stone",
           "top": {
             "surface": 0
@@ -42,9 +36,7 @@
           "under_liquid": true
         },
         {
-          "block": {
-            "Name": "minecraft:bedrock"
-          },
+          "block": "minecraft:bedrock",
           "top": {
             "y": 0
           },
@@ -70,9 +62,7 @@
       "blend_radius": 15,
       "layers": [
         {
-          "block": {
-            "Name": "foundation:proxima_b_mud"
-          },
+          "block": "foundation:proxima_b_mud",
           "replace": "foundation:proxima_b_stone",
           "top": {
             "surface": 0
@@ -84,9 +74,7 @@
           "under_liquid": true
         },
         {
-          "block": {
-            "Name": "foundation:proxima_b_grass"
-          },
+          "block": "foundation:proxima_b_grass",
           "replace": "foundation:proxima_b_mud",
           "top": {
             "surface": 0
@@ -97,9 +85,7 @@
           "under_liquid": false
         },
         {
-          "block": {
-            "Name": "minecraft:bedrock"
-          },
+          "block": "minecraft:bedrock",
           "top": {
             "y": 0
           },
@@ -125,9 +111,7 @@
       "blend_radius": 15,
       "layers": [
         {
-          "block": {
-            "Name": "foundation:proxima_b_subsurface"
-          },
+          "block": "foundation:proxima_b_subsurface",
           "replace": "foundation:proxima_b_stone",
           "top": {
             "surface": 0
@@ -139,9 +123,7 @@
           "under_liquid": true
         },
         {
-          "block": {
-            "Name": "foundation:proxima_b_surface"
-          },
+          "block": "foundation:proxima_b_surface",
           "replace": "foundation:proxima_b_subsurface",
           "top": {
             "surface": 0
@@ -152,9 +134,7 @@
           "under_liquid": false
         },
         {
-          "block": {
-            "Name": "minecraft:bedrock"
-          },
+          "block": "minecraft:bedrock",
           "top": {
             "y": 0,
             "jitter": 2
@@ -180,9 +160,7 @@
       "blend_radius": 15,
       "layers": [
         {
-          "block": {
-            "Name": "foundation:proxima_b_subsurface"
-          },
+          "block": "foundation:proxima_b_subsurface",
           "replace": "foundation:proxima_b_stone",
           "top": {
             "surface": 0
@@ -194,9 +172,7 @@
           "under_liquid": true
         },
         {
-          "block": {
-            "Name": "foundation:proxima_b_ice_surface"
-          },
+          "block": "foundation:proxima_b_ice_surface",
           "replace": "foundation:proxima_b_subsurface",
           "top": {
             "surface": 0
@@ -207,9 +183,7 @@
           "under_liquid": false
         },
         {
-          "block": {
-            "Name": "minecraft:bedrock"
-          },
+          "block": "minecraft:bedrock",
           "top": {
             "y": 0,
             "jitter": 2
@@ -235,9 +209,7 @@
       "blend_radius": 25,
       "layers": [
         {
-          "block": {
-            "Name": "foundation:proxima_b_subsurface"
-          },
+          "block": "foundation:proxima_b_subsurface",
           "replace": "foundation:proxima_b_stone",
           "top": {
             "surface": 0
@@ -249,9 +221,7 @@
           "under_liquid": true
         },
         {
-          "block": {
-            "Name": "foundation:proxima_b_ash_rock"
-          },
+          "block": "foundation:proxima_b_ash_rock",
           "replace": "foundation:proxima_b_subsurface",
           "top": {
             "surface": 0
@@ -262,9 +232,7 @@
           "under_liquid": false
         },
         {
-          "block": {
-            "Name": "minecraft:bedrock"
-          },
+          "block": "minecraft:bedrock",
           "top": {
             "y": 0,
             "jitter": 2
@@ -290,9 +258,7 @@
       "blend_radius": 15,
       "layers": [
         {
-          "block": {
-            "Name": "foundation:proxima_b_subsurface"
-          },
+          "block": "foundation:proxima_b_subsurface",
           "replace": "foundation:proxima_b_stone",
           "top": {
             "surface": 0
@@ -304,9 +270,7 @@
           "under_liquid": true
         },
         {
-          "block": {
-            "Name": "foundation:proxima_b_surface"
-          },
+          "block": "foundation:proxima_b_surface",
           "replace": "foundation:proxima_b_subsurface",
           "top": {
             "surface": 0
@@ -317,9 +281,7 @@
           "under_liquid": false
         },
         {
-          "block": {
-            "Name": "minecraft:bedrock"
-          },
+          "block": "minecraft:bedrock",
           "top": {
             "y": 0,
             "jitter": 2
@@ -336,9 +298,7 @@
     "replace": [
       "foundation:proxima_b_stone"
     ],
-    "lava": {
-      "Name": "minecraft:lava"
-    },
+    "lava": "minecraft:lava",
     "lava_level": 12,
     "range": 8,
     "frequency": 15,
@@ -348,9 +308,7 @@
     "replace": [
       "foundation:proxima_b_stone"
     ],
-    "lava": {
-      "Name": "minecraft:lava"
-    },
+    "lava": "minecraft:lava",
     "lava_level": 12,
     "range": 8,
     "frequency": 15,

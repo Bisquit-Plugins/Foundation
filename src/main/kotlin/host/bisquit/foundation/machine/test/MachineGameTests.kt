@@ -115,7 +115,7 @@ object MachineGameTests {
 
     @GameTest @JvmStatic
     fun gasRenderTags(helper: GameTestHelper) {
-        verifyRenderTags(helper, "GasCollectorBlockEntity", setOf("active", "visible", "RenderRadius"), finish = false)
+        verifyRenderTags(helper, "GasCollectorBlockEntity", setOf("active", "visible", "radius"), finish = false)
         verifyRenderTags(helper, "GasBurnerBlockEntity", setOf("active"))
     }
 
@@ -127,7 +127,7 @@ object MachineGameTests {
         verifyRenderTags(helper, "ArcLampBlockEntity", setOf("Rotation"), finish = false)
         verifyRenderTags(helper, "EmergencyPostBlockEntity", setOf("Open"), finish = false)
         verifyRenderTags(helper, "PlatformBlockEntity", setOf("Moving", "MovingY", "Lit", "Error"), finish = false)
-        verifyRenderTags(helper, "MagneticCraftingBlockEntity", emptySet(), finish = false)
+        verifyRenderTags(helper, "MagneticCraftingBlockEntity", setOf("Memory", "Remembers"), finish = false)
         verifyRenderTags(helper, "TelemetryBlockEntity", emptySet(), finish = false)
         verifyRenderTags(helper, "CryogenicBlockEntity", emptySet())
     }

@@ -22,8 +22,7 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.phys.HitResult
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
-import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.SimpleFluidContent
+import net.neoforged.neoforge.fluids.FluidStackTemplate
 import net.neoforged.neoforge.registries.DeferredRegister
 import net.neoforged.neoforge.transfer.ItemAccessResourceHandler
 import net.neoforged.neoforge.transfer.access.ItemAccess
@@ -33,7 +32,7 @@ import net.neoforged.neoforge.transfer.transaction.TransactionContext
 import kotlin.math.roundToInt
 
 class CanisterItem(val fluid: SpaceFluids.Entry, properties: Properties) : Item(
-    properties.stacksTo(1).delayedComponent(CONTENTS.get()) { SimpleFluidContent.copyOf(FluidStack(fluid.source.get(), CAPACITY)) },
+    properties.stacksTo(1).delayedComponent(CONTENTS.get()) { FluidStackTemplate(fluid.source, CAPACITY) },
 ) {
     override fun isBarVisible(stack: ItemStack) = true
     override fun getBarWidth(stack: ItemStack) = (13f * fillFraction(stack)).roundToInt()
@@ -69,17 +68,18 @@ class CanisterItem(val fluid: SpaceFluids.Entry, properties: Properties) : Item(
      */
     class Handler(access: ItemAccess) : ItemAccessResourceHandler<FluidResource>(access, 1) {
         override fun getResourceFrom(accessResource: ItemResource, index: Int): FluidResource =
-            if (accessResource.item is CanisterItem) FluidResource.of(accessResource.getOrDefault(CONTENTS, SimpleFluidContent.EMPTY).copy())
+            if (accessResource.item is CanisterItem) FluidResource.of(accessResource.get(CONTENTS))
             else FluidResource.EMPTY
 
         override fun getAmountFrom(accessResource: ItemResource, index: Int) =
-            if (accessResource.item is CanisterItem) accessResource.getOrDefault(CONTENTS, SimpleFluidContent.EMPTY).amount else 0
+            if (accessResource.item is CanisterItem) accessResource.get(CONTENTS)?.amount ?: 0 else 0
 
         override fun update(accessResource: ItemResource, index: Int, newResource: FluidResource, newAmount: Int): ItemResource {
             if (newAmount == 0) return ItemResource.of(emptyCanister())
             val canister = SpaceFluids.forCanister(newResource.fluid)?.canisterId ?: return ItemResource.EMPTY
             val item = BuiltInRegistries.ITEM.getValue(Foundation.id(canister))
-            return ItemResource.of(item, accessResource.componentsPatch).with(CONTENTS, SimpleFluidContent.copyOf(newResource.toStack(newAmount)))
+            return ItemResource.of(item, accessResource.componentsPatch)
+                .with(CONTENTS, FluidStackTemplate(newResource.fluid, newAmount, newResource.componentsPatch))
         }
 
         override fun isValid(index: Int, resource: FluidResource) = SpaceFluids.forCanister(resource.fluid) != null
@@ -97,11 +97,11 @@ class CanisterItem(val fluid: SpaceFluids.Entry, properties: Properties) : Item(
         private const val DOSE = 125
         val components = DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, Foundation.ID)
         val CONTENTS = components.register("canister_contents") { ->
-            DataComponentType.builder<SimpleFluidContent>().persistent(SimpleFluidContent.CODEC)
-                .networkSynchronized(SimpleFluidContent.STREAM_CODEC).build()
+            DataComponentType.builder<FluidStackTemplate>().persistent(FluidStackTemplate.CODEC)
+                .networkSynchronized(FluidStackTemplate.STREAM_CODEC).build()
         }
 
-        fun fillFraction(stack: ItemStack) = stack.getOrDefault(CONTENTS, SimpleFluidContent.EMPTY).amount.toFloat() / CAPACITY
+        fun fillFraction(stack: ItemStack) = (stack.get(CONTENTS)?.amount ?: 0).toFloat() / CAPACITY
 
         fun emptyCanister() = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("oil_canister"))).apply { remove(CONTENTS) }
 

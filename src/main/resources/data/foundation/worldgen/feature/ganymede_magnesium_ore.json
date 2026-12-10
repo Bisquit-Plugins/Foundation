@@ -8,9 +8,7 @@
         "predicate_type": "minecraft:block_match",
         "block": "foundation:ganymede_stone"
       },
-      "state": {
-        "Name": "foundation:ganymede_magnesium_ore"
-      }
+      "state": "foundation:ganymede_magnesium_ore"
     }
   ]
 }

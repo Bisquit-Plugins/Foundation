@@ -11,7 +11,7 @@ import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.material.Fluids
 import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.SimpleFluidContent
+import net.neoforged.neoforge.fluids.FluidStackTemplate
 
 internal data class RefiningConversion(val oils: List<FluidStack>, val fuel: FluidStack)
 internal data class LiquefyingConversion(val input: FluidStack, val output: FluidStack, val product: Int, val atmospheric: Boolean = false)
@@ -65,7 +65,7 @@ internal object RefiningRecipes {
         val entry = SpaceFluids.forCanister(fluid.fluid) ?: return ItemStack.EMPTY
         val id = entry.canisterId ?: return ItemStack.EMPTY
         return ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(id))).apply {
-            set(CanisterItem.CONTENTS, SimpleFluidContent.copyOf(FluidStack(entry.source, fluid.amount)))
+            set(CanisterItem.CONTENTS, FluidStackTemplate(entry.source, fluid.amount))
         }
     }
 }

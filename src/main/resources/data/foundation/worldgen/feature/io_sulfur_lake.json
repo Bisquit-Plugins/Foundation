@@ -1,15 +1,11 @@
 {
   "type": "foundation:io_surface_lake",
   "fluid": {
-    "type": "minecraft:simple_state_provider",
-    "state": {
-      "Name": "foundation:sulphuric_acid"
-    }
+    "type": "minecraft:simple",
+    "state": "foundation:sulphuric_acid"
   },
   "barrier": {
-    "type": "minecraft:simple_state_provider",
-    "state": {
-      "Name": "foundation:io_grunt"
-    }
+    "type": "minecraft:simple",
+    "state": "foundation:io_grunt"
   }
 }

@@ -4,9 +4,7 @@
   "size": 26,
   "targets": [
     {
-      "state": {
-        "Name": "foundation:barnarda_c1_icy_subsurface"
-      },
+      "state": "foundation:barnarda_c1_icy_subsurface",
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "foundation:barnarda_c1_stone"

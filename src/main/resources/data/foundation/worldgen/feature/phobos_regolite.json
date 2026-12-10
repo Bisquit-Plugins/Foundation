@@ -8,9 +8,7 @@
         "predicate_type": "minecraft:block_match",
         "block": "foundation:phobos_stone"
       },
-      "state": {
-        "Name": "foundation:phobos_regolite"
-      }
+      "state": "foundation:phobos_regolite"
     }
   ]
 }

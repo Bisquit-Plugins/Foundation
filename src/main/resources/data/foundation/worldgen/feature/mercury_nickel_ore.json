@@ -8,9 +8,7 @@
         "predicate_type": "minecraft:block_match",
         "block": "foundation:mercury_stone"
       },
-      "state": {
-        "Name": "foundation:mercury_nickel_ore"
-      }
+      "state": "foundation:mercury_nickel_ore"
     }
   ]
 }

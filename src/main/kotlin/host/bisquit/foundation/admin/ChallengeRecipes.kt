@@ -7,6 +7,7 @@ import net.minecraft.core.registries.Registries
 import net.minecraft.resources.Identifier
 import net.minecraft.tags.TagKey
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.ItemStackTemplate
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.crafting.CraftingInput
 import net.minecraft.world.item.crafting.Ingredient
@@ -18,14 +19,14 @@ internal object ChallengeRecipes {
     private val steel = TagKey.create(Registries.ITEM, Identifier.parse("c:ingots/steel"))
     private val shaped by lazy {
         listOf(
-            ShapedCompressingRecipe(ShapedRecipePattern.of(mapOf('X' to Ingredient.of(Blocks.COBBLESTONE)), "XXX", "XXX", "XXX"), ItemStack(Blocks.GRAVEL, 9)),
-            ShapedCompressingRecipe(ShapedRecipePattern.of(mapOf('X' to Ingredient.of(Blocks.GRAVEL)), "XXX", "XXX", "XXX"), ItemStack(Blocks.SAND, 9)),
+            ShapedCompressingRecipe(ShapedRecipePattern.of(mapOf('X' to Ingredient.of(Blocks.COBBLESTONE)), "XXX", "XXX", "XXX"), ItemStackTemplate(Blocks.GRAVEL.asItem(), 9)),
+            ShapedCompressingRecipe(ShapedRecipePattern.of(mapOf('X' to Ingredient.of(Blocks.GRAVEL)), "XXX", "XXX", "XXX"), ItemStackTemplate(Blocks.SAND.asItem(), 9)),
             ShapedCompressingRecipe(ShapedRecipePattern.of(mapOf('X' to Ingredient.of(Blocks.SAND), 'B' to Ingredient.of(Items.WATER_BUCKET)), "XXX",
-                "XBX", "XXX"), ItemStack(Blocks.CLAY, 8)),
+                "XBX", "XXX"), ItemStackTemplate(Blocks.CLAY.asItem(), 8)),
             ShapedCompressingRecipe(ShapedRecipePattern.of(mapOf('X' to Ingredient.of(Blocks.SAND), 'F' to Ingredient.of(Items.ROTTEN_FLESH),
-                'E' to Ingredient.of(Items.FERMENTED_SPIDER_EYE)), "XFX", "FEF", "XFX"), ItemStack(Blocks.SOUL_SAND, 4)),
+                'E' to Ingredient.of(Items.FERMENTED_SPIDER_EYE)), "XFX", "FEF", "XFX"), ItemStackTemplate(Blocks.SOUL_SAND.asItem(), 4)),
             ShapedCompressingRecipe(ShapedRecipePattern.of(mapOf('X' to Ingredient.of(Blocks.STONE), 'B' to Ingredient.of(Items.BLAZE_POWDER)), "XXX",
-                "XBX", "XXX"), ItemStack(Blocks.OBSIDIAN)),
+                "XBX", "XXX"), ItemStackTemplate(Blocks.OBSIDIAN.asItem())),
         )
     }
 

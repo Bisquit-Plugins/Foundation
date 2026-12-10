@@ -14,26 +14,38 @@
     "A": {
       "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:space_suit_head",
-      "components": {},
-      "strict": true
+      "components": {
+        "!foundation:energy": {},
+        "!foundation:space_suit_modules": {}
+      },
+      "strict": false
     },
     "B": {
       "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:space_suit_chestplate",
-      "components": {},
-      "strict": true
+      "components": {
+        "!foundation:energy": {},
+        "!foundation:space_suit_modules": {}
+      },
+      "strict": false
     },
     "C": {
       "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:space_suit_leggings",
-      "components": {},
-      "strict": true
+      "components": {
+        "!foundation:energy": {},
+        "!foundation:space_suit_modules": {}
+      },
+      "strict": false
     },
     "D": {
       "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:space_suit_feet",
-      "components": {},
-      "strict": true
+      "components": {
+        "!foundation:energy": {},
+        "!foundation:space_suit_modules": {}
+      },
+      "strict": false
     },
     "E": "foundation:thermal_padding_helmet",
     "F": "foundation:thermal_padding_chestplate",

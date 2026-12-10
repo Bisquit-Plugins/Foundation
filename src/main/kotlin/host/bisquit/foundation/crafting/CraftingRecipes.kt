@@ -10,6 +10,7 @@ import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.resources.Identifier
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.ItemStackTemplate
 import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.item.crafting.RecipeInput
 import net.minecraft.world.level.Level
@@ -19,7 +20,7 @@ data class CircuitInput(val stacks: List<ItemStack>) : RecipeInput {
     override fun size() = stacks.size
 }
 
-class CircuitFabricatingRecipe(val inputs: List<Ingredient>, result: ItemStack) : MachineRecipe<CircuitInput>(result) {
+class CircuitFabricatingRecipe(val inputs: List<Ingredient>, override val resultTemplate: ItemStackTemplate) : MachineRecipe<CircuitInput>(resultTemplate) {
     init { require(inputs.size == 5) { "A circuit fabricating recipe needs five ingredients" } }
 
     /** Plain ingredients refuse stacks with extra components, except the NoPlacing-only custom data LevelUp left behind. */
@@ -39,12 +40,12 @@ class CircuitFabricatingRecipe(val inputs: List<Ingredient>, result: ItemStack) 
         val CODEC: MapCodec<CircuitFabricatingRecipe> = RecordCodecBuilder.mapCodec { instance ->
             instance.group(
                 Ingredient.CODEC.listOf().fieldOf("ingredients").forGetter(CircuitFabricatingRecipe::inputs),
-                MachineRecipe.RESULT_CODEC.fieldOf("result").forGetter(CircuitFabricatingRecipe::result),
+                ItemStackTemplate.CODEC.fieldOf("result").forGetter(CircuitFabricatingRecipe::resultTemplate),
             ).apply(instance, ::CircuitFabricatingRecipe)
         }
         val STREAM_CODEC: StreamCodec<RegistryFriendlyByteBuf, CircuitFabricatingRecipe> = StreamCodec.composite(
             Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list()), CircuitFabricatingRecipe::inputs,
-            ItemStack.STREAM_CODEC, CircuitFabricatingRecipe::result,
+            ItemStackTemplate.STREAM_CODEC, CircuitFabricatingRecipe::resultTemplate,
             ::CircuitFabricatingRecipe,
         )
     }
@@ -56,8 +57,8 @@ data class WorkbenchInput(val page: Identifier, val stacks: List<ItemStack>) : R
 }
 
 /** Slot numbers are the workbench matrix numbers, starting at one. Unspecified slots must be empty. */
-class RocketAssemblerRecipe(val page: Identifier, val inputs: Map<Int, Ingredient>, result: ItemStack) :
-    MachineRecipe<WorkbenchInput>(result) {
+class RocketAssemblerRecipe(val page: Identifier, val inputs: Map<Int, Ingredient>, override val resultTemplate: ItemStackTemplate) :
+    MachineRecipe<WorkbenchInput>(resultTemplate) {
     init {
         require(inputs.isNotEmpty() && inputs.keys.all { it in 1..25 }) { "Invalid workbench slot numbers" }
     }
@@ -79,14 +80,14 @@ class RocketAssemblerRecipe(val page: Identifier, val inputs: Map<Int, Ingredien
             instance.group(
                 Identifier.CODEC.fieldOf("page").forGetter(RocketAssemblerRecipe::page),
                 INPUTS.fieldOf("ingredients").forGetter(RocketAssemblerRecipe::inputs),
-                MachineRecipe.RESULT_CODEC.fieldOf("result").forGetter(RocketAssemblerRecipe::result),
+                ItemStackTemplate.CODEC.fieldOf("result").forGetter(RocketAssemblerRecipe::resultTemplate),
             ).apply(instance, ::RocketAssemblerRecipe)
         }
         val STREAM_CODEC: StreamCodec<RegistryFriendlyByteBuf, RocketAssemblerRecipe> = StreamCodec.composite(
             Identifier.STREAM_CODEC, RocketAssemblerRecipe::page,
             ByteBufCodecs.map<RegistryFriendlyByteBuf, Int, Ingredient, Map<Int, Ingredient>>(::HashMap, ByteBufCodecs.VAR_INT,
                 Ingredient.CONTENTS_STREAM_CODEC, 25), RocketAssemblerRecipe::inputs,
-            ItemStack.STREAM_CODEC, RocketAssemblerRecipe::result,
+            ItemStackTemplate.STREAM_CODEC, RocketAssemblerRecipe::resultTemplate,
             ::RocketAssemblerRecipe,
         )
     }

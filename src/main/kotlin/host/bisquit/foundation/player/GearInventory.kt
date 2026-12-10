@@ -61,6 +61,13 @@ class GearInventory internal constructor(private val owner: Player? = null) : Si
         loading = false
     }
 
+    internal fun copyFor(player: Player) = GearInventory(player).apply {
+        loading = true
+        for (slot in GearSlot.entries) setItem(slot.ordinal, this@GearInventory[slot].copy())
+        previous = GearSlot.entries.map { this[it].copy() }
+        loading = false
+    }
+
     internal object Serializer : IAttachmentSerializer<GearInventory> {
         override fun write(attachment: GearInventory, output: ValueOutput): Boolean {
             val items = output.list("Items", ItemStackWithSlot.CODEC)

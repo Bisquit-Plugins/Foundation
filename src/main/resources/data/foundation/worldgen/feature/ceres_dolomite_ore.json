@@ -8,9 +8,7 @@
         "predicate_type": "minecraft:block_match",
         "block": "foundation:ceres_subgrunt"
       },
-      "state": {
-        "Name": "foundation:ceres_dolomite_ore"
-      }
+      "state": "foundation:ceres_dolomite_ore"
     }
   ]
 }

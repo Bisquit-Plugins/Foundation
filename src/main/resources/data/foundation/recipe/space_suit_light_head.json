@@ -19,8 +19,10 @@
     "V": {
       "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:advanced_battery",
-      "components": {},
-      "strict": true
+      "components": {
+        "!foundation:energy": {}
+      },
+      "strict": false
     },
     "Z": "foundation:cobalt_helmet",
     "W": [

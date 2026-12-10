@@ -8,9 +8,7 @@
         "predicate_type": "minecraft:block_match",
         "block": "foundation:venus_hard_rock"
       },
-      "state": {
-        "Name": "foundation:venus_tin_ore"
-      }
+      "state": "foundation:venus_tin_ore"
     }
   ]
 }

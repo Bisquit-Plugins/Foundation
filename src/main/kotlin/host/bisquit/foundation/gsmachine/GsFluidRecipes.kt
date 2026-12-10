@@ -16,43 +16,54 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.fluids.FluidStack
+import net.neoforged.neoforge.fluids.FluidStackTemplate
 
 class FluidMachineInput(val fluid: FluidStack = FluidStack.EMPTY, val block: BlockState? = null) : RecipeInput {
     override fun size() = 0
     override fun getItem(index: Int): ItemStack = throw IndexOutOfBoundsException(index)
 }
 
-class GeneratorFuelRecipe(val fuel: FluidStack, val gas: Boolean, val duration: Int, val multiplier: Float, val alternatives: List<FluidStack>) :
-    MachineRecipe<FluidMachineInput>(ItemStack.EMPTY) {
-    override fun matches(input: FluidMachineInput, level: Level) = FluidStack.isSameFluidSameComponents(fuel, input.fluid) ||
-        alternatives.any { FluidStack.isSameFluidSameComponents(it, input.fluid) }
+class GeneratorFuelRecipe(
+    val fuelTemplate: FluidStackTemplate,
+    val gas: Boolean,
+    val duration: Int,
+    val multiplier: Float,
+    val alternativeTemplates: List<FluidStackTemplate>,
+) : MachineRecipe<FluidMachineInput>() {
+    val fuel: FluidStack get() = fuelTemplate.create()
+    val alternatives: List<FluidStack> get() = alternativeTemplates.map(FluidStackTemplate::create)
+
+    override fun matches(input: FluidMachineInput, level: Level) = FluidStack.isSameFluidSameComponents(input.fluid, fuelTemplate) ||
+        alternativeTemplates.any { FluidStack.isSameFluidSameComponents(input.fluid, it) }
     override fun getType() = GsFluidRecipes.GENERATOR_FUEL.get()
     override fun getSerializer() = GsFluidRecipes.GENERATOR_SERIALIZER.get()
 
     companion object {
         val CODEC: MapCodec<GeneratorFuelRecipe> = RecordCodecBuilder.mapCodec { i ->
             i.group(
-                FluidStack.CODEC.fieldOf("fuel").forGetter(GeneratorFuelRecipe::fuel),
+                FluidStackTemplate.CODEC.fieldOf("fuel").forGetter(GeneratorFuelRecipe::fuelTemplate),
                 Codec.BOOL.fieldOf("gas").forGetter(GeneratorFuelRecipe::gas),
                 Codec.intRange(1, Int.MAX_VALUE).fieldOf("duration").forGetter(GeneratorFuelRecipe::duration),
                 Codec.FLOAT.fieldOf("multiplier").forGetter(GeneratorFuelRecipe::multiplier),
-                FluidStack.CODEC.listOf().optionalFieldOf("alternatives", emptyList()).forGetter(GeneratorFuelRecipe::alternatives),
+                FluidStackTemplate.CODEC.listOf().optionalFieldOf("alternatives", emptyList()).forGetter(GeneratorFuelRecipe::alternativeTemplates),
             ).apply(i, ::GeneratorFuelRecipe)
         }
         val STREAM_CODEC: StreamCodec<RegistryFriendlyByteBuf, GeneratorFuelRecipe> = StreamCodec.composite(
-            FluidStack.STREAM_CODEC, GeneratorFuelRecipe::fuel,
+            FluidStackTemplate.STREAM_CODEC, GeneratorFuelRecipe::fuelTemplate,
             ByteBufCodecs.BOOL, GeneratorFuelRecipe::gas,
             ByteBufCodecs.VAR_INT, GeneratorFuelRecipe::duration,
             ByteBufCodecs.FLOAT, GeneratorFuelRecipe::multiplier,
-            FluidStack.STREAM_CODEC.apply(ByteBufCodecs.list()), GeneratorFuelRecipe::alternatives,
+            FluidStackTemplate.STREAM_CODEC.apply(ByteBufCodecs.list()), GeneratorFuelRecipe::alternativeTemplates,
             ::GeneratorFuelRecipe,
         )
     }
 }
 
 /** The extractor maps blocks to a renewable fluid source. */
-class LiquidExtractingRecipe(val blocks: List<Block>, val fluid: FluidStack) :
-    MachineRecipe<FluidMachineInput>(ItemStack.EMPTY) {
+class LiquidExtractingRecipe(val blocks: List<Block>, val fluidTemplate: FluidStackTemplate) :
+    MachineRecipe<FluidMachineInput>() {
+    val fluid: FluidStack get() = fluidTemplate.create()
+
     override fun matches(input: FluidMachineInput, level: Level) = input.block?.block in blocks
     override fun getType() = GsFluidRecipes.LIQUID_EXTRACTING.get()
     override fun getSerializer() = GsFluidRecipes.EXTRACTING_SERIALIZER.get()
@@ -61,35 +72,42 @@ class LiquidExtractingRecipe(val blocks: List<Block>, val fluid: FluidStack) :
         val CODEC: MapCodec<LiquidExtractingRecipe> = RecordCodecBuilder.mapCodec { i ->
             i.group(
                 BuiltInRegistries.BLOCK.byNameCodec().listOf().fieldOf("blocks").forGetter(LiquidExtractingRecipe::blocks),
-                FluidStack.CODEC.fieldOf("fluid").forGetter(LiquidExtractingRecipe::fluid),
+                FluidStackTemplate.CODEC.fieldOf("fluid").forGetter(LiquidExtractingRecipe::fluidTemplate),
             ).apply(i, ::LiquidExtractingRecipe)
         }
         val STREAM_CODEC: StreamCodec<RegistryFriendlyByteBuf, LiquidExtractingRecipe> = StreamCodec.composite(
             ByteBufCodecs.registry(Registries.BLOCK).apply(ByteBufCodecs.list()), LiquidExtractingRecipe::blocks,
-            FluidStack.STREAM_CODEC, LiquidExtractingRecipe::fluid,
+            FluidStackTemplate.STREAM_CODEC, LiquidExtractingRecipe::fluidTemplate,
             ::LiquidExtractingRecipe,
         )
     }
 }
 
-class LiquidSeparatingRecipe(val input: FluidStack, val first: FluidStack, val second: FluidStack) :
-    MachineRecipe<FluidMachineInput>(ItemStack.EMPTY) {
-    override fun matches(input: FluidMachineInput, level: Level) = FluidStack.isSameFluidSameComponents(this.input, input.fluid)
+class LiquidSeparatingRecipe(
+    val inputTemplate: FluidStackTemplate,
+    val firstTemplate: FluidStackTemplate,
+    val secondTemplate: FluidStackTemplate,
+) : MachineRecipe<FluidMachineInput>() {
+    val input: FluidStack get() = inputTemplate.create()
+    val first: FluidStack get() = firstTemplate.create()
+    val second: FluidStack get() = secondTemplate.create()
+
+    override fun matches(input: FluidMachineInput, level: Level) = FluidStack.isSameFluidSameComponents(input.fluid, inputTemplate)
     override fun getType() = GsFluidRecipes.LIQUID_SEPARATING.get()
     override fun getSerializer() = GsFluidRecipes.SEPARATING_SERIALIZER.get()
 
     companion object {
         val CODEC: MapCodec<LiquidSeparatingRecipe> = RecordCodecBuilder.mapCodec { i ->
             i.group(
-                FluidStack.CODEC.fieldOf("input").forGetter(LiquidSeparatingRecipe::input),
-                FluidStack.CODEC.fieldOf("first").forGetter(LiquidSeparatingRecipe::first),
-                FluidStack.CODEC.fieldOf("second").forGetter(LiquidSeparatingRecipe::second),
+                FluidStackTemplate.CODEC.fieldOf("input").forGetter(LiquidSeparatingRecipe::inputTemplate),
+                FluidStackTemplate.CODEC.fieldOf("first").forGetter(LiquidSeparatingRecipe::firstTemplate),
+                FluidStackTemplate.CODEC.fieldOf("second").forGetter(LiquidSeparatingRecipe::secondTemplate),
             ).apply(i, ::LiquidSeparatingRecipe)
         }
         val STREAM_CODEC: StreamCodec<RegistryFriendlyByteBuf, LiquidSeparatingRecipe> = StreamCodec.composite(
-            FluidStack.STREAM_CODEC, LiquidSeparatingRecipe::input,
-            FluidStack.STREAM_CODEC, LiquidSeparatingRecipe::first,
-            FluidStack.STREAM_CODEC, LiquidSeparatingRecipe::second,
+            FluidStackTemplate.STREAM_CODEC, LiquidSeparatingRecipe::inputTemplate,
+            FluidStackTemplate.STREAM_CODEC, LiquidSeparatingRecipe::firstTemplate,
+            FluidStackTemplate.STREAM_CODEC, LiquidSeparatingRecipe::secondTemplate,
             ::LiquidSeparatingRecipe,
         )
     }

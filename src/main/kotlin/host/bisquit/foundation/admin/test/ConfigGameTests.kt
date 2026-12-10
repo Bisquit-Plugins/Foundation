@@ -204,12 +204,13 @@ object ConfigGameTests {
         val flags = AdminConfig.challengeFlags.get()
         try {
             AdminConfig.quickMode.set(true)
-            val recipe = ShapelessCompressingRecipe(listOf(Ingredient.of(Items.IRON_INGOT)), stack("compressed_iron"))
+            val recipe = ShapelessCompressingRecipe(listOf(Ingredient.of(Items.IRON_INGOT)), net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(stack("compressed_iron")))
             val input = CraftingInput.of(1, 1, listOf(ItemStack(Items.IRON_INGOT)))
             helper.assertTrue(recipe.assemble(input).count == 2, "Quick mode must double compressed output")
             AdminConfig.hardMode.set(true)
             val player = helper.makeMockPlayer(GameType.SURVIVAL).apply { snapTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5))) }
             val first = OxygenRules.tick(player, testEnvironment(), Air.NONE, SurvivalState())
+            player.damageCooldownTime = 0
             player.invulnerableTime = 0
             val before = player.health
             OxygenRules.tick(player, testEnvironment(), Air.NONE, first.copy(nextSuffocation = 0))

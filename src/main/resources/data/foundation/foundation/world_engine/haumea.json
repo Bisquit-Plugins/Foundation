@@ -1,7 +1,5 @@
 {
-  "stone": {
-    "Name": "foundation:haumea_stone"
-  },
+  "stone": "foundation:haumea_stone",
   "sea_level": 64,
   "biome_map": {
     "height": 0,
@@ -25,9 +23,7 @@
       "blend_radius": 30,
       "layers": [
         {
-          "block": {
-            "Name": "foundation:haumea_ground"
-          },
+          "block": "foundation:haumea_ground",
           "replace": "foundation:haumea_stone",
           "top": {
             "surface": 0
@@ -38,9 +34,7 @@
           }
         },
         {
-          "block": {
-            "Name": "minecraft:bedrock"
-          },
+          "block": "minecraft:bedrock",
           "top": {
             "y": 0,
             "jitter": 2
@@ -65,9 +59,7 @@
       "blend_radius": 10,
       "layers": [
         {
-          "block": {
-            "Name": "foundation:dry_ice"
-          },
+          "block": "foundation:dry_ice",
           "replace": "foundation:haumea_stone",
           "top": {
             "surface": 0
@@ -78,9 +70,7 @@
           }
         },
         {
-          "block": {
-            "Name": "minecraft:bedrock"
-          },
+          "block": "minecraft:bedrock",
           "top": {
             "y": 0,
             "jitter": 2

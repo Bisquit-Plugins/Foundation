@@ -373,7 +373,10 @@ object MinerGameTests {
     }
 
     /** Takes up to a stack from a dock cargo slot through the automation rules, as a pipe would. */
-    private fun MinerBase.pull(slot: Int) = inventory.automation.let { items -> transact { items.extract(slot, items.getResource(slot), 64, it) } }
+    private fun MinerBase.pull(slot: Int) = inventory.automation.let { items ->
+        val resource = items.getResource(slot)
+        if (resource.isEmpty) 0 else transact { items.extract(slot, resource, 64, it) }
+    }
 
     private fun GameTestHelper.base(powered: Boolean = true): MinerBase {
         val single = block("miner_base") as MinerBaseSingleBlock

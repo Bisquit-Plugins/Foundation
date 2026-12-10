@@ -51,7 +51,11 @@ object SkyGameTests {
             val registry = helper.level.registryAccess().celestialBodies
             for ((id, profile) in SkyData.profiles) if (profile.planetBelow) registry.getValue(Foundation.id(id))?.icon?.let(::add)
         }
-        val missing = textures.filter { SkyGameTests::class.java.getResource("/assets/${it.namespace}/${it.path}") == null }
+        val hasVanillaAssets = SkyGameTests::class.java.getResource("/assets/minecraft/textures/environment/rain.png") != null
+        val missing = textures.filter {
+            (hasVanillaAssets || it.namespace != "minecraft") &&
+                SkyGameTests::class.java.getResource("/assets/${it.namespace}/${it.path}") == null
+        }
         helper.assertTrue(missing.isEmpty(), "Sky textures missing from the development classpath: $missing")
         helper.succeed()
     }

@@ -41,6 +41,7 @@ import host.bisquit.foundation.oxygen.AirLockController
 import host.bisquit.foundation.oxygen.AirLockFrameBlock
 import host.bisquit.foundation.refining.Terraformer
 import host.bisquit.foundation.mob.EvolvedCreeper
+import host.bisquit.foundation.mob.EvolvedEnderman
 import host.bisquit.foundation.mob.Juicer
 import host.bisquit.foundation.mob.test.loadTag
 import host.bisquit.foundation.mob.test.savedTag
@@ -92,7 +93,7 @@ import net.minecraft.world.level.material.Fluids
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.SimpleFluidContent
+import net.neoforged.neoforge.fluids.FluidStackTemplate
 import net.neoforged.neoforge.transfer.fluid.FluidResource
 import net.neoforged.neoforge.registries.NeoForgeRegistries
 import java.lang.reflect.Modifier
@@ -313,6 +314,7 @@ object PersistenceGameTests : GameTestGenerator {
             is Boss -> entity.linkSpawner(helper.absolutePos(BlockPos(4, 2, 4)))
             is Juicer -> entity.hanging = true
             is EvolvedCreeper -> entity.isBaby = true
+            is EvolvedEnderman -> entity.target = null
             is Flag -> {
                 entity.ownerName = "persistence"
                 entity.facingAngle = 123
@@ -590,13 +592,14 @@ object PersistenceGameTests : GameTestGenerator {
             set(SurvivalFeature.shieldTime, 137)
             set(SuitFeature.ENABLED, true)
             set(GsModification.MODULES, listOf("speed", "epp"))
-            set(CanisterItem.CONTENTS, SimpleFluidContent.copyOf(FluidStack(SpaceFluids.FUEL.source.get(), 731)))
+            set(CanisterItem.CONTENTS, FluidStackTemplate(SpaceFluids.FUEL.source, 731))
+            set(GadgetFeature.coolsAt, 1371L)
         }
         val ops = helper.level.registryAccess().createSerializationContext(NbtOps.INSTANCE)
         val restored = ItemStack.CODEC.parse(ops, ItemStack.CODEC.encodeStart(ops, original).orThrow).orThrow
         helper.assertTrue(ItemStack.matches(original, restored), "Every item component must survive stack serialization")
         val registered = BuiltInRegistries.DATA_COMPONENT_TYPE.keySet().filter { it.namespace == Foundation.ID }
-        helper.assertTrue(registered.size == 7, "New item components need non-default persistence coverage: $registered")
+        helper.assertTrue(registered.size == 8, "New item components need non-default persistence coverage: $registered")
         registered.forEach { Foundation.LOGGER.info("PERSISTENCE INVENTORY component {}", it.path) }
         helper.succeed()
     }

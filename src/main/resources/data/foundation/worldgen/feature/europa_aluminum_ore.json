@@ -4,9 +4,7 @@
   "size": 8,
   "targets": [
     {
-      "state": {
-        "Name": "foundation:europa_aluminum_ore"
-      },
+      "state": "foundation:europa_aluminum_ore",
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "foundation:europa_stone"

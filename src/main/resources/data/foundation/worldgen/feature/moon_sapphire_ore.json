@@ -6,18 +6,14 @@
         "predicate_type": "minecraft:block_match",
         "block": "foundation:moon_dirt"
       },
-      "state": {
-        "Name": "foundation:moon_sapphire_ore"
-      }
+      "state": "foundation:moon_sapphire_ore"
     },
     {
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "foundation:moon_rock"
       },
-      "state": {
-        "Name": "foundation:moon_sapphire_ore"
-      }
+      "state": "foundation:moon_sapphire_ore"
     }
   ]
 }

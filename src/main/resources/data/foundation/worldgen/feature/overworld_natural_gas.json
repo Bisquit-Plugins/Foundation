@@ -8,9 +8,7 @@
         "predicate_type": "minecraft:block_match",
         "block": "minecraft:stone"
       },
-      "state": {
-        "Name": "foundation:natural_gas"
-      }
+      "state": "foundation:natural_gas"
     }
   ]
 }

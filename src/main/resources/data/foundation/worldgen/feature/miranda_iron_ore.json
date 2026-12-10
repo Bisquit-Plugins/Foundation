@@ -8,9 +8,7 @@
         "predicate_type": "minecraft:block_match",
         "block": "foundation:miranda_stone_2"
       },
-      "state": {
-        "Name": "foundation:miranda_iron_ore"
-      }
+      "state": "foundation:miranda_iron_ore"
     }
   ]
 }

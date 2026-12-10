@@ -12,156 +12,100 @@
     "min_hollow": 0.6,
     "max_hollow": 0.8
   },
-  "rock": {
-    "Name": "foundation:asteroid_rock"
-  },
+  "rock": "foundation:asteroid_rock",
   "shells": [
     {
-      "block": {
-        "Name": "foundation:asteroid_rock"
-      },
+      "block": "foundation:asteroid_rock",
       "weight": 1,
       "thickness": 0.15
     },
     {
-      "block": {
-        "Name": "foundation:asteroid_rock_1"
-      },
+      "block": "foundation:asteroid_rock_1",
       "weight": 3,
       "thickness": 0.15
     },
     {
-      "block": {
-        "Name": "foundation:asteroid_rock_2"
-      },
+      "block": "foundation:asteroid_rock_2",
       "weight": 1,
       "thickness": 0.15
     },
     {
-      "block": {
-        "Name": "foundation:dense_ice"
-      },
+      "block": "foundation:dense_ice",
       "weight": 1,
       "thickness": 0.15
     }
   ],
   "hollow_shell": {
-    "block": {
-      "Name": "foundation:dense_ice"
-    },
+    "block": "foundation:dense_ice",
     "weight": 1,
     "thickness": 0.15
   },
   "interior": {
-    "air": {
-      "Name": "minecraft:air"
-    },
-    "dirt": {
-      "Name": "minecraft:dirt"
-    },
-    "grass": {
-      "Name": "minecraft:grass_block"
-    },
-    "light": {
-      "Name": "minecraft:glowstone"
-    },
-    "log": {
-      "Name": "minecraft:oak_log"
-    },
+    "air": "minecraft:air",
+    "dirt": "minecraft:dirt",
+    "grass": "minecraft:grass_block",
+    "light": "minecraft:glowstone",
+    "log": "minecraft:oak_log",
     "leaves": {
-      "Name": "minecraft:oak_leaves",
-      "Properties": {
+      "id": "minecraft:oak_leaves",
+      "properties": {
         "distance": "1",
         "persistent": "false",
         "waterlogged": "false"
       }
     },
-    "tall_grass": {
-      "Name": "minecraft:short_grass"
-    },
+    "tall_grass": "minecraft:short_grass",
     "flowers": [
-      {
-        "Name": "minecraft:allium"
-      },
-      {
-        "Name": "minecraft:red_tulip"
-      },
-      {
-        "Name": "minecraft:orange_tulip"
-      },
-      {
-        "Name": "minecraft:pink_tulip"
-      }
+      "minecraft:allium",
+      "minecraft:red_tulip",
+      "minecraft:orange_tulip",
+      "minecraft:pink_tulip"
     ],
-    "water": {
-      "Name": "minecraft:water"
-    },
-    "lava": {
-      "Name": "minecraft:lava"
-    },
-    "lake_stone": {
-      "Name": "minecraft:stone"
-    }
+    "water": "minecraft:water",
+    "lava": "minecraft:lava",
+    "lake_stone": "minecraft:stone"
   },
   "biome": "foundation:kuiper_belt",
-  "fill": {
-    "Name": "foundation:dense_ice"
-  },
+  "fill": "foundation:dense_ice",
   "cores": [
     {
-      "block": {
-        "Name": "foundation:asteroid_rock_2"
-      },
+      "block": "foundation:asteroid_rock_2",
       "weight": 5,
       "thickness": 0.3
     },
     {
-      "block": {
-        "Name": "foundation:asteroid_rock_1"
-      },
+      "block": "foundation:asteroid_rock_1",
       "weight": 7,
       "thickness": 0.3
     },
     {
-      "block": {
-        "Name": "foundation:asteroid_rock"
-      },
+      "block": "foundation:asteroid_rock",
       "weight": 11,
       "thickness": 0.25
     },
     {
-      "block": {
-        "Name": "foundation:cobalt_ore"
-      },
+      "block": "foundation:cobalt_ore",
       "weight": 3,
       "thickness": 0.12
     },
     {
-      "block": {
-        "Name": "foundation:nickel_ore"
-      },
+      "block": "foundation:nickel_ore",
       "weight": 2,
       "thickness": 0.5
     },
     {
-      "block": {
-        "Name": "foundation:uranium_ore"
-      },
+      "block": "foundation:uranium_ore",
       "weight": 1,
       "thickness": 0.2
     },
     {
-      "block": {
-        "Name": "minecraft:coal_ore"
-      },
+      "block": "minecraft:coal_ore",
       "weight": 2,
       "thickness": 0.5
     }
   ],
   "debris": {
-    "block": {
-      "Name": "foundation:dense_ice"
-    },
+    "block": "foundation:dense_ice",
     "ores": []
   }
 }

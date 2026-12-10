@@ -4,9 +4,7 @@
   "size": 45,
   "targets": [
     {
-      "state": {
-        "Name": "foundation:dry_ice"
-      },
+      "state": "foundation:dry_ice",
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "foundation:europa_grunt"

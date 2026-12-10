@@ -43,7 +43,7 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.storage.ValueInput
 import net.minecraft.world.level.storage.ValueOutput
 import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.SimpleFluidContent
+import net.neoforged.neoforge.fluids.FluidStackTemplate
 import java.util.Optional
 import java.util.UUID
 
@@ -101,7 +101,7 @@ class AlienVillager(type: EntityType<out AlienVillager>, level: Level) : Abstrac
             val result = ItemStack(item(id)).apply {
                 // A canister is empty at damage 1001, a battery at damage 100.
                 when (val item = this.item) {
-                    is CanisterItem -> set(CanisterItem.CONTENTS, SimpleFluidContent.copyOf(FluidStack(item.fluid.source.get(), 1001 - damage)))
+                    is CanisterItem -> set(CanisterItem.CONTENTS, FluidStackTemplate(item.fluid.source, 1001 - damage))
                     is BatteryItem -> set(EnergyFeature.ENERGY, item.capacity * (100 - damage) / 100)
                     else -> if (isDamageableItem) damageValue = damage
                 }
@@ -122,7 +122,7 @@ class AlienVillager(type: EntityType<out AlienVillager>, level: Level) : Abstrac
         sell("fuel_canister", 3, 4, 317)
         sell("parachute", 1, 2)
         sell("battery", 2, 4, 58)
-        val emptyCanister = ItemCost(item("oil_canister"), 1).withComponents { it.expect(CanisterItem.CONTENTS.get(), SimpleFluidContent.EMPTY) }
+        val emptyCanister = ItemCost(item("oil_canister"), 1)
         trades.add(MerchantOffer(emptyCanister, Optional.of(ItemCost(item("lunar_sapphire"))), ItemStack(item("dehydrated_carrot")), 7, 1, 0f))
         sell("basic_wafer", 3, 4)
         exchange("buggy_schematic", 1, 3, 5, "tier_2_rocket_schematic")

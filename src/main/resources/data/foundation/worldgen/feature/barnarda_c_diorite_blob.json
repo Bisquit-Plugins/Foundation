@@ -4,9 +4,7 @@
   "size": 15,
   "targets": [
     {
-      "state": {
-        "Name": "minecraft:diorite"
-      },
+      "state": "minecraft:diorite",
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "foundation:barnarda_c_stone"

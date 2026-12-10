@@ -4,9 +4,7 @@
   "size": 6,
   "targets": [
     {
-      "state": {
-        "Name": "foundation:barnarda_c1_tin_ore"
-      },
+      "state": "foundation:barnarda_c1_tin_ore",
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "foundation:barnarda_c1_stone"

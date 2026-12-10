@@ -8,9 +8,7 @@
         "predicate_type": "minecraft:block_match",
         "block": "foundation:titan_stone"
       },
-      "state": {
-        "Name": "foundation:titan_coal_ore"
-      }
+      "state": "foundation:titan_coal_ore"
     }
   ]
 }

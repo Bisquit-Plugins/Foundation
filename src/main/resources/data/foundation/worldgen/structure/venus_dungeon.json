@@ -6,30 +6,14 @@
   "terrain_adaptation": "none",
   "configuration": {
     "palette": {
-      "wall": {
-        "Name": "foundation:venus_dungeon_bricks_1"
-      },
-      "floor": {
-        "Name": "foundation:venus_dungeon_bricks_2"
-      },
-      "ceiling": {
-        "Name": "foundation:venus_dungeon_bricks_2"
-      },
-      "accent": {
-        "Name": "minecraft:lava"
-      },
-      "glass": {
-        "Name": "foundation:futuristic_glass"
-      },
-      "web": {
-        "Name": "foundation:venus_web_string"
-      },
-      "web_tip": {
-        "Name": "foundation:venus_glowing_web_string"
-      },
-      "torch": {
-        "Name": "foundation:unlit_wall_torch"
-      }
+      "wall": "foundation:venus_dungeon_bricks_1",
+      "floor": "foundation:venus_dungeon_bricks_2",
+      "ceiling": "foundation:venus_dungeon_bricks_2",
+      "accent": "minecraft:lava",
+      "glass": "foundation:futuristic_glass",
+      "web": "foundation:venus_web_string",
+      "web_tip": "foundation:venus_glowing_web_string",
+      "torch": "foundation:unlit_wall_torch"
     },
     "layout": {
       "y": 30,
@@ -90,12 +74,8 @@
       "spawner_half_height": false
     },
     "contents": {
-      "spawner": {
-        "Name": "foundation:venus_boss_spawner"
-      },
-      "treasure": {
-        "Name": "foundation:tier_3_treasure_chest"
-      },
+      "spawner": "foundation:venus_boss_spawner",
+      "treasure": "foundation:tier_3_treasure_chest",
       "loot": "foundation:chests/dungeon_tier_3",
       "mobs": [
         "foundation:evolved_spider",

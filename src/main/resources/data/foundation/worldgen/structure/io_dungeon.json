@@ -6,30 +6,14 @@
   "terrain_adaptation": "none",
   "configuration": {
     "palette": {
-      "wall": {
-        "Name": "foundation:io_dungeon_bricks"
-      },
-      "floor": {
-        "Name": "foundation:io_floor"
-      },
-      "ceiling": {
-        "Name": "foundation:io_top"
-      },
-      "accent": {
-        "Name": "foundation:io_bricks"
-      },
-      "glass": {
-        "Name": "foundation:futuristic_glass"
-      },
-      "web": {
-        "Name": "foundation:venus_web_string"
-      },
-      "web_tip": {
-        "Name": "foundation:venus_glowing_web_string"
-      },
-      "torch": {
-        "Name": "foundation:unlit_wall_torch"
-      }
+      "wall": "foundation:io_dungeon_bricks",
+      "floor": "foundation:io_floor",
+      "ceiling": "foundation:io_top",
+      "accent": "foundation:io_bricks",
+      "glass": "foundation:futuristic_glass",
+      "web": "foundation:venus_web_string",
+      "web_tip": "foundation:venus_glowing_web_string",
+      "torch": "foundation:unlit_wall_torch"
     },
     "layout": {
       "y": 30,
@@ -90,12 +74,8 @@
       "spawner_half_height": true
     },
     "contents": {
-      "spawner": {
-        "Name": "foundation:io_boss_spawner"
-      },
-      "treasure": {
-        "Name": "foundation:io_treasure_chest"
-      },
+      "spawner": "foundation:io_boss_spawner",
+      "treasure": "foundation:io_treasure_chest",
       "loot": "foundation:chests/dungeon_tier_5",
       "mobs": [
         "foundation:evolved_spider",

@@ -89,8 +89,14 @@ open class MachineTank(val capacity: Int, private val accepts: (FluidStack) -> B
         override fun insert(index: Int, resource: FluidResource, amount: Int, transaction: TransactionContext) =
             if (input) super.insert(index, resource, amount, transaction) else 0
 
+        override fun insert(resource: FluidResource, amount: Int, transaction: TransactionContext) =
+            if (input) super.insert(resource, amount, transaction) else 0
+
         override fun extract(index: Int, resource: FluidResource, amount: Int, transaction: TransactionContext) =
             if (output) super.extract(index, resource, amount, transaction) else 0
+
+        override fun extract(resource: FluidResource, amount: Int, transaction: TransactionContext) =
+            if (output) super.extract(resource, amount, transaction) else 0
     }
 
     companion object {

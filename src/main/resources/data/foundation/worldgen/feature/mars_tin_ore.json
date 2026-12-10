@@ -4,9 +4,7 @@
   "size": 4,
   "targets": [
     {
-      "state": {
-        "Name": "foundation:mars_tin_ore"
-      },
+      "state": "foundation:mars_tin_ore",
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "foundation:mars_stone"

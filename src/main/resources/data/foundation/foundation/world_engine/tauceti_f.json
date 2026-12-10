@@ -1,11 +1,7 @@
 {
-  "stone": {
-    "Name": "foundation:tauceti_f_dirt"
-  },
+  "stone": "foundation:tauceti_f_dirt",
   "sea_level": 100,
-  "sea": {
-    "Name": "minecraft:water"
-  },
+  "sea": "minecraft:water",
   "biome_map": {
     "height": 0,
     "persistence": 1.8,
@@ -28,9 +24,7 @@
       "blend_radius": 35,
       "layers": [
         {
-          "block": {
-            "Name": "foundation:tauceti_f_stone"
-          },
+          "block": "foundation:tauceti_f_stone",
           "replace": "foundation:tauceti_f_dirt",
           "top": {
             "surface": 0
@@ -42,9 +36,7 @@
           "under_liquid": true
         },
         {
-          "block": {
-            "Name": "minecraft:bedrock"
-          },
+          "block": "minecraft:bedrock",
           "top": {
             "y": 0
           },
@@ -70,9 +62,7 @@
       "blend_radius": 35,
       "layers": [
         {
-          "block": {
-            "Name": "foundation:tauceti_f_stone"
-          },
+          "block": "foundation:tauceti_f_stone",
           "replace": "foundation:tauceti_f_dirt",
           "top": {
             "surface": 0
@@ -84,9 +74,7 @@
           "under_liquid": true
         },
         {
-          "block": {
-            "Name": "minecraft:bedrock"
-          },
+          "block": "minecraft:bedrock",
           "top": {
             "y": 0
           },
@@ -112,9 +100,7 @@
       "blend_radius": 10,
       "layers": [
         {
-          "block": {
-            "Name": "foundation:tauceti_f_stone"
-          },
+          "block": "foundation:tauceti_f_stone",
           "replace": "foundation:tauceti_f_dirt",
           "top": {
             "surface": 0
@@ -126,9 +112,7 @@
           "under_liquid": true
         },
         {
-          "block": {
-            "Name": "minecraft:bedrock"
-          },
+          "block": "minecraft:bedrock",
           "top": {
             "y": 0
           },
@@ -154,9 +138,7 @@
       "blend_radius": 15,
       "layers": [
         {
-          "block": {
-            "Name": "foundation:tauceti_f_stone"
-          },
+          "block": "foundation:tauceti_f_stone",
           "replace": "foundation:tauceti_f_dirt",
           "top": {
             "surface": 0
@@ -168,9 +150,7 @@
           "under_liquid": true
         },
         {
-          "block": {
-            "Name": "minecraft:bedrock"
-          },
+          "block": "minecraft:bedrock",
           "top": {
             "y": 0
           },
@@ -192,7 +172,7 @@
     "frequency": 5,
     "max_y": 70,
     "min_y": 10,
-    "fill": {"Name": "minecraft:water"},
+    "fill": "minecraft:water",
     "ignore_liquid": true
   },
   "ravines": {
@@ -203,7 +183,7 @@
     "range": 32,
     "frequency": 15,
     "max_y": 120,
-    "fill": {"Name": "minecraft:water"},
+    "fill": "minecraft:water",
     "ignore_liquid": true
   }
 }

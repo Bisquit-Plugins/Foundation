@@ -27,7 +27,7 @@ object CoreBlockTests {
         val oldId = Foundation.id("copper_ore")
         helper.assertTrue(oldId !in BuiltInRegistries.BLOCK.keySet(), "Duplicate copper block must not remain registered")
         helper.assertTrue(oldId !in BuiltInRegistries.ITEM.keySet(), "Duplicate copper item must not remain registered")
-        val blockTag = CompoundTag().also { it.putString("Name", oldId.toString()) }
+        val blockTag = CompoundTag().also { it.putString("id", oldId.toString()) }
         val state = NbtUtils.readBlockState(BuiltInRegistries.BLOCK, blockTag)
         helper.assertTrue(state.`is`(Blocks.COPPER_ORE), "Saved copper blocks must load as vanilla copper")
         val itemTag = CompoundTag().also { it.putString("id", oldId.toString()); it.putInt("count", 3) }
