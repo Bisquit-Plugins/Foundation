@@ -249,7 +249,7 @@ object ConfigGameTests {
             helper.assertTrue(helper.getBlockState(pos).`is`(block), "Disabled gas explosions must leave ignited natural gas in place")
             AdminConfig.allowLiquidGratings.set(false)
             val grate = BuiltInRegistries.BLOCK.getValue(Foundation.id("grating")) as GratingBlock
-            helper.assertTrue(!grate.canPlaceLiquid(null, helper.level, helper.absolutePos(pos), grate.defaultBlockState(), Fluids.WATER),
+            helper.assertTrue(!grate.canPlaceLiquid(null, helper.level, helper.absolutePos(pos), grate.defaultBlockState(), Fluids.WATER.getSource()),
                 "Disabled liquid gratings must reject water")
         } finally {
             helper.setBlock(pos, Blocks.AIR)
