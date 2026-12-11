@@ -25,6 +25,8 @@ import net.minecraft.tags.BlockTags
 import net.minecraft.tags.ItemTags
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.block.HalfTransparentBlock
+import net.minecraft.resources.ResourceKey
+import net.minecraft.world.level.block.sounds.BlockSoundSet
 import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.TransparentBlock
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
@@ -43,21 +45,21 @@ import java.util.function.Supplier
 /** GalaxySpace ores, metal and decoration blocks with their slabs, stairs and walls, machine frames, surface ices, futuristic glass and dry leaves. */
 object GsDecoration : ContentModule("gs_decoration") {
     /** Needs a pickaxe to drop anything. */
-    private fun rock(hardness: Float, sound: SoundType = BlockSoundSets.STONE) = Properties.of().mapColor(MapColor.STONE)
+    private fun rock(hardness: Float, sound: ResourceKey<BlockSoundSet> = BlockSoundSets.STONE) = Properties.of().mapColor(MapColor.STONE)
         .instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(hardness).sound(sound)
 
     private fun gsItem(id: String) = Supplier { BuiltInRegistries.ITEM.getValue(Foundation.id(id)) }
     private fun common(path: String) = Identifier.fromNamespaceAndPath("c", path)
 
     private fun ore(id: String, metal: String) = block(id, rock(2f)).pickaxe(ToolLevel.IRON)
-        .tag(Tags.Blocks.ORES, BlockTags.create(common("ores/$metal")))
-        .itemTag(Tags.Items.ORES, ItemTags.create(common("ores/$metal")))
+        .tag(Tags.BlockItems.ORES.block(), BlockTags.create(common("ores/$metal")))
+        .itemTag(Tags.BlockItems.ORES.item(), ItemTags.create(common("ores/$metal")))
 
     val COBALT_ORE = ore("cobalt_ore", "cobalt").dropsRaw()
     val NICKEL_ORE = ore("nickel_ore", "nickel").dropsRaw()
     val URANIUM_ORE = ore("uranium_ore", "uranium").drops(mineralDrop(gsItem("uranium_fragments")))
 
-    private fun rockBlock(id: String, sound: SoundType = BlockSoundSets.STONE) = block(id, rock(1f, sound)).pickaxe(ToolLevel.IRON)
+    private fun rockBlock(id: String, sound: ResourceKey<BlockSoundSet> = BlockSoundSets.STONE) = block(id, rock(1f, sound)).pickaxe(ToolLevel.IRON)
 
     val COBALT_BLOCK = rockBlock("cobalt_block", BlockSoundSets.METAL)
     val NICKEL_BLOCK = rockBlock("nickel_block", BlockSoundSets.METAL)
@@ -98,7 +100,7 @@ object GsDecoration : ContentModule("gs_decoration") {
                 .isValidSpawn { _, _, _, _ -> false }.isRedstoneConductor { _, _, _ -> false }
                 .isSuffocating { _, _, _ -> false }.isViewBlocking { _, _, _, _ -> false },
         )
-    }.dropsWithSilkTouch().tag(Tags.Blocks.GLASS_BLOCKS).itemTag(Tags.Items.GLASS_BLOCKS)
+    }.dropsWithSilkTouch().tag(Tags.BlockItems.GLASS_BLOCKS.block()).itemTag(Tags.BlockItems.GLASS_BLOCKS.item())
 
     val FUTURISTIC_GLASS = glass("futuristic_glass", 2f)
     val COLORED_FUTURISTIC_GLASS = listOf(

@@ -6,7 +6,7 @@ import host.bisquit.foundation.content.core.blocks.MultiblockType
 import host.bisquit.foundation.machine.MachineBlockEntity
 import host.bisquit.foundation.machine.renderUpdatePacket
 import net.minecraft.core.BlockPos
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderGetter
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.resources.Identifier
@@ -121,7 +121,7 @@ class PowerPartBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntit
         mainBlock = input.getString("MainBlock").flatMap { BuiltInRegistries.BLOCK.getOptional(Identifier.parse(it)) }.orElse(null)
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
+    override fun getUpdateTag(registries: HolderGetter.Provider) = CompoundTag().apply {
         main?.let { putLong("Main", it.asLong()) }
         mainBlock?.let { putString("MainBlock", BuiltInRegistries.BLOCK.getKey(it).toString()) }
     }

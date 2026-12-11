@@ -4,14 +4,13 @@ import host.bisquit.foundation.admin.AdminConfig
 import host.bisquit.foundation.energy.EnergyBuffer
 import host.bisquit.foundation.energy.gj
 import host.bisquit.foundation.fluid.CanisterItem
-import host.bisquit.foundation.fluid.SpaceFluidType
 import host.bisquit.foundation.fluid.SpaceFluids
 import host.bisquit.foundation.fluid.fluidHandler
 import host.bisquit.foundation.machine.*
 import host.bisquit.foundation.oxygen.Breathability
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderGetter
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.server.level.ServerLevel
@@ -60,7 +59,7 @@ object GsFluidMachines : MachineFamily() {
     }
 }
 
-internal fun FluidStack.isGas() = (fluid.fluidType as? SpaceFluidType)?.gaseous == true
+internal fun FluidStack.isGas() = SpaceFluids.gaseous(fluid)
 
 internal fun containerSlot() = MachineSlot({ it.`is`(Items.BUCKET) || it.fluidHandler != null }, extract = true)
 
@@ -210,7 +209,7 @@ class GasCollectorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEn
 
     fun toggleVisible() { visible = !visible; syncBlock() }
     private fun syncBlock() = level?.sendBlockUpdated(worldPosition, blockState, blockState, Block.UPDATE_CLIENTS)
-    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
+    override fun getUpdateTag(registries: HolderGetter.Provider) = CompoundTag().apply {
         putBoolean("active", active)
         putBoolean("visible", visible)
         putInt("radius", radius)
@@ -252,7 +251,7 @@ class GasBurnerBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntit
         fluidTank.drain(100)
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply { putBoolean("active", active) }
+    override fun getUpdateTag(registries: HolderGetter.Provider) = CompoundTag().apply { putBoolean("active", active) }
 }
 
 class LiquidExtractorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(GsFluidMachines.EXTRACTOR.get(), pos, state) {
@@ -296,7 +295,7 @@ class LiquidExtractorBlockEntity(pos: BlockPos, state: BlockState) : MachineBloc
         val recipe = world.recipes(GsFluidRecipes.LIQUID_EXTRACTING.get()).firstOrNull { it.matches(FluidMachineInput(block = state), world) }
         if (recipe != null) return fluidTank.fill(recipe.fluid) > 0
         val source = state.fluidState
-        if (!source.isSource || source.isEmpty || (source.type.fluidType as? SpaceFluidType)?.gaseous == true) return false
+        if (!source.isSource || source.isEmpty || SpaceFluids.gaseous(source.type)) return false
         val stack = FluidStack(source.type, 1000)
         if (fluidTank.room(stack) < stack.amount) return false
         val block = state.block

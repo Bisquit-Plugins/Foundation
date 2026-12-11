@@ -23,14 +23,14 @@ class GasLiquefier(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMach
     override val energyInput = Face.BOTTOM
     override val fluidTank = tank(4000) { gasIndex(it) >= 0 }
     val gasTank get() = fluidTank
-    val liquidTank = tank(2000) { stack -> products.any { stack.fluid.isSame(it.source.get()) } }
+    val liquidTank = tank(2000) { stack -> products.any { stack.fluid == it.source.get() } }
     override val fluidPorts = listOf(
         MachineFluidPort(gasTank, inputs = setOf(Face.LEFT)),
         MachineFluidPort(liquidTank, outputs = setOf(Face.RIGHT), outputRate = 1),
     )
     override val inventory = slots(
         processingBatterySlot(), fluidContainer({ gasIndex(it) >= 0 || liquidGas(it) != null }, valve = true,
-            automationAccepts = { it.fluid.isSame(SpaceFluids.METHANE.source.get()) }),
+            automationAccepts = { it.fluid == SpaceFluids.METHANE.source.get() }),
         fluidContainer({ true }, output = true, valve = true),
     )
     override val menuType = RefiningMachines.LIQUEFIER_MENU
@@ -69,7 +69,7 @@ class GasLiquefier(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMach
             } }
 
     private fun destination(product: Int) = listOf(liquidTank).firstOrNull {
-        it.space > 0 && (it.isEmpty || it.fluid.fluid.isSame(products[product].source.get()))
+        it.space > 0 && (it.isEmpty || it.fluid.fluid == products[product].source.get())
     }
 
     override fun canProcess(): Boolean {
@@ -154,7 +154,7 @@ class GasLiquefier(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMach
 
         fun cycleTicks(powerTier: Int) = (CYCLE_TIER_BASE - powerTier).coerceAtLeast(MIN_CYCLE_TICKS)
 
-        private fun gasIndex(stack: FluidStack) = gases.indexOfFirst { stack.fluid.isSame(it.source.get()) }
-        private fun liquidGas(stack: FluidStack) = containerGases.firstOrNull { stack.fluid.isSame(it.first.source.get()) }?.second
+        private fun gasIndex(stack: FluidStack) = gases.indexOfFirst { stack.fluid == it.source.get() }
+        private fun liquidGas(stack: FluidStack) = containerGases.firstOrNull { stack.fluid == it.first.source.get() }?.second
     }
 }

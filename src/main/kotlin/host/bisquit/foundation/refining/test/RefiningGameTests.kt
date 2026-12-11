@@ -82,8 +82,8 @@ object RefiningGameTests {
         machine.oilTank.fluid = FluidStack(SpaceFluids.OIL_GC.source, 1000)
         machine.fuelTank.fluid = FluidStack(SpaceFluids.FUEL_GC.source, 200)
         reload(helper, machine)
-        helper.assertTrue(machine.oilTank.fluid.fluid.isSame(SpaceFluids.OIL.source.get()) &&
-            machine.fuelTank.fluid.fluid.isSame(SpaceFluids.FUEL.source.get()), "Saved oil and fuel aliases must normalize on reload")
+        helper.assertTrue(machine.oilTank.fluid.fluid == SpaceFluids.OIL.source.get() &&
+            machine.fuelTank.fluid.fluid == SpaceFluids.FUEL.source.get(), "Saved oil and fuel aliases must normalize on reload")
         helper.succeed()
     }
 
@@ -155,7 +155,7 @@ object RefiningGameTests {
         machine.gasTank.fill(FluidStack(SpaceFluids.METHANE.source, 60))
         helper.succeedWhen {
             helper.assertTrue(machine.liquidTank.fluidAmount > 0, "Liquefier must condense methane")
-            helper.assertTrue(machine.liquidTank.fluid.fluid.isSame(SpaceFluids.FUEL.source.get()), "Methane must condense directly into rocket fuel")
+            helper.assertTrue(machine.liquidTank.fluid.fluid == SpaceFluids.FUEL.source.get(), "Methane must condense directly into rocket fuel")
             helper.assertTrue(machine.gasTank.fluidAmount + machine.liquidTank.fluidAmount * 2 == 60, "Liquefaction must use two gas per liquid")
             helper.assertTrue(machine.energy.stored < machine.energy.capacity, "Liquefaction must consume energy")
         }
@@ -171,7 +171,7 @@ object RefiningGameTests {
         machine.inventory[1] = item("atmospheric_valve")
         helper.succeedWhen {
             helper.assertTrue(machine.liquidTank.fluidAmount > 0, "Atmospheric valve must collect and condense air")
-            helper.assertTrue(machine.liquidTank.fluid.fluid.isSame(SpaceFluids.LIQUID_NITROGEN.source.get()),
+            helper.assertTrue(machine.liquidTank.fluid.fluid == SpaceFluids.LIQUID_NITROGEN.source.get(),
                 "The first atmospheric constituent must claim the single liquid tank")
             val output = requireNotNull(machine.fluidsFor(Face.RIGHT.of(machine.facing)))
             helper.assertTrue(output.size() == 1, "The output side must expose exactly one tank")
@@ -208,7 +208,7 @@ object RefiningGameTests {
             val contents = FluidUtil.getStack(requireNotNull(machine.inventory[2].fluidHandler), 0)
             helper.assertTrue(machine.liquidTank.isEmpty && contents.amount == 1000,
                 "Liquid methane must fill the legacy fuel-canister output without losing fluid")
-            helper.assertTrue(contents.fluid.isSame(SpaceFluids.FUEL.source.get()), "Methane condensate in a legacy canister must be usable as rocket fuel")
+            helper.assertTrue(contents.fluid == SpaceFluids.FUEL.source.get(), "Methane condensate in a legacy canister must be usable as rocket fuel")
         }
     }
 
@@ -244,8 +244,8 @@ object RefiningGameTests {
             helper.assertTrue(machine.inventory[1].`is`(Items.BUCKET), "Water bucket must return an empty bucket")
             val oxygenSide = requireNotNull(machine.fluidsFor(Face.BACK.of(machine.facing)))
             val hydrogenSide = requireNotNull(machine.fluidsFor(Face.RIGHT.of(machine.facing)))
-            helper.assertTrue(oxygenSide.getResource(0).fluid.isSame(SpaceFluids.OXYGEN.source.get()), "Rear side must expose oxygen only")
-            helper.assertTrue(hydrogenSide.getResource(0).fluid.isSame(SpaceFluids.HYDROGEN.source.get()), "Right side must expose hydrogen only")
+            helper.assertTrue(oxygenSide.getResource(0).fluid == SpaceFluids.OXYGEN.source.get(), "Rear side must expose oxygen only")
+            helper.assertTrue(hydrogenSide.getResource(0).fluid == SpaceFluids.HYDROGEN.source.get(), "Right side must expose hydrogen only")
             helper.assertTrue(simulate { oxygenSide.insert(FluidResource.of(SpaceFluids.OXYGEN.source), 1, it) } == 0,
                 "Output sides must reject insertion")
         }

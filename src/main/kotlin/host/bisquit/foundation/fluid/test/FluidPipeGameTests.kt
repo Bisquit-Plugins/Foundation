@@ -208,7 +208,7 @@ object FluidPipeGameTests {
         val removed = pipe(helper, 0)
         val pullState = removed.blockState
         helper.setBlock(BlockPos.ZERO, Blocks.AIR)
-        val drops = Block.getDrops(pullState, helper.level, pos, removed)
+        val drops = Block.getDrops(pullState, helper.level, pos, removed, null, ItemStack.EMPTY)
         val data = requireNotNull(drops.single().get(DataComponents.BLOCK_ENTITY_DATA))
         place(helper, 0, "fluid_pipe")
         data.loadInto(pipe(helper, 0), helper.level.registryAccess())

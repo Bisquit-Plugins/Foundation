@@ -21,10 +21,10 @@ class MethaneSynthesizer(pos: BlockPos, state: BlockState) : FluidMachine(Refini
     if (AdminConfig.hardMode.get()) 90 else 45) {
     override val tier = 2
     override val energyInput = Face.BOTTOM
-    override val fluidTank = tank(4000) { it.fluid.isSame(SpaceFluids.HYDROGEN.source.get()) }
+    override val fluidTank = tank(4000) { it.fluid == SpaceFluids.HYDROGEN.source.get() }
     val hydrogenTank get() = fluidTank
-    val carbonDioxideTank = tank(2000) { it.fluid.isSame(SpaceFluids.CARBON_DIOXIDE.source.get()) }
-    val methaneTank = tank(2000) { it.fluid.isSame(SpaceFluids.METHANE.source.get()) }
+    val carbonDioxideTank = tank(2000) { it.fluid == SpaceFluids.CARBON_DIOXIDE.source.get() }
+    val methaneTank = tank(2000) { it.fluid == SpaceFluids.METHANE.source.get() }
     override val fluidPorts = listOf(
         MachineFluidPort(hydrogenTank, inputs = setOf(Face.LEFT)),
         MachineFluidPort(carbonDioxideTank),

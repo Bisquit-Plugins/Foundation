@@ -4,7 +4,7 @@ import host.bisquit.foundation.energy.EnergyBuffer
 import host.bisquit.foundation.energy.gj
 import host.bisquit.foundation.machine.Face
 import net.minecraft.core.BlockPos
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderGetter
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.Vec3
@@ -101,7 +101,7 @@ class OxygenDistributor(pos: BlockPos, state: BlockState) : OxygenMachine(Oxygen
         super.onChunkUnloaded()
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = super.getUpdateTag(registries).apply {
+    override fun getUpdateTag(registries: HolderGetter.Provider) = super.getUpdateTag(registries).apply {
         putFloat("radius", radius)
         putBoolean("bubbleVisible", bubbleVisible)
     }

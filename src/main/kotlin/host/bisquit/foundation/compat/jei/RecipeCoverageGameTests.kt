@@ -49,13 +49,13 @@ object RecipeCoverageGameTests {
         }, "Refinery displays must use accepted oil and fuel")
         val liquefying = RefiningRecipes.liquefying()
         GasLiquefier.gases.forEach { gas ->
-            helper.assertTrue(liquefying.any { it.input.fluid.isSame(gas.source.get()) }, "Missing liquefier gas: ${gas.id}")
+            helper.assertTrue(liquefying.any { it.input.fluid == gas.source.get() }, "Missing liquefier gas: ${gas.id}")
         }
         GasLiquefier.products.forEach { product ->
-            helper.assertTrue(liquefying.any { it.atmospheric && it.output.fluid.isSame(product.source.get()) }, "Missing atmospheric product: ${product.id}")
+            helper.assertTrue(liquefying.any { it.atmospheric && it.output.fluid == product.source.get() }, "Missing atmospheric product: ${product.id}")
         }
         GasLiquefier.containerGases.forEach { (liquid, _) ->
-            helper.assertTrue(liquefying.any { it.input.fluid.isSame(liquid.source.get()) }, "Missing liquefier container input: ${liquid.id}")
+            helper.assertTrue(liquefying.any { it.input.fluid == liquid.source.get() }, "Missing liquefier container input: ${liquid.id}")
         }
         val synthesizing = RefiningRecipes.synthesizing()
         helper.assertTrue(synthesizing.any { it.fragments > 0 } && synthesizing.any { !it.carbonDioxide.isEmpty },
@@ -64,8 +64,8 @@ object RecipeCoverageGameTests {
             "Methane displays must supply enough hydrogen for their full output")
         val electrolyzing = RefiningRecipes.electrolyzing()
         helper.assertTrue(electrolyzing.isNotEmpty() && electrolyzing.all {
-            it.water.amount == WaterElectrolyzer.WATER_INPUT && it.oxygen.fluid.isSame(SpaceFluids.OXYGEN.source.get()) &&
-                it.hydrogen.fluid.isSame(SpaceFluids.HYDROGEN.source.get())
+            it.water.amount == WaterElectrolyzer.WATER_INPUT && it.oxygen.fluid == SpaceFluids.OXYGEN.source.get() &&
+                it.hydrogen.fluid == SpaceFluids.HYDROGEN.source.get()
         }, "Electrolyzer displays must include water and both gas outputs")
         Foundation.LOGGER.info("JEI refining coverage: refinery {}; liquefier {}; synthesizer {}; electrolyzer {}",
             refining.size, liquefying.size, synthesizing.size, electrolyzing.size)

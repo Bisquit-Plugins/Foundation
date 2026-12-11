@@ -1,5 +1,6 @@
 package host.bisquit.foundation.oxygen
 
+import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.core.BlockPos
 import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerPlayer
@@ -53,7 +54,11 @@ class OxygenDetectorMenu(id: Int, inventory: Inventory, val pos: BlockPos) : Abs
         const val INVERT_BUTTON = 0
 
         fun open(player: ServerPlayer, pos: BlockPos, title: Component) {
-            player.openMenu(SimpleMenuProvider({ id, inventory, _ -> OxygenDetectorMenu(id, inventory, pos) }, title)) { it.writeBlockPos(pos) }
+            player.openMenu(object : SimpleMenuProvider({ id, inventory, _ -> OxygenDetectorMenu(id, inventory, pos) }, title) {
+                override fun writeClientSideData(menu: AbstractContainerMenu, buffer: RegistryFriendlyByteBuf) {
+                    buffer.writeBlockPos(pos)
+                }
+            })
         }
     }
 }

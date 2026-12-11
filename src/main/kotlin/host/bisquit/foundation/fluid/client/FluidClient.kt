@@ -6,6 +6,7 @@ import host.bisquit.foundation.fluid.CanisterItem
 import host.bisquit.foundation.fluid.SpaceFluids
 import net.minecraft.client.Camera
 import net.minecraft.client.Minecraft
+import net.minecraft.client.core.registries.ClientRegistries
 import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.client.renderer.GameRenderer
 import net.minecraft.client.renderer.block.FluidModel
@@ -19,10 +20,10 @@ import net.minecraft.world.entity.ItemOwner
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.item.ItemStack
 import net.neoforged.bus.api.IEventBus
+import net.neoforged.neoforge.registries.RegisterEvent
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent
-import net.neoforged.neoforge.client.event.RegisterRangeSelectItemModelPropertyEvent
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions
+import net.neoforged.neoforge.client.extensions.common.IClientFluidExtensions
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent
 import org.joml.Vector4f
 
@@ -44,7 +45,9 @@ object FluidClient {
     fun register(bus: IEventBus) {
         bus.addListener(::extensions)
         bus.addListener(::models)
-        bus.addListener { event: RegisterRangeSelectItemModelPropertyEvent -> event.register(Foundation.id("fill"), CanisterFill.CODEC) }
+        bus.addListener { event: RegisterEvent ->
+            event.register(ClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE, Foundation.id("fill")) { CanisterFill.CODEC }
+        }
     }
 
     /** Whether [camera] is inside a liquid with its own fog, which then replaces the sky's fog and the sky itself. */
@@ -52,7 +55,7 @@ object FluidClient {
         val level = Minecraft.getInstance().level ?: return false
         val pos = camera.blockPosition()
         val state = level.getFluidState(pos)
-        return camera.position().y < pos.y + state.getHeight(level, pos) && fogs.keys.any { it.type.get() == state.fluidType }
+        return camera.position().y < pos.y + state.getHeight(level, pos) && fogs.keys.any { it.source.get() == state.type }
     }
 
     /** The still sprite of [fluid] and its ARGB tint, as the fluid's model shows it in the world. */
@@ -64,14 +67,14 @@ object FluidClient {
     /** Every fluid shows its own textures, always translucent, untinted. */
     private fun models(event: RegisterFluidModelsEvent) {
         SpaceFluids.all.forEach { fluid ->
-            val model = FluidModel.Unbaked(Material(Foundation.id(fluid.still), true), Material(Foundation.id(fluid.flowingTexture), true), null, null)
-            event.register(model, fluid.source, fluid.flowing)
+            event.register(fluid.source, FluidModel.Unbaked(Material(Foundation.id(fluid.still), true), Material(Foundation.id(fluid.flowingTexture), true),
+                null, null, null))
         }
     }
 
     private fun extensions(event: RegisterClientExtensionsEvent) {
         fogs.forEach { (fluid, fog) ->
-            event.registerFluidType(object : IClientFluidTypeExtensions {
+            event.registerFluid(object : IClientFluidExtensions {
                 override fun modifyFogColor(camera: Camera, partialTick: Float, level: ClientLevel, renderDistance: Int, darkenWorldAmount: Float,
                     fluidFogColor: Vector4f) {
                     fluidFogColor.set((fog.color shr 16 and 255) / 255f, (fog.color shr 8 and 255) / 255f, (fog.color and 255) / 255f, fluidFogColor.w)
@@ -86,7 +89,7 @@ object FluidClient {
                     fogData.skyEnd = fogData.environmentalEnd
                     fogData.cloudEnd = fogData.environmentalEnd
                 }
-            }, fluid.type.get())
+            }, fluid.source.get())
         }
     }
 

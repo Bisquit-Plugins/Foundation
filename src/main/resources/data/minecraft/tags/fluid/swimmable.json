@@ -1,0 +1,17 @@
+{
+  "values": [
+    "foundation:oil",
+    "foundation:fuel",
+    "foundation:oil_gc",
+    "foundation:fuel_gc",
+    "foundation:bacterial_sludge",
+    "foundation:liquid_methane",
+    "foundation:liquid_oxygen",
+    "foundation:liquid_nitrogen",
+    "foundation:liquid_argon",
+    "foundation:sulphuric_acid",
+    "foundation:liquid_ethane_methane",
+    "foundation:helium_hydrogen",
+    "foundation:natural_gas"
+  ]
+}
