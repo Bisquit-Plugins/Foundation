@@ -1,7 +1,7 @@
 package host.bisquit.foundation.dungeon.client
 
-import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.dungeon.DungeonFeature
 import net.minecraft.client.model.geom.ModelLayerLocation
 import net.neoforged.bus.api.IEventBus

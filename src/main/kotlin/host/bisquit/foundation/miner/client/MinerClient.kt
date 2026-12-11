@@ -1,7 +1,7 @@
 package host.bisquit.foundation.miner.client
 
-import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.miner.AstroMiner
 import host.bisquit.foundation.miner.MinerFeature
 import host.bisquit.foundation.miner.MinerMachines

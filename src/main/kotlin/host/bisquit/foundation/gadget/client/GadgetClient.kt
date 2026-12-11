@@ -1,7 +1,7 @@
 package host.bisquit.foundation.gadget.client
 
-import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.gadget.GadgetFeature
 import host.bisquit.foundation.gadget.Schematics
 import net.minecraft.client.Minecraft

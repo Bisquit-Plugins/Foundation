@@ -1,7 +1,7 @@
 package host.bisquit.foundation.utility.client
 
-import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.utility.PlatformBlockEntity
 import host.bisquit.foundation.utility.PlatformMovePayload
 import host.bisquit.foundation.utility.UtilityMachines

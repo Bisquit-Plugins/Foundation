@@ -27,8 +27,8 @@ import net.minecraft.world.item.Items
 import net.minecraft.world.level.block.HalfTransparentBlock
 import net.minecraft.resources.ResourceKey
 import net.minecraft.world.level.block.sounds.BlockSoundSet
-import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.TransparentBlock
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument
 import net.minecraft.world.level.material.MapColor

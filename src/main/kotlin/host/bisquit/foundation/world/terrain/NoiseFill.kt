@@ -4,9 +4,9 @@ import net.minecraft.util.Util
 import net.minecraft.world.level.chunk.ChunkAccess
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.levelgen.Heightmap
-import net.minecraft.world.level.levelgen.NoiseColumn
 import java.util.EnumSet
 import java.util.concurrent.CompletableFuture
+import net.minecraft.world.level.levelgen.NoiseColumn
 
 /**
  * The terrain step of the generators whose worlds span y 0 to 255: runs [fill] on the worldgen background executor with

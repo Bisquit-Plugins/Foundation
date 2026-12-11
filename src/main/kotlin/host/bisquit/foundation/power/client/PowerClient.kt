@@ -1,7 +1,7 @@
 package host.bisquit.foundation.power.client
 
-import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.power.PowerMachines
 import net.minecraft.client.resources.model.geometry.QuadCollection
 import net.neoforged.bus.api.IEventBus

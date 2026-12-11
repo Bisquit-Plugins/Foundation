@@ -1,7 +1,7 @@
 package host.bisquit.foundation.machine.client
 
-import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.content.core.blocks.CoreMachines
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.machine.compressor.Compressors
 import host.bisquit.foundation.machine.compressor.client.CompressorScreen
 import host.bisquit.foundation.machine.compressor.client.ElectricCompressorScreen

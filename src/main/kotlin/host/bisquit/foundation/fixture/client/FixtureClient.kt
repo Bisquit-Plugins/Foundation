@@ -1,7 +1,7 @@
 package host.bisquit.foundation.fixture.client
 
-import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.fixture.*
 import host.bisquit.foundation.machine.MachineMenu
 import host.bisquit.foundation.machine.client.MachineScreen

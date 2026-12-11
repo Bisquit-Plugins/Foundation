@@ -17,9 +17,9 @@ import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.item.crafting.Recipe
 import net.minecraft.world.level.block.LadderBlock
 import net.minecraft.world.level.block.SlabBlock
-import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.StairBlock
 import net.minecraft.world.level.block.WallBlock
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.material.PushReaction
 

@@ -1,7 +1,7 @@
 package host.bisquit.foundation.beam.client
 
-import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.beam.BeamMachines
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.utility.client.StandaloneModels
 import net.neoforged.bus.api.IEventBus
 

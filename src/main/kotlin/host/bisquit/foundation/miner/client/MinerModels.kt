@@ -1,11 +1,11 @@
 package host.bisquit.foundation.miner.client
 
+import com.mojang.blaze3d.pipeline.RenderPipeline
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.renderpearl.api.pipeline.BlendFunction
 import com.mojang.renderpearl.api.pipeline.ColorTargetState
 import com.mojang.renderpearl.api.pipeline.CompareOp
 import com.mojang.renderpearl.api.pipeline.DepthStencilState
-import com.mojang.blaze3d.pipeline.RenderPipeline
 import host.bisquit.foundation.Foundation
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.oit.OitStage

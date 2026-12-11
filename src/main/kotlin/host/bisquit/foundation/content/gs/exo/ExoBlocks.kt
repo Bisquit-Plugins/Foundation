@@ -33,8 +33,8 @@ import net.minecraft.world.level.block.DoublePlantBlock
 import net.minecraft.world.level.block.SimpleWaterloggedBlock
 import net.minecraft.resources.ResourceKey
 import net.minecraft.world.level.block.sounds.BlockSoundSet
-import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.VegetationBlock
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition

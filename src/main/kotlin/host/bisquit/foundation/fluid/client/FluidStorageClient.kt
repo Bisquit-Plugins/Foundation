@@ -1,8 +1,8 @@
 package host.bisquit.foundation.fluid.client
 
-import host.bisquit.foundation.core.client.ClientRegistration
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.VertexConsumer
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.fluid.pipe.FluidPipeBlock
 import host.bisquit.foundation.fluid.pipe.FluidPipeBlockEntity
 import host.bisquit.foundation.fluid.pipe.FluidPipes

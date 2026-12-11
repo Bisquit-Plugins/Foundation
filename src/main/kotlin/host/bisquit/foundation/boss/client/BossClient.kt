@@ -1,12 +1,12 @@
 package host.bisquit.foundation.boss.client
 
-import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.boss.BlazeBoss
 import host.bisquit.foundation.boss.BossFeature
 import host.bisquit.foundation.boss.GhastBoss
 import host.bisquit.foundation.boss.TntProjectile
 import host.bisquit.foundation.boss.WebShot
+import host.bisquit.foundation.core.client.ClientRegistration
 import net.minecraft.client.model.geom.ModelLayerLocation
 import net.minecraft.client.model.geom.builders.MeshTransformer
 import net.minecraft.client.model.monster.blaze.BlazeModel

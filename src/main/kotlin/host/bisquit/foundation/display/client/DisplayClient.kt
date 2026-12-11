@@ -2,8 +2,8 @@ package host.bisquit.foundation.display.client
 
 import com.mojang.blaze3d.platform.NativeImage
 import com.mojang.blaze3d.systems.RenderSystem
-import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.display.DisplayBlockEntity
 import host.bisquit.foundation.display.DisplayFeature
 import host.bisquit.foundation.display.DisplayMap

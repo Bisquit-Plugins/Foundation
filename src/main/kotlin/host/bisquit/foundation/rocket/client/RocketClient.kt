@@ -1,9 +1,9 @@
 package host.bisquit.foundation.rocket.client
 
-import host.bisquit.foundation.core.client.ClientRegistration
 import com.mojang.blaze3d.platform.InputConstants
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.admin.AdminConfig
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.player.client.FoundationKeys
 import host.bisquit.foundation.rocket.IgniteRocketPayload
 import host.bisquit.foundation.rocket.OpenRocketInventoryPayload

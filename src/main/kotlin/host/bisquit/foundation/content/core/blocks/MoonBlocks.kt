@@ -6,9 +6,9 @@ import host.bisquit.foundation.core.registry.ToolLevel
 import net.minecraft.util.valueproviders.UniformInt
 import net.minecraft.world.level.block.DropExperienceBlock
 import net.minecraft.world.level.block.SlabBlock
-import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.StairBlock
 import net.minecraft.world.level.block.WallBlock
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.material.MapColor
 import net.minecraft.world.level.material.PushReaction

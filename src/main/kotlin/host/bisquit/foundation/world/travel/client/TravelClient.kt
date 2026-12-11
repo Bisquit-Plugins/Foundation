@@ -1,8 +1,8 @@
 package host.bisquit.foundation.world.travel.client
 
-import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.admin.AdminConfig
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.core.registry.ModSounds
 import host.bisquit.foundation.world.travel.ArrivalVehicle
 import host.bisquit.foundation.world.travel.CargoHold

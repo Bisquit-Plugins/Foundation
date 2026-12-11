@@ -16,8 +16,8 @@ import net.minecraft.core.Direction
 import net.minecraft.world.item.StandingAndWallBlockItem
 import net.minecraft.world.level.block.AirBlock
 import net.minecraft.world.level.block.Block
-import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.TorchBlock
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.material.MapColor
 import net.minecraft.world.level.material.PushReaction

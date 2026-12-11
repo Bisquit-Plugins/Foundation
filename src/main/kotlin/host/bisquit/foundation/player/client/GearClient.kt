@@ -1,8 +1,8 @@
 package host.bisquit.foundation.player.client
 
-import host.bisquit.foundation.core.client.ClientRegistration
 import com.mojang.blaze3d.platform.InputConstants
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.player.OpenGearPayload
 import host.bisquit.foundation.player.PlayerFeature
 import host.bisquit.foundation.player.client.render.GearRenderers

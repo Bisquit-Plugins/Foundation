@@ -1,7 +1,7 @@
 package host.bisquit.foundation.world.settlement.client
 
-import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.world.settlement.CrashedProbeMenu
 import host.bisquit.foundation.world.settlement.Settlements
 import net.minecraft.client.gui.GuiGraphicsExtractor

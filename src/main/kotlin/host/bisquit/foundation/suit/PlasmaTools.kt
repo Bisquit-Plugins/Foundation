@@ -18,9 +18,9 @@ import net.minecraft.world.item.component.TooltipDisplay
 import net.minecraft.world.item.component.Weapon
 import net.minecraft.world.item.enchantment.Enchantment
 import net.minecraft.world.level.Level
-import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.VegetationBlock
 import net.minecraft.world.level.block.VineBlock
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.state.BlockState
 import java.util.Locale
 import java.util.function.Consumer

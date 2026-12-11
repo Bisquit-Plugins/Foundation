@@ -30,11 +30,11 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.DropExperienceBlock
 import net.minecraft.world.level.block.SlabBlock
-import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.StairBlock
 import net.minecraft.world.level.block.TorchBlock
 import net.minecraft.world.level.block.WallBlock
 import net.minecraft.world.level.block.WallTorchBlock
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.material.MapColor

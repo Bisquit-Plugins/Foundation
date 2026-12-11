@@ -1,7 +1,7 @@
 package host.bisquit.foundation.creature.client
 
-import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.creature.CreatureFeature
 import net.minecraft.client.model.geom.ModelLayerLocation
 import net.neoforged.bus.api.IEventBus
