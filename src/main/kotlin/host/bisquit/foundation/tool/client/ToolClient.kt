@@ -38,7 +38,7 @@ import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent
 import net.neoforged.neoforge.client.event.ClientTickEvent
 import net.neoforged.neoforge.client.event.RecipesReceivedEvent
-import net.neoforged.neoforge.client.event.RegisterHudLayersEvent
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent
 import net.neoforged.neoforge.client.event.ScreenEvent
 import net.neoforged.neoforge.client.event.SelectMusicEvent
@@ -72,7 +72,7 @@ internal object ToolClient {
     private val indicator = Foundation.id("textures/gui/indicator.png")
 
     fun register(modBus: IEventBus) {
-        modBus.addListener { event: RegisterHudLayersEvent -> event.registerAboveAll(Foundation.id("handheld_tools")) { graphics ->
+        modBus.addListener { event: RegisterGuiLayersEvent -> event.registerAboveAll(Foundation.id("handheld_tools")) { graphics ->
             renderHud(graphics, graphics.deltaTracker().getGameTimeDeltaPartialTick(false)) } }
         modBus.addListener(::sensorLayers)
         modBus.addListener { event: RegisterKeyMappingsEvent -> event.register(sensorKey) }
