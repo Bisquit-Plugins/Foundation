@@ -1,10 +1,10 @@
 package host.bisquit.foundation.mob
 
-import com.mojang.brigadier.arguments.BoolArgumentType
 import com.mojang.serialization.Codec
 import com.mojang.serialization.MapCodec
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.admin.AdminConfig
+import net.minecraft.commands.arguments.BooleanArgument
 import net.minecraft.core.registries.Registries
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.flag.FeatureFlagSet
@@ -16,7 +16,6 @@ import net.minecraft.world.level.gamerules.GameRuleType
 import net.minecraft.world.level.gamerules.GameRuleTypeVisitor
 import net.minecraft.world.level.storage.loot.LootContext
 import net.minecraft.world.level.storage.loot.LootContextUser
-import net.minecraft.world.level.storage.loot.ValidationContext
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams
 import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProvider
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider
@@ -39,7 +38,7 @@ object MobLoot {
     }
 
     val CHALLENGE_DROPS = gameRules.register("challenge_mob_drops") { ->
-        GameRule(GameRuleCategory.DROPS, GameRuleType.BOOL, BoolArgumentType.bool(), GameRuleTypeVisitor::visitBoolean, Codec.BOOL,
+        GameRule(GameRuleCategory.DROPS, GameRuleType.BOOL, BooleanArgument.INSTANCE, GameRuleTypeVisitor::visitBoolean, Codec.BOOL,
             { if (it) 1 else 0 }, false, FeatureFlagSet.of())
     }
 
@@ -56,8 +55,7 @@ enum class DropRoll { FLESH, BONES, EXTRA_BONE, STRING, SPIDER_EYE, CREEPER, COP
  */
 class MobDropCount(private val roll: DropRoll) : ContextIntProvider, ContextFloatProvider, LootContextUser {
     override fun codec() = CODEC
-    override fun getReferencedContextParams() = setOf(LootContextParams.ATTACKING_ENTITY)
-    override fun validate(context: ValidationContext) = context.validateContextUsage(this)
+    override fun getRequiredParams() = setOf(LootContextParams.ATTACKING_ENTITY)
 
     override fun getFloatUnsafe(context: LootContext) = when (roll) {
         DropRoll.MEDIUM_TANK -> 1f - (getIntUnsafe(context) + 0.25f) / 1800f

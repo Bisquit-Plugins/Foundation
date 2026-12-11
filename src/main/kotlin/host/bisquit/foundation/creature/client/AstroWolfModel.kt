@@ -1,6 +1,6 @@
 package host.bisquit.foundation.creature.client
 
-import net.minecraft.client.model.BabyModelTransform
+import host.bisquit.foundation.mob.client.babyTransform
 import net.minecraft.client.model.EntityModel
 import net.minecraft.client.model.animal.wolf.AdultWolfModel
 import net.minecraft.client.model.geom.ModelPart
@@ -23,7 +23,7 @@ internal object AstroWolfModel {
     fun layer(): LayerDefinition = LayerDefinition.create(AdultWolfModel.createBodyLayer(CubeDeformation.NONE), 128, 64)
 
     /** 1.12 drew pups with the adult model: half size, the head lifted and pushed forward. */
-    fun babyLayer(): LayerDefinition = layer().apply(BabyModelTransform(setOf("head")))
+    fun babyLayer(): LayerDefinition = layer().apply(babyTransform(setOf("head")))
 }
 
 internal class AstroWolfGearModel(root: ModelPart) : EntityModel<AstroWolfRenderState>(root) {

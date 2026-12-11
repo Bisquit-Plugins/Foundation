@@ -13,7 +13,7 @@ abstract class FlyingBoss(type: EntityType<out Boss>, level: Level, tier: Int, k
     Boss(type, level, tier, key, color) {
     override fun getDefaultGravity() = 0.0
     override fun causeFallDamage(distance: Double, multiplier: Float, source: DamageSource) = false
-    override fun checkFallDamage(y: Double, grounded: Boolean, state: BlockState, pos: BlockPos) {}
+    override fun checkFallDamage(grounded: Boolean, state: BlockState, pos: BlockPos) {}
     override fun onClimbable() = false
     override fun isInWater() = false
     @Suppress("OVERRIDE_DEPRECATION")

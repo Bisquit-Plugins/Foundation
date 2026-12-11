@@ -42,6 +42,6 @@ class FuelTank(private val capacityOf: () -> Int, private val changed: () -> Uni
         private fun fuel() = FluidResource.of(SpaceFluids.FUEL.source.get())
 
         fun isFuel(resource: FluidResource) =
-            resource.fluid.isSame(SpaceFluids.FUEL.source.get()) || resource.fluid.isSame(SpaceFluids.FUEL_GC.source.get())
+            resource.fluid == SpaceFluids.FUEL.source.get() || resource.fluid == SpaceFluids.FUEL_GC.source.get()
     }
 }

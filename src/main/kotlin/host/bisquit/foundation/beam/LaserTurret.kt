@@ -11,7 +11,7 @@ import host.bisquit.foundation.race.SpaceRaces
 import host.bisquit.foundation.world.spawning.Meteor
 import com.mojang.serialization.Codec
 import net.minecraft.core.BlockPos
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderGetter
 import net.minecraft.core.UUIDUtil
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
@@ -196,7 +196,7 @@ class LaserTurret(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMac
         input.read("Entities", Codec.STRING.listOf()).ifPresent { list -> list.mapNotNullTo(entities, Identifier::tryParse) }
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
+    override fun getUpdateTag(registries: HolderGetter.Provider) = CompoundTag().apply {
         putInt("targetId", targetId)
         putInt("chargeLevel", chargeLevel)
         putInt("shotTicks", shotTicks)

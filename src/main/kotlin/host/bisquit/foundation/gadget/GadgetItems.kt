@@ -3,9 +3,11 @@ package host.bisquit.foundation.gadget
 import host.bisquit.foundation.Foundation
 import net.minecraft.core.Direction
 import net.minecraft.core.Position
+import net.minecraft.core.dispenser.DispenseBehavior
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.network.chat.Component
+import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
@@ -25,7 +27,6 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper
 import net.minecraft.world.item.enchantment.Enchantments
 import net.minecraft.world.level.ClipContext
 import net.minecraft.world.level.Level
-import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.HitResult
 import net.neoforged.neoforge.common.Tags
@@ -54,14 +55,14 @@ class FlagItem(properties: Properties) : Item(properties) {
         flag.ownerName = player.gameProfile.name
         flag.design = FlagDesigns.designFor(player)
         if (!level.addFreshEntity(flag)) return InteractionResult.FAIL
-        level.playSound(null, pos, BlockSoundSets.METAL.breakSound, SoundSource.BLOCKS,
-            BlockSoundSets.METAL.volume, BlockSoundSets.METAL.pitch + 2f)
+        val metal = level.metalSounds()
+        metal.breakSound.ifPresent { level.playSound(null, pos, it.value(), SoundSource.BLOCKS, metal.volume, metal.pitch + 2f) }
         stack.consume(1, player)
         return InteractionResult.SUCCESS
     }
 }
 
-class MeteorChunkItem(properties: Properties, private val hot: Boolean) : Item(properties), ProjectileItem {
+class MeteorChunkItem(properties: Properties, private val hot: Boolean) : Item(properties.dispensed(DISPENSE)), ProjectileItem {
     override fun use(level: Level, player: Player, hand: InteractionHand): InteractionResult {
         val stack = player.getItemInHand(hand)
         if (!level.isClientSide) {
@@ -90,9 +91,6 @@ class MeteorChunkItem(properties: Properties, private val hot: Boolean) : Item(p
             if (hot) it.igniteForSeconds(20f)
             it.pickup = 1
         }
-
-    override fun createDispenseConfig(): ProjectileItem.DispenseConfig =
-        ProjectileItem.DispenseConfig.builder().power(1f).build()
 
     /** A hot chunk cools [COOLING_TICKS] after it first ticks in an inventory, without touching the stack in between. */
     override fun inventoryTick(stack: ItemStack, level: ServerLevel, entity: Entity, slot: EquipmentSlot?) {
@@ -124,6 +122,8 @@ class MeteorChunkItem(properties: Properties, private val hot: Boolean) : Item(p
     companion object {
         /** The legacy 900-point burn timer lost half a point per inventory tick. */
         const val COOLING_TICKS = 1800L
+
+        private val DISPENSE: ResourceKey<List<DispenseBehavior>> = ResourceKey.create(Registries.DISPENSE_BEHAVIOR, Foundation.id("meteor_chunk"))
 
         /** The game time at which a hot chunk in an inventory turns cold. */
         fun coolsAt(stack: ItemStack): Long? = stack.get(GadgetFeature.coolsAt)

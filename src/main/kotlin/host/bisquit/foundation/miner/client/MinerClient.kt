@@ -30,7 +30,9 @@ internal object MinerClient {
         bus.addListener { event: AddClientReloadListenersEvent ->
             event.addListener(Foundation.id("miner_models"), ResourceManagerReloadListener { MinerModels.clear() })
         }
-        bus.addListener { event: RegisterRenderPipelinesEvent -> event.registerPipeline(MinerModels.EFFECT_PIPELINE) }
+        bus.addListener { event: RegisterRenderPipelinesEvent ->
+            event.registerDynamicPipelines { registrar, _ -> registrar.registerVariant(MinerModels.EFFECT, MinerModels::effectPipeline) }
+        }
         NeoForge.EVENT_BUS.addListener(::tick)
         NeoForge.EVENT_BUS.addListener { event: EntityJoinLevelEvent ->
             val miner = event.entity

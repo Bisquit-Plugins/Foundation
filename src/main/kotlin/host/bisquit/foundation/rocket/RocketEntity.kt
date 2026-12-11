@@ -20,7 +20,6 @@ import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.sounds.SoundEvents
-import net.minecraft.util.Mth
 import net.minecraft.world.ContainerHelper
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
@@ -481,7 +480,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
     fun steer(yaw: Float, pitch: Float) {
         if (!yaw.isFinite() || !pitch.isFinite()) return
         yRot = yaw
-        xRot = Mth.clamp(pitch, -90f, 90f)
+        xRot = pitch.coerceIn(-90f, 90f)
     }
 
     override fun isPickable() = !isRemoved

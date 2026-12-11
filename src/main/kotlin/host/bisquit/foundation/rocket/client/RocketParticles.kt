@@ -8,14 +8,13 @@ import net.minecraft.client.particle.SingleQuadParticle
 import net.minecraft.client.particle.SpriteSet
 import net.minecraft.core.particles.SimpleParticleType
 import net.minecraft.util.LightCoordsUtil
-import net.minecraft.util.Mth
 
 /** Shared look of the launch particles: the generic smoke sheet run backwards, growing in over the first frames. */
 private abstract class LaunchParticle(level: ClientLevel, x: Double, y: Double, z: Double, protected val sprites: SpriteSet) :
     SingleQuadParticle(level, x, y, z, 0.0, 0.0, 0.0, sprites.first()) {
     protected var baseSize = 0f
 
-    override fun getQuadSize(partialTick: Float) = baseSize * Mth.clamp((age + partialTick) / lifetime * 32f, 0f, 1f)
+    override fun getQuadSize(partialTick: Float) = baseSize * ((age + partialTick) / lifetime * 32f).coerceIn(0f, 1f)
 
     override fun getLayer(): SingleQuadParticle.Layer = SingleQuadParticle.Layer.TRANSLUCENT
 

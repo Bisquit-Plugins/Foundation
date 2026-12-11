@@ -7,7 +7,7 @@ import net.minecraft.ChatFormatting
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
-import net.minecraft.client.gui.screens.inventory.InventoryScreen
+import net.minecraft.client.gui.screens.social.EntityPortraitWidget
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.player.Inventory
 import kotlin.math.round
@@ -16,13 +16,11 @@ internal class CreatureInventoryScreen(menu: CreatureMenu, inventory: Inventory,
     AbstractContainerScreen<CreatureMenu>(menu, inventory, title, 176, 210) {
 
     override fun extractBackground(graphics: GuiGraphicsExtractor) {
-        val mouseX = graphics.mouseX()
-        val mouseY = graphics.mouseY()
         super.extractBackground(graphics)
         val wolf = menu.wolf
         graphics.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos, topPos, 0f, 0f, imageWidth, imageHeight, 256, 256)
-        InventoryScreen.extractEntityInInventoryFollowsMouse(graphics, leftPos + 25, topPos + 10, leftPos + 77, topPos + 74,
-            30, 0f, mouseX.toFloat(), mouseY.toFloat(), wolf)
+        EntityPortraitWidget.extractEntityInInventoryFollowsMouse(graphics, leftPos + 25, topPos + 10, leftPos + 77, topPos + 74,
+            30f, 0f, wolf)
         for (slot in menu.slots.take(menu.slots.size - 36)) {
             graphics.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos + slot.x - 1, topPos + slot.y - 1, 176f, 0f, 18, 18, 256, 256)
         }

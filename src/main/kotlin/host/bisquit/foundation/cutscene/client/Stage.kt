@@ -17,6 +17,7 @@ import com.mojang.renderpearl.api.textures.GpuTextureView
 import host.bisquit.foundation.Foundation
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.BindGroupLayouts
+import net.minecraft.client.renderer.RenderPassLayouts
 import net.minecraft.resources.Identifier
 import org.joml.Matrix4f
 import org.joml.Vector3f
@@ -204,11 +205,11 @@ internal class Stage(
         val indexBuffer = indices.getBuffer(count)
         val texture = mesh.texture?.let(Minecraft.getInstance().textureManager::getTexture)
         RenderSystem.getDevice().createCommandEncoder()
-            .createRenderPass({ "Cutscene" }, color, Optional.empty(), depthView, OptionalDouble.empty()).use { pass ->
-                pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline))
+            .createRenderPass({ "Cutscene" }, RenderPassLayouts.COLOR_DEPTH, color, Optional.empty(), depthView, OptionalDouble.empty()).use { pass ->
+                pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline, pass.activeSubpass()))
                 pass.setUniform("Projection", projectionBuffer)
                 pass.setUniform("DynamicTransforms", transforms)
-                texture?.let { pass.setUniform("Sampler0", it.textureView, it.sampler) }
+                texture?.let { pass.setUniform("Sampler0", it.textureView(), it.sampler()) }
                 pass.setVertexBuffer(0, buffer.slice())
                 pass.setIndexBuffer(indexBuffer, indices.type())
                 pass.drawIndexed(count, 1, 0, 0, 0)

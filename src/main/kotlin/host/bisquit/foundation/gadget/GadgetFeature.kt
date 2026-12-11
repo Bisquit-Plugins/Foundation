@@ -6,13 +6,10 @@ import host.bisquit.foundation.core.Feature
 import host.bisquit.foundation.core.datagen.ExtraTags
 import host.bisquit.foundation.gadget.client.GadgetClient
 import host.bisquit.foundation.gadget.test.GadgetGameTests
-import net.minecraft.core.dispenser.ProjectileDispenseBehavior
 import net.minecraft.core.registries.Registries
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.world.entity.MobCategory
-import net.minecraft.world.level.block.DispenserBlock
 import net.neoforged.bus.api.IEventBus
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent
 import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.registries.DeferredRegister
@@ -28,7 +25,7 @@ object GadgetFeature : Feature {
         it.sized(0.4f, 3f).clientTrackingRange(TRACKING_RANGE).updateInterval(5)
     }
     val hangingSchematic = entities.registerEntityType("hanging_schematic", ::HangingSchematic, MobCategory.MISC) {
-        it.sized(0.5f, 0.5f).clientTrackingRange(TRACKING_RANGE).updateInterval(5).setShouldReceiveVelocityUpdates(false)
+        it.sized(0.5f, 0.5f).clientTrackingRange(TRACKING_RANGE).updateInterval(5).dontTrackDeltas()
     }
     val meteorChunk = entities.registerEntityType("meteor_chunk", ::MeteorChunk, MobCategory.MISC) {
         it.sized(0.25f, 0.25f).clientTrackingRange(TRACKING_RANGE).updateInterval(5)
@@ -53,14 +50,6 @@ object GadgetFeature : Feature {
         ExtraTags.item(Schematics.HANGABLE, *Schematics.items.keys.toTypedArray())
         NeoForge.EVENT_BUS.addListener(Schematics::onUse)
         NeoForge.EVENT_BUS.addListener(AsteroidSpawning::onTick)
-        modBus.addListener { event: FMLCommonSetupEvent ->
-            event.enqueueWork {
-                for (id in listOf("meteor_chunk", "hot_meteor_chunk")) {
-                    val item = gadgetItem(id)
-                    DispenserBlock.registerBehavior(item, ProjectileDispenseBehavior(item))
-                }
-            }
-        }
         if (FMLEnvironment.getDist().isClient) GadgetClient.register(modBus)
     }
 

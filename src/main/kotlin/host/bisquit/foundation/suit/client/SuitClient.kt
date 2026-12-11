@@ -19,7 +19,7 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.phys.Vec3
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.ClientTickEvent
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.common.Tags
@@ -50,7 +50,7 @@ internal object SuitClient {
         modBus.addListener(PlasmaHeat::register)
         modBus.addListener { event: RegisterKeyMappingsEvent -> keys.forEach(event::register) }
         modBus.addListener(::sensorLayers)
-        modBus.addListener { event: RegisterGuiLayersEvent -> event.registerAboveAll(Foundation.id("space_suit")) { graphics, _ -> render(graphics) } }
+        modBus.addListener { event: RegisterHudLayersEvent -> event.registerAboveAll(Foundation.id("space_suit"), ::render) }
         NeoForge.EVENT_BUS.addListener(::tick)
     }
 
@@ -88,7 +88,7 @@ internal object SuitClient {
             ores = emptyList()
         } else if (player.tickCount % 20 == 0) {
             ores = BlockPos.betweenClosed(player.blockPosition().offset(-4, -4, -4), player.blockPosition().offset(4, 4, 4))
-                .filter { player.level().getBlockState(it).`is`(Tags.Blocks.ORES) }.map(BlockPos::immutable)
+                .filter { player.level().getBlockState(it).`is`(Tags.BlockItems.ORES.block) }.map(BlockPos::immutable)
         }
     }
 

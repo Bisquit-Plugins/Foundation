@@ -213,6 +213,9 @@ abstract class Boss(
     }
 
     companion object {
+        /** A death sound nobody hears: its range is zero, for bosses whose death is heard later through the boss death sound. */
+        val SILENT: SoundEvent = SoundEvent.createFixedRangeEvent(Foundation.id("silent"), 0f)
+
         fun attributes(health: Double, speed: Double) = createMonsterAttributes()
             .add(Attributes.MAX_HEALTH, health).add(Attributes.MOVEMENT_SPEED, speed)
     }

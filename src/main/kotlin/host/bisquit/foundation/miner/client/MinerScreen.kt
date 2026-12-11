@@ -44,7 +44,7 @@ internal class MinerScreen(menu: MachineMenu<MinerBase>, inventory: Inventory, t
         val mouseY = graphics.mouseY()
         recall?.active = machine.minerState in 2..4
         super.extractRenderState(graphics)
-        if (!menu.carried.isEmpty || hoveredSlot?.hasItem() == true) return
+        if (!menu.carried.isEmpty || hoveredSlot?.slot()?.hasItem() == true) return
         regions.firstNotNullOfOrNull { it.tooltip(mouseX - leftPos, mouseY - topPos) }
             ?.let { graphics.setComponentTooltipForNextFrame(font, it, mouseX, mouseY) }
     }

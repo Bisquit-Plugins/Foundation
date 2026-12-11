@@ -21,12 +21,12 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.ClipContext
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.material.Fluid
+import net.minecraft.world.level.material.Fluids
 import net.minecraft.world.level.storage.ValueInput
 import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.HitResult
 import net.minecraft.world.phys.Vec3
-import net.neoforged.neoforge.common.NeoForgeMod
-import net.neoforged.neoforge.fluids.FluidType
 import kotlin.math.abs
 
 class Sludgeling(type: EntityType<out Sludgeling>, level: Level) : Monster(type, level), Breathless {
@@ -40,7 +40,7 @@ class Sludgeling(type: EntityType<out Sludgeling>, level: Level) : Monster(type,
         })
     }
 
-    override fun canDrownInFluidType(type: FluidType) = type != NeoForgeMod.WATER_TYPE.value() && super.canDrownInFluidType(type)
+    override fun canBreatheUnderFluid(fluid: Fluid) = fluid == Fluids.WATER || super.canBreatheUnderFluid(fluid)
     override fun getMovementEmission() = MovementEmission.NONE
     override fun getAmbientSound() = SoundEvents.SILVERFISH_AMBIENT
     override fun getHurtSound(source: DamageSource) = SoundEvents.SILVERFISH_HURT
@@ -90,7 +90,7 @@ class Juicer(type: EntityType<out Juicer>, level: Level) : Monster(type, level),
         targetSelector.addGoal(2, NearestAttackableTargetGoal(this, Player::class.java, true))
     }
 
-    override fun canDrownInFluidType(type: FluidType) = type != NeoForgeMod.WATER_TYPE.value() && super.canDrownInFluidType(type)
+    override fun canBreatheUnderFluid(fluid: Fluid) = fluid == Fluids.WATER || super.canBreatheUnderFluid(fluid)
     override fun getMovementEmission() = MovementEmission.NONE
     override fun getAmbientSound() = SoundEvents.SPIDER_AMBIENT
     override fun getHurtSound(source: DamageSource) = SoundEvents.SPIDER_HURT
