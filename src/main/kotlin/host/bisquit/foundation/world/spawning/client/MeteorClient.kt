@@ -3,6 +3,7 @@ package host.bisquit.foundation.world.spawning.client
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.math.Axis
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.world.spawning.Meteor
 import host.bisquit.foundation.world.spawning.Spawning
 import net.minecraft.client.model.geom.ModelLayerLocation
@@ -26,10 +27,10 @@ object MeteorClient {
 
     fun register(bus: IEventBus) {
         bus.addListener(::layers)
-        bus.addListener(::renderers)
+        ClientRegistration.renderers(bus, ::renderers)
     }
 
-    private fun renderers(event: EntityRenderersEvent.RegisterRenderers) {
+    private fun renderers(event: ClientRegistration.Renderers) {
         event.registerEntityRenderer(Spawning.METEOR.get(), ::MeteorRenderer)
     }
 

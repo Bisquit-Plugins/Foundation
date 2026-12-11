@@ -8,7 +8,7 @@ import host.bisquit.foundation.machine.client.guiTexture
 import host.bisquit.foundation.machine.gui
 import net.minecraft.ChatFormatting
 import net.minecraft.client.gui.GuiGraphicsExtractor
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.player.Inventory
 
@@ -28,8 +28,8 @@ class CircuitFabricatorScreen(menu: MachineMenu<CircuitFabricatorBlockEntity>, i
     }
 
     /** The advanced fabricator draws GalaxySpace's modern GUI over the basic background. */
-    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-        super.extractBackground(graphics, mouseX, mouseY, a)
+    override fun extractBackground(graphics: GuiGraphicsExtractor) {
+        super.extractBackground(graphics)
         if (!machine.advanced) {
             val texture = guiTexture("circuit_fabricator")
             graphics.blitGui(texture, leftPos + 5, topPos + 68, 176, 47, 18, 18)
@@ -43,7 +43,7 @@ class CircuitFabricatorScreen(menu: MachineMenu<CircuitFabricatorBlockEntity>, i
         val texture = guiTexture("modern_gui")
         fun blit(x: Int, y: Int, u: Int, v: Int, width: Int, height: Int) = graphics.blitGui(texture, leftPos + x, topPos + y, u, v, width, height)
         fun stretch(x: Int, y: Int, width: Int, height: Int, u: Int, v: Int, sourceWidth: Int, sourceHeight: Int) =
-            graphics.blit(RenderPipelines.GUI_TEXTURED, texture, leftPos + x, topPos + y, u.toFloat(), v.toFloat(), width, height, sourceWidth,
+            graphics.blit(GuiPipeline.TEXTURED, texture, leftPos + x, topPos + y, u.toFloat(), v.toFloat(), width, height, sourceWidth,
                 sourceHeight, 256, 256)
         blit(0, 0, 0, 188, 176, 12)
         stretch(0, 12, 176, 87, 0, 12, 176, 12)
@@ -67,7 +67,7 @@ class CircuitFabricatorScreen(menu: MachineMenu<CircuitFabricatorBlockEntity>, i
         }
     }
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
         val color = if (machine.advanced) 0xFFFFFF else TEXT_COLOR
         graphics.text(title, if (machine.advanced) 88 - font.width(title) / 2 else titleLabelX, if (machine.advanced) 5 else 6, color)
         graphics.text(playerInventoryTitle, if (machine.advanced) 15 else 8, if (machine.advanced) 110 else inventoryLabelY, color)

@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "src/main/resources/assets/foundation"
-VANILLA = Path("/Users/yolki/IdeaProjects/BisquitSpace/mc-sources-26.3")
+VANILLA = Path("/Users/yolki/IdeaProjects/BisquitSpace/mc-sources-26.4")
 
 # Mineral: vanilla pattern and, for non-vanilla minerals, a palette from dark to light.
 MINERALS = {

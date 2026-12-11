@@ -2,6 +2,7 @@ package host.bisquit.foundation.fluid.test
 
 import com.google.gson.JsonParser
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.content.oxygenCapacity
 import host.bisquit.foundation.fluid.CanisterItem
 import host.bisquit.foundation.fluid.GasFluid
 import host.bisquit.foundation.fluid.SpaceFluids
@@ -43,10 +44,10 @@ object FluidGameTests {
         val gas = SpaceFluids.NATURAL_GAS.source.get()
         val source = BlockPos(7, 4, 7)
         for (x in 0..15) for (z in 0..15) helper.setBlock(x, 5, z, Blocks.STONE)
-        helper.setBlock(source, gas.getSource(false).createLegacyBlock())
+        helper.setBlock(source, gas.getSource().createLegacyBlock())
         helper.succeedWhen {
             val cells = BlockPos.betweenClosed(BlockPos(0, 4, 0), BlockPos(15, 4, 15))
-                .map { helper.level.getFluidState(helper.absolutePos(it)) }.filter { gas.isSame(it.type) }
+                .map { helper.level.getFluidState(helper.absolutePos(it)) }.filter { gas == it.type }
             helper.assertTrue(cells.size > 1, "Gas must spread sideways beneath the ceiling")
             helper.assertTrue(cells.sumOf { it.amount } == 8, "Finite gas must conserve its eight quanta")
             helper.assertTrue(cells.none { it.isSource }, "Spreading finite gas must not leave permanent sources")
@@ -57,7 +58,7 @@ object FluidGameTests {
     @GameTest(timeoutTicks = 100)
     @JvmStatic
     fun gasOverheadDoesNotPinJumpersToTheFloor(helper: GameTestHelper) {
-        val gas = SpaceFluids.NATURAL_GAS.source.get().getSource(false).createLegacyBlock()
+        val gas = SpaceFluids.NATURAL_GAS.source.get().getSource().createLegacyBlock()
         for (x in 6..8) for (y in 0..4) for (z in 6..8) if (x != 7 || z != 7 || y == 0 || y == 4) helper.setBlock(x, y, z, Blocks.STONE)
         helper.setBlock(7, 2, 7, gas)
         helper.setBlock(7, 3, 7, gas)
@@ -76,10 +77,10 @@ object FluidGameTests {
     fun finiteGasRisesInTheOpen(helper: GameTestHelper) {
         val gas = SpaceFluids.NATURAL_GAS.source.get()
         val source = BlockPos(7, 3, 7)
-        helper.setBlock(source, gas.getSource(false).createLegacyBlock())
+        helper.setBlock(source, gas.getSource().createLegacyBlock())
         helper.succeedWhen {
             helper.assertTrue(helper.level.getFluidState(helper.absolutePos(source)).isEmpty, "Finite gas must vacate its original cell")
-            helper.assertTrue((4..15).any { gas.isSame(helper.level.getFluidState(helper.absolutePos(BlockPos(7, it, 7))).type) },
+            helper.assertTrue((4..15).any { gas == helper.level.getFluidState(helper.absolutePos(BlockPos(7, it, 7))).type },
                 "Gas must rise above the source")
             helper.assertTrue(helper.level.getFluidState(helper.absolutePos(source.below())).isEmpty, "Gas must not descend")
         }
@@ -92,7 +93,7 @@ object FluidGameTests {
             val source = BlockPos(4 + index * 6, 4, 7)
             val absolute = helper.absolutePos(source)
             val gas = entry.source.get()
-            helper.setBlock(source, gas.getSource(false).createLegacyBlock())
+            helper.setBlock(source, gas.getSource().createLegacyBlock())
             repeat(8) { gas.tick(helper.level, absolute, helper.level.getBlockState(absolute), helper.level.getFluidState(absolute)) }
             helper.assertTrue(helper.level.getFluidState(absolute).isSource, "Zero-quanta gas must retain its source")
             Direction.entries.forEach {
@@ -110,15 +111,15 @@ object FluidGameTests {
         val source = BlockPos(7, 4, 7)
         val cells = BlockPos.betweenClosed(BlockPos(0, 4, 0), BlockPos(15, 4, 15)).map { helper.absolutePos(it) }
         for (x in 0..15) for (z in 0..15) helper.setBlock(x, 5, z, Blocks.STONE)
-        helper.setBlock(source, entry.source.get().getSource(false).createLegacyBlock())
-        repeat(8) { cells.forEach { pos -> val state = helper.level.getFluidState(pos); if (gas.isSame(state.type)) gas.tickClassic(helper.level, pos,
+        helper.setBlock(source, entry.source.get().getSource().createLegacyBlock())
+        repeat(8) { cells.forEach { pos -> val state = helper.level.getFluidState(pos); if (gas == state.type) gas.tickClassic(helper.level, pos,
             helper.level.getBlockState(pos), state) } }
-        helper.assertTrue(cells.count { gas.isSame(helper.level.getFluidState(it).type) } > 1, "Classic gas must spread beneath a ceiling")
+        helper.assertTrue(cells.count { gas == helper.level.getFluidState(it).type } > 1, "Classic gas must spread beneath a ceiling")
         helper.assertTrue(!helper.level.getFluidState(helper.absolutePos(source.west(7))).isEmpty, "Eight quanta must reach seven cells sideways")
         helper.setBlock(source, Blocks.AIR)
-        repeat(16) { cells.forEach { pos -> val state = helper.level.getFluidState(pos); if (gas.isSame(state.type)) gas.tickClassic(helper.level, pos,
+        repeat(16) { cells.forEach { pos -> val state = helper.level.getFluidState(pos); if (gas == state.type) gas.tickClassic(helper.level, pos,
             helper.level.getBlockState(pos), state) } }
-        helper.assertTrue(cells.none { gas.isSame(helper.level.getFluidState(it).type) }, "Every unfed classic gas cell must decay")
+        helper.assertTrue(cells.none { gas == helper.level.getFluidState(it).type }, "Every unfed classic gas cell must decay")
         helper.succeed()
     }
 
@@ -133,12 +134,11 @@ object FluidGameTests {
             val entry = element.asJsonObject
             val id = entry.get("id").asString
             helper.assertTrue(BuiltInRegistries.FLUID.containsKey(Foundation.id(id)), "Missing source $id")
-            helper.assertTrue(BuiltInRegistries.FLUID.containsKey(Foundation.id("flowing_$id")), "Missing flowing $id")
             val source = BuiltInRegistries.FLUID.getValue(Foundation.id(id))
             val catalog = SpaceFluids.all.first { it.id == id }
-            helper.assertTrue(catalog.type.get().gaseous == entry.get("gaseous").asBoolean, "Wrong gaseous flag for $id")
+            helper.assertTrue(SpaceFluids.gaseous(source) == entry.get("gaseous").asBoolean, "Wrong gaseous flag for $id")
             helper.assertTrue((catalog.block != null) == entry.get("block").asBoolean, "Wrong block availability for $id")
-            helper.assertTrue(source.fluidType === catalog.type.get(), "Wrong fluid type for $id")
+            helper.assertTrue(source === catalog.source.get(), "Wrong fluid for $id")
         }
         helper.succeed()
     }
@@ -269,7 +269,7 @@ object FluidGameTests {
         gear[GearSlot.MASK] = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("oxygen_mask")))
         gear[GearSlot.GEAR] = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("oxygen_gear")))
         val tank = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("light_oxygen_tank")))
-        tank.damageValue = tank.maxDamage
+        tank.damageValue = tank.oxygenCapacity
         gear[GearSlot.LEFT_TANK] = tank
         gas.entityInside(helper.level, helper.absolutePos(BlockPos.ZERO), player, InsideBlockEffectApplier.NOOP, true)
         helper.assertTrue(player.hasEffect(MobEffects.BLINDNESS) && !player.hasEffect(MobEffects.POISON),

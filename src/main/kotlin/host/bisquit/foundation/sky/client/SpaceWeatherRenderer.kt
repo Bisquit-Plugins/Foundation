@@ -1,5 +1,6 @@
 package host.bisquit.foundation.sky.client
 
+import com.mojang.blaze3d.pipeline.RenderPipeline
 import com.mojang.blaze3d.systems.RenderSystem
 import com.mojang.blaze3d.vertex.BufferBuilder
 import com.mojang.blaze3d.vertex.ByteBufferBuilder
@@ -7,7 +8,6 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat
 import com.mojang.renderpearl.api.buffers.GpuBuffer
 import com.mojang.renderpearl.api.commands.RenderPass
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology
-import com.mojang.renderpearl.api.pipeline.RenderPipeline
 import com.mojang.renderpearl.api.textures.FilterMode
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.sky.SkyData
@@ -15,11 +15,12 @@ import host.bisquit.foundation.sky.Weather
 import net.minecraft.client.Camera
 import net.minecraft.client.Minecraft
 import net.minecraft.client.multiplayer.ClientLevel
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.renderer.oit.OitStage
+import net.minecraft.client.renderer.pipeline.RenderPipelines
+import net.minecraft.client.renderer.pipeline.variant.ParticleRenderPipelineVariant
 import net.minecraft.client.renderer.state.level.LevelRenderState
 import net.minecraft.client.renderer.state.level.WeatherRenderState
-import net.minecraft.client.renderer.texture.AbstractTexture
+import net.minecraft.client.renderer.texture.TextureHandle
 import net.minecraft.core.BlockPos
 import net.minecraft.util.LightCoordsUtil
 import net.minecraft.util.context.ContextKey
@@ -42,7 +43,7 @@ class SpaceWeatherRenderer(private val weather: Weather) : CustomWeatherEffectRe
     private val memory = ByteBufferBuilder(16384)
     private var buffer: GpuBuffer? = null
     private var indexCount = 0
-    private var loadedTexture: AbstractTexture? = null
+    private var loadedTexture: TextureHandle? = null
 
     private val texture = if (weather == Weather.DUST) SkyData.dustTexture else SkyData.rainTexture
 
@@ -114,15 +115,9 @@ class SpaceWeatherRenderer(private val weather: Weather) : CustomWeatherEffectRe
         }
     }
 
-    override fun renderSnowAndRain(levelRenderState: LevelRenderState, weatherRenderState: WeatherRenderState, camPos: Vec3,
+    override fun renderSnowAndRain(levelRenderState: LevelRenderState, weatherRenderState: WeatherRenderState, camPos: Vec3, stage: OitStage?,
         renderPass: RenderPass): Boolean {
-        draw(renderPass, RenderPipelines.WEATHER)
-        return true
-    }
-
-    override fun renderSnowAndRainOit(levelRenderState: LevelRenderState, weatherRenderState: WeatherRenderState, camPos: Vec3, stage: OitStage,
-        renderPass: RenderPass): Boolean {
-        draw(renderPass, RenderPipelines.OIT_WEATHER.getPipeline(stage))
+        draw(renderPass, RenderPipelines.particle(RenderPipelines.ParticleParameters(ParticleRenderPipelineVariant.WEATHER, stage)))
         return true
     }
 
@@ -132,9 +127,9 @@ class SpaceWeatherRenderer(private val weather: Weather) : CustomWeatherEffectRe
         val loaded = loadedTexture ?: return
         val indices = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS)
         RenderSystem.bindDefaultUniforms(pass)
-        pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline))
+        pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline, pass.activeSubpass()))
         pass.setUniform("DynamicTransforms", RenderSystem.getDynamicUniforms().writeTransform(RenderSystem.getModelViewMatrixCopy()))
-        pass.setUniform("Sampler0", loaded.textureView, loaded.sampler)
+        pass.setUniform("Sampler0", loaded.textureView(), loaded.sampler())
         pass.setUniform("Sampler2", Minecraft.getInstance().gameRenderer.lightmap(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR))
         pass.setIndexBuffer(indices.getBuffer(indexCount), indices.type())
         pass.setVertexBuffer(0, vertices.slice())

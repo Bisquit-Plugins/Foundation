@@ -25,8 +25,10 @@ import net.minecraft.tags.BlockTags
 import net.minecraft.tags.ItemTags
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.block.HalfTransparentBlock
-import net.minecraft.world.level.block.SoundType
+import net.minecraft.resources.ResourceKey
+import net.minecraft.world.level.block.sounds.BlockSoundSet
 import net.minecraft.world.level.block.TransparentBlock
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument
 import net.minecraft.world.level.material.MapColor
@@ -43,25 +45,25 @@ import java.util.function.Supplier
 /** GalaxySpace ores, metal and decoration blocks with their slabs, stairs and walls, machine frames, surface ices, futuristic glass and dry leaves. */
 object GsDecoration : ContentModule("gs_decoration") {
     /** Needs a pickaxe to drop anything. */
-    private fun rock(hardness: Float, sound: SoundType = SoundType.STONE) = Properties.of().mapColor(MapColor.STONE)
+    private fun rock(hardness: Float, sound: ResourceKey<BlockSoundSet> = BlockSoundSets.STONE) = Properties.of().mapColor(MapColor.STONE)
         .instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(hardness).sound(sound)
 
     private fun gsItem(id: String) = Supplier { BuiltInRegistries.ITEM.getValue(Foundation.id(id)) }
     private fun common(path: String) = Identifier.fromNamespaceAndPath("c", path)
 
     private fun ore(id: String, metal: String) = block(id, rock(2f)).pickaxe(ToolLevel.IRON)
-        .tag(Tags.Blocks.ORES, BlockTags.create(common("ores/$metal")))
-        .itemTag(Tags.Items.ORES, ItemTags.create(common("ores/$metal")))
+        .tag(Tags.BlockItems.ORES.block(), BlockTags.create(common("ores/$metal")))
+        .itemTag(Tags.BlockItems.ORES.item(), ItemTags.create(common("ores/$metal")))
 
     val COBALT_ORE = ore("cobalt_ore", "cobalt").dropsRaw()
     val NICKEL_ORE = ore("nickel_ore", "nickel").dropsRaw()
     val URANIUM_ORE = ore("uranium_ore", "uranium").drops(mineralDrop(gsItem("uranium_fragments")))
 
-    private fun rockBlock(id: String, sound: SoundType = SoundType.STONE) = block(id, rock(1f, sound)).pickaxe(ToolLevel.IRON)
+    private fun rockBlock(id: String, sound: ResourceKey<BlockSoundSet> = BlockSoundSets.STONE) = block(id, rock(1f, sound)).pickaxe(ToolLevel.IRON)
 
-    val COBALT_BLOCK = rockBlock("cobalt_block", SoundType.METAL)
-    val NICKEL_BLOCK = rockBlock("nickel_block", SoundType.METAL)
-    val MAGNESIUM_BLOCK = rockBlock("magnesium_block", SoundType.METAL)
+    val COBALT_BLOCK = rockBlock("cobalt_block", BlockSoundSets.METAL)
+    val NICKEL_BLOCK = rockBlock("nickel_block", BlockSoundSets.METAL)
+    val MAGNESIUM_BLOCK = rockBlock("magnesium_block", BlockSoundSets.METAL)
 
     val DECORATION_BLOCKS = listOf("cobalt", "magnesium", "nickel", "copper", "aluminum")
         .flatMap { metal -> (1..2).map { rockBlock("${metal}_decoration_block_$it") } }
@@ -83,7 +85,7 @@ object GsDecoration : ContentModule("gs_decoration") {
     val MODERN_MACHINE_FRAME = rockBlock("modern_machine_frame")
 
     private fun ice(gas: String, tab: Tab = Tab.BLOCKS) = block("${gas}_ice", tab) {
-        HalfTransparentBlock(Properties.of().mapColor(MapColor.ICE).strength(1f).friction(0.8f).sound(SoundType.GLASS).noOcclusion())
+        HalfTransparentBlock(Properties.of().mapColor(MapColor.ICE).strength(1f).friction(0.8f).sound(BlockSoundSets.GLASS).noOcclusion())
     }.pickaxe().drops(host.bisquit.foundation.content.core.blocks.mineralDrop(gsItem("${gas}_ice_crystal")))
 
     val OXYGEN_ICE = ice("oxygen")
@@ -94,11 +96,11 @@ object GsDecoration : ContentModule("gs_decoration") {
 
     private fun glass(id: String, resistance: Float = 0.2f) = block(id) {
         TransparentBlock(
-            Properties.of().instrument(NoteBlockInstrument.HAT).strength(0.2f, resistance).sound(SoundType.GLASS).noOcclusion()
+            Properties.of().instrument(NoteBlockInstrument.HAT).strength(0.2f, resistance).sound(BlockSoundSets.GLASS).noOcclusion()
                 .isValidSpawn { _, _, _, _ -> false }.isRedstoneConductor { _, _, _ -> false }
                 .isSuffocating { _, _, _ -> false }.isViewBlocking { _, _, _, _ -> false },
         )
-    }.dropsWithSilkTouch().tag(Tags.Blocks.GLASS_BLOCKS).itemTag(Tags.Items.GLASS_BLOCKS)
+    }.dropsWithSilkTouch().tag(Tags.BlockItems.GLASS_BLOCKS.block()).itemTag(Tags.BlockItems.GLASS_BLOCKS.item())
 
     val FUTURISTIC_GLASS = glass("futuristic_glass", 2f)
     val COLORED_FUTURISTIC_GLASS = listOf(
@@ -109,7 +111,7 @@ object GsDecoration : ContentModule("gs_decoration") {
     /** Drops a stick or two one time in twenty. */
     val DRY_LEAVES = block("dry_leaves") {
         DryLeavesBlock(
-            Properties.of().mapColor(MapColor.WOOD).strength(0.2f).sound(SoundType.GRASS).noOcclusion().ignitedByLava()
+            Properties.of().mapColor(MapColor.WOOD).strength(0.2f).sound(BlockSoundSets.GRASS).noOcclusion().ignitedByLava()
                 .isValidSpawn { _, _, _, _ -> false }.isSuffocating { _, _, _ -> false }.isViewBlocking { _, _, _, _ -> false },
         )
     }.axe().drops(Drops.Custom {

@@ -1,7 +1,7 @@
 package host.bisquit.foundation.vehicle
 
+import host.bisquit.foundation.core.menu.DataMenuProvider
 import net.minecraft.server.level.ServerPlayer
-import net.minecraft.world.SimpleMenuProvider
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.AbstractContainerMenu
@@ -22,12 +22,12 @@ class VehicleMenu(id: Int, inventory: Inventory, val vehicle: GroundVehicle) : A
         addDataSlot(fuel)
         fuel.set(vehicle.fuelAmount)
         for (row in 0 until rows) for (column in 0..8) {
-            addSlot(Slot(vehicle.cargo, column + row * 9, 8 + column * 18, 50 + row * 18))
+            addSlot(Slot(vehicle.cargo, column + row * 9, 8 + column * 18, 50 + row * 18, Slot.Section.CONTAINER))
         }
         for (row in 0..2) for (column in 0..8) {
-            addSlot(Slot(inventory, column + row * 9 + 9, 8 + column * 18, 49 + row * 18 + 14 + rows * 18))
+            addSlot(Slot(inventory, column + row * 9 + 9, 8 + column * 18, 49 + row * 18 + 14 + rows * 18, Slot.Section.INVENTORY))
         }
-        for (column in 0..8) addSlot(Slot(inventory, column, 8 + column * 18, 107 + 14 + rows * 18))
+        for (column in 0..8) addSlot(Slot(inventory, column, 8 + column * 18, 107 + 14 + rows * 18, Slot.Section.HOTBAR))
     }
 
     override fun broadcastChanges() {
@@ -54,9 +54,7 @@ class VehicleMenu(id: Int, inventory: Inventory, val vehicle: GroundVehicle) : A
     companion object {
         fun open(player: ServerPlayer, vehicle: GroundVehicle) {
             if (vehicle.firstPassenger !== player || !vehicle.isAlive) return
-            player.openMenu(SimpleMenuProvider({ id, inventory, _ -> VehicleMenu(id, inventory, vehicle) }, vehicle.name)) {
-                it.writeVarInt(vehicle.id)
-            }
+            player.openMenu(DataMenuProvider(vehicle.name, { buffer -> buffer.writeVarInt(vehicle.id) }) { id, inventory, _ -> VehicleMenu(id, inventory, vehicle) })
         }
     }
 }

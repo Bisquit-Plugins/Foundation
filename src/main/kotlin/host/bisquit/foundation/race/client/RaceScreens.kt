@@ -27,7 +27,7 @@ internal abstract class RaceScreen(private val parent: Screen?, title: Component
     protected val bottom get() = height / 2 + height / 3
     override fun isPauseScreen() = false
     override fun onClose() { minecraft.gui.setScreen(parent?.takeUnless { it is PauseScreen }) }
-    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+    override fun extractBackground(graphics: GuiGraphicsExtractor) {
         graphics.fillGradient(left, top, right, bottom, -1072689136, -804253680)
     }
     protected fun button(x: Int, y: Int, width: Int, height: Int, key: String, action: () -> Unit) =
@@ -257,8 +257,10 @@ internal class NewSpaceRaceScreen(parent: Screen?, initial: RaceTeam) : RaceScre
         return handled
     }
 
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-        super.extractRenderState(graphics, mouseX, mouseY, a)
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+        val mouseX = graphics.mouseX()
+        val mouseY = graphics.mouseY()
+        super.extractRenderState(graphics)
         val titleKey = when (panel) {
             Panel.MAIN -> "gui.space_race.create.title.name"
             Panel.ADD_PLAYER -> "gui.space_race.create.invite_player.name"
@@ -304,8 +306,8 @@ internal class JoinSpaceRaceScreen(parent: Screen?, private val team: RaceTeam) 
         }
     }
 
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-        super.extractRenderState(graphics, mouseX, mouseY, a)
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+        super.extractRenderState(graphics)
         graphics.centeredText(font, title, width / 2, top - 15, -1)
         drawFlag(graphics, team.flag, width / 2 - 81 / 2, top + 10, 81, 58)
         graphics.centeredText(font, SpaceRaces.teamTitle(team), width / 2, top + 10 + 58 + 5, team.color.rgb or 0xff000000.toInt())
@@ -324,8 +326,8 @@ internal class RaceProgressScreen(parent: Screen, private val team: RaceTeam) : 
         offset = (offset - scrollY.toInt()).coerceIn(0, (team.reached.size - (bottom - top - 58) / 20).coerceAtLeast(0))
         return true
     }
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-        super.extractRenderState(graphics, mouseX, mouseY, a)
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+        super.extractRenderState(graphics)
         graphics.centeredText(font, SpaceRaces.teamTitle(team), width / 2, top + 10, -1)
         graphics.centeredText(font, Component.translatable("race.elapsed", team.ticks), width / 2, top + 25, -1)
         team.reached.entries.drop(offset).take((bottom - top - 58) / 20).forEachIndexed { index, (body, ticks) ->

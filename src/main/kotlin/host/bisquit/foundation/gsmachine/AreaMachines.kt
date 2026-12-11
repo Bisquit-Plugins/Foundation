@@ -10,7 +10,7 @@ import host.bisquit.foundation.world.physics.AntiGravity
 import host.bisquit.foundation.world.physics.GravityArmor
 import host.bisquit.foundation.world.physics.gravityScale
 import net.minecraft.core.BlockPos
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderGetter
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.entity.Entity
@@ -131,7 +131,7 @@ class AreaBlockEntity(pos: BlockPos, state: BlockState, val kind: AreaKind) : Ma
         super.onChunkUnloaded()
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
+    override fun getUpdateTag(registries: HolderGetter.Provider) = CompoundTag().apply {
         putFloat("bubbleSize", bubbleSize)
         putBoolean("visible", visible)
         if (kind == AreaKind.GRAVITY) {

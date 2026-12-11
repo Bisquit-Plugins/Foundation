@@ -1,6 +1,7 @@
 package host.bisquit.foundation.utility.client
 
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.utility.PlatformBlockEntity
 import host.bisquit.foundation.utility.PlatformMovePayload
 import host.bisquit.foundation.utility.UtilityMachines
@@ -10,8 +11,6 @@ import net.minecraft.server.packs.resources.ResourceManagerReloadListener
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent
 import net.neoforged.neoforge.client.event.ClientTickEvent
-import net.neoforged.neoforge.client.event.EntityRenderersEvent
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
 import net.neoforged.neoforge.client.network.ClientPacketDistributor
 import net.neoforged.neoforge.common.NeoForge
 
@@ -20,12 +19,12 @@ object UtilityClient {
     private var sneakHeld = false
 
     fun register(bus: IEventBus) {
-        bus.addListener { event: RegisterMenuScreensEvent ->
+        ClientRegistration.screens(bus) { event ->
             event.register(UtilityMachines.DECONSTRUCTOR_MENU.get(), ::DeconstructorScreen)
             event.register(UtilityMachines.PAINTER_MENU.get(), ::PainterScreen)
             event.register(UtilityRegistries.CRAFTING_MENU.get(), ::MagneticCraftingScreen)
         }
-        bus.addListener { event: EntityRenderersEvent.RegisterRenderers ->
+        ClientRegistration.renderers(bus) { event ->
             event.registerBlockEntityRenderer(UtilityRegistries.ARC_LAMP.get()) { ArcLampRenderer() }
             event.registerBlockEntityRenderer(UtilityRegistries.EMERGENCY_POST.get()) { EmergencyPostRenderer() }
             event.registerBlockEntityRenderer(UtilityRegistries.PLATFORM.get()) { PlatformRenderer() }

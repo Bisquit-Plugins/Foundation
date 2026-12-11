@@ -4,6 +4,7 @@ import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.admin.AdminConfig
 import host.bisquit.foundation.admin.ChallengeRecipes
 import host.bisquit.foundation.content.gs.blocks.GsMachines
+import host.bisquit.foundation.content.oxygenCapacity
 import host.bisquit.foundation.core.test.CoreGameTests
 import host.bisquit.foundation.fixture.GratingBlock
 import host.bisquit.foundation.fluid.SpaceFluids
@@ -154,7 +155,7 @@ object ConfigGameTests {
             try {
                 option.set(123)
                 tank.damageValue = 1000
-                helper.assertTrue(tank.maxDamage == 123 && tank.damageValue == 123, "$item must use the configured capacity and clamp its oxygen damage")
+                helper.assertTrue(tank.oxygenCapacity == 123 && tank.damageValue == 123, "$item must use the configured capacity and clamp its oxygen damage")
             } finally { option.set(original) }
         }
         helper.succeed()
@@ -249,7 +250,7 @@ object ConfigGameTests {
             helper.assertTrue(helper.getBlockState(pos).`is`(block), "Disabled gas explosions must leave ignited natural gas in place")
             AdminConfig.allowLiquidGratings.set(false)
             val grate = BuiltInRegistries.BLOCK.getValue(Foundation.id("grating")) as GratingBlock
-            helper.assertTrue(!grate.canPlaceLiquid(null, helper.level, helper.absolutePos(pos), grate.defaultBlockState(), Fluids.WATER),
+            helper.assertTrue(!grate.canPlaceLiquid(null, helper.level, helper.absolutePos(pos), grate.defaultBlockState(), Fluids.WATER.getSource()),
                 "Disabled liquid gratings must reject water")
         } finally {
             helper.setBlock(pos, Blocks.AIR)

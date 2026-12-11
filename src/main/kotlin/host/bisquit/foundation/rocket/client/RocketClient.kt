@@ -3,6 +3,7 @@ package host.bisquit.foundation.rocket.client
 import com.mojang.blaze3d.platform.InputConstants
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.admin.AdminConfig
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.player.client.FoundationKeys
 import host.bisquit.foundation.rocket.IgniteRocketPayload
 import host.bisquit.foundation.rocket.OpenRocketInventoryPayload
@@ -17,10 +18,8 @@ import net.minecraft.network.chat.Component
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent
 import net.neoforged.neoforge.client.event.ClientTickEvent
-import net.neoforged.neoforge.client.event.EntityRenderersEvent
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
 import net.neoforged.neoforge.client.network.ClientPacketDistributor
 import net.neoforged.neoforge.common.NeoForge
 
@@ -37,11 +36,11 @@ internal object RocketClient {
     private var jumpWasDown = false
 
     fun register(bus: IEventBus) {
-        bus.addListener { event: EntityRenderersEvent.RegisterRenderers -> event.registerEntityRenderer(RocketFeature.rocket.get(), ::RocketRenderer) }
-        bus.addListener(RocketParticles::register)
-        bus.addListener { event: RegisterMenuScreensEvent -> event.register(RocketFeature.menu.get(), ::RocketScreen) }
+        ClientRegistration.renderers(bus) { event -> event.registerEntityRenderer(RocketFeature.rocket.get(), ::RocketRenderer) }
+        ClientRegistration.particles(bus, RocketParticles::register)
+        ClientRegistration.screens(bus) { event -> event.register(RocketFeature.menu.get(), ::RocketScreen) }
         bus.addListener { event: RegisterKeyMappingsEvent -> event.register(inventoryKey) }
-        bus.addListener { event: RegisterGuiLayersEvent -> event.registerAboveAll(Foundation.id("rocket"), RocketHud::render) }
+        bus.addListener { event: RegisterHudLayersEvent -> event.registerAboveAll(Foundation.id("rocket"), RocketHud::render) }
         NeoForge.EVENT_BUS.addListener(::onTick)
         NeoForge.EVENT_BUS.addListener { event: CalculateDetachedCameraDistanceEvent ->
             if (!AdminConfig.disableVehicleCameraChanges.get() && Minecraft.getInstance().player?.vehicle is RocketEntity) event.distance = 15f

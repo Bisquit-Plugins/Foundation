@@ -3,6 +3,7 @@ package host.bisquit.foundation.vehicle.client
 import com.mojang.blaze3d.platform.InputConstants
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.admin.AdminConfig
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.vehicle.GroundVehicle
 import host.bisquit.foundation.vehicle.MarsRover
 import host.bisquit.foundation.vehicle.OpenVehicleInventoryPayload
@@ -15,10 +16,8 @@ import net.minecraft.world.entity.Entity
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent
 import net.neoforged.neoforge.client.event.ClientTickEvent
-import net.neoforged.neoforge.client.event.EntityRenderersEvent
 import net.neoforged.neoforge.client.event.ModelEvent
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
 import net.neoforged.neoforge.client.network.ClientPacketDistributor
 import net.neoforged.neoforge.client.settings.IKeyConflictContext
 import net.neoforged.neoforge.client.settings.KeyConflictContext
@@ -43,11 +42,11 @@ internal object VehicleClient {
     private var previousVehicle: GroundVehicle? = null
 
     fun register(bus: IEventBus) {
-        bus.addListener { event: EntityRenderersEvent.RegisterRenderers ->
+        ClientRegistration.renderers(bus) { event ->
             event.registerEntityRenderer(VehicleFeature.buggy.get()) { VehicleRenderer(it, 1f) }
             event.registerEntityRenderer(VehicleFeature.rover.get()) { VehicleRenderer(it, 2.2f) }
         }
-        bus.addListener { event: RegisterMenuScreensEvent ->
+        ClientRegistration.screens(bus) { event ->
             event.register(VehicleFeature.buggyMenu.get(), ::VehicleScreen)
             event.register(VehicleFeature.roverMenu.get(), ::VehicleScreen)
         }

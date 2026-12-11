@@ -2,6 +2,8 @@ package host.bisquit.foundation.survival.test
 
 import com.mojang.authlib.GameProfile
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.content.oxygen
+import host.bisquit.foundation.content.oxygenCapacity
 import host.bisquit.foundation.core.test.CoreGameTests
 import host.bisquit.foundation.oxygen.Air
 import host.bisquit.foundation.oxygen.BreathableSource
@@ -157,14 +159,14 @@ object SurvivalGameTests {
         val gear = gear(player)
         gear[GearSlot.MASK] = stack("oxygen_mask")
         gear[GearSlot.GEAR] = stack("oxygen_gear")
-        gear[GearSlot.LEFT_TANK] = stack("light_oxygen_tank").apply { damageValue = maxDamage - 2 }
+        gear[GearSlot.LEFT_TANK] = stack("light_oxygen_tank").apply { damageValue = oxygenCapacity - 2 }
         val vacuum = testEnvironment()
         player.live(vacuum, OxygenRules.DRAIN_INTERVAL)
         val tank = gear[GearSlot.LEFT_TANK]
-        helper.assertTrue(tank.maxDamage - tank.damageValue == 1, "One unit of oxygen must drain per ${OxygenRules.DRAIN_INTERVAL} ticks")
+        helper.assertTrue(tank.oxygen == 1, "One unit of oxygen must drain per ${OxygenRules.DRAIN_INTERVAL} ticks")
         helper.assertTrue(player.health == player.maxHealth, "A valid setup must not suffocate")
         player.live(vacuum, 1)
-        helper.assertTrue(tank.damageValue == tank.maxDamage, "The last unit must drain")
+        helper.assertTrue(tank.damageValue == tank.oxygenCapacity, "The last unit must drain")
         helper.assertTrue(player.health == player.maxHealth - OxygenRules.SUFFOCATION_DAMAGE, "An empty tank must suffocate")
         helper.succeed()
     }

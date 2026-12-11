@@ -8,20 +8,19 @@ import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.codec.RegistryCodecs
 import net.minecraft.server.level.WorldGenRegion
 import net.minecraft.world.level.LevelHeightAccessor
-import net.minecraft.world.level.NoiseColumn
 import net.minecraft.world.level.StructureManager
 import net.minecraft.world.level.biome.Biome
-import net.minecraft.world.level.biome.BiomeManager
 import net.minecraft.world.level.biome.BiomeSource
 import net.minecraft.world.level.chunk.ChunkAccess
 import net.minecraft.world.level.chunk.ChunkGenerator
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState
-import net.minecraft.world.level.levelgen.Heightmap
+import net.minecraft.world.level.levelgen.NoiseColumn
 import net.minecraft.world.level.levelgen.RandomState
 import net.minecraft.world.level.levelgen.blending.Blender
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext
 import net.minecraft.world.level.levelgen.structure.StructureSet
 import java.util.concurrent.CompletableFuture
+import java.util.function.BiConsumer
 
 /**
  * The chunk generator of the Galacticraft-style bodies (`foundation:surface_terrain`): the whole [Terrain] is built
@@ -62,7 +61,7 @@ class SurfaceChunkGenerator(biomeSource: BiomeSource, val terrain: Holder<Terrai
     override fun codec() = CODEC
 
     override fun buildTerrain(chunk: ChunkAccess, blender: Blender, randomState: RandomState, structureManager: StructureManager,
-        biomeManager: BiomeManager, carverBiomeRegion: WorldGenRegion?, possibleBiomes: Set<Holder<Biome>>): CompletableFuture<ChunkAccess> =
+        carverBiomeRegion: WorldGenRegion?, possibleBiomes: Set<Holder<Biome>>): CompletableFuture<ChunkAccess> =
         fillChunkAsync(chunk) {
             val primer = seeded(randomState).generator.generate(chunk.pos.x, chunk.pos.z)
             for (y in chunk.minY.coerceAtLeast(0)..chunk.maxY.coerceAtMost(Primer.HEIGHT - 1)) {
@@ -83,19 +82,14 @@ class SurfaceChunkGenerator(biomeSource: BiomeSource, val terrain: Holder<Terrai
 
     override fun getMinY() = 0
 
-    override fun getBaseHeight(x: Int, z: Int, type: Heightmap.Types, level: LevelHeightAccessor, randomState: RandomState): Int {
-        val primer = columns(x, z, randomState)
-        return (Primer.HEIGHT - 1 downTo 0).firstOrNull { type.isOpaque().test(primer[x and 15, it, z and 15]) }?.plus(1) ?: 0
-    }
-
     override fun getBaseColumn(x: Int, z: Int, level: LevelHeightAccessor, randomState: RandomState): NoiseColumn {
         val primer = columns(x, z, randomState)
-        return NoiseColumn(0, Array(Primer.HEIGHT) { primer[x and 15, it, z and 15] })
+        return noiseColumn(0, Primer.HEIGHT) { primer[x and 15, it, z and 15] }
     }
 
     private fun columns(x: Int, z: Int, randomState: RandomState) = seeded(randomState).columns[x shr 4, z shr 4]
 
-    override fun addDebugScreenInfo(info: MutableList<String>, randomState: RandomState, pos: BlockPos, samplerContext: SamplerContext) {}
+    override fun addDebugScreenInfo(addFact: BiConsumer<String, String>, randomState: RandomState, pos: BlockPos, samplerContext: SamplerContext) {}
 
     companion object {
         val CODEC: MapCodec<SurfaceChunkGenerator> = RecordCodecBuilder.mapCodec { i ->

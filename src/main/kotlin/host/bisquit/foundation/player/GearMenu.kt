@@ -12,10 +12,7 @@ import net.minecraft.world.item.ItemStack
 class GearMenu internal constructor(id: Int, inventory: Inventory, gear: GearInventory) :
     AbstractContainerMenu(PlayerFeature.menu.get(), id) {
     init {
-        for (row in 0..2) for (column in 0..8) {
-            addSlot(Slot(inventory, column + row * 9 + 9, 8 + column * 18, 84 + row * 18))
-        }
-        for (column in 0..8) addSlot(Slot(inventory, column, 8 + column * 18, 142))
+        addStandardInventorySlots(inventory, 8, 84)
         val armor = listOf(
             EquipmentSlot.HEAD to InventoryMenu.EMPTY_ARMOR_SLOT_HELMET,
             EquipmentSlot.CHEST to InventoryMenu.EMPTY_ARMOR_SLOT_CHESTPLATE,
@@ -53,7 +50,7 @@ class GearMenu internal constructor(id: Int, inventory: Inventory, gear: GearInv
 }
 
 internal class GearInventorySlot(inventory: GearInventory, private val gearSlot: GearSlot) :
-    Slot(inventory, gearSlot.ordinal, gearSlot.x, gearSlot.y) {
+    Slot(inventory, gearSlot.ordinal, gearSlot.x, gearSlot.y, Slot.Section.EQUIPMENT) {
     override fun getMaxStackSize() = 1
     override fun mayPlace(stack: ItemStack) = gearSlot.accepts(stack)
 }

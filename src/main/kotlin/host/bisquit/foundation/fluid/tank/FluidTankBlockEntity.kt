@@ -1,10 +1,10 @@
 package host.bisquit.foundation.fluid.tank
 
-import host.bisquit.foundation.fluid.SpaceFluidType
+import host.bisquit.foundation.fluid.SpaceFluids
 import host.bisquit.foundation.fluid.pipe.FluidPipes
 import host.bisquit.foundation.machine.renderUpdatePacket
 import net.minecraft.core.BlockPos
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderGetter
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.NbtOps
 import net.minecraft.world.level.block.entity.BlockEntity
@@ -181,7 +181,7 @@ class FluidTankBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
         contents = input.read("Fluid", FluidStack.OPTIONAL_CODEC).orElse(FluidStack.EMPTY)
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
+    override fun getUpdateTag(registries: HolderGetter.Provider) = CompoundTag().apply {
         store("Fluid", FluidStack.OPTIONAL_CODEC, registries.createSerializationContext(NbtOps.INSTANCE), contents)
     }
 
@@ -189,7 +189,7 @@ class FluidTankBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
 
     companion object {
         const val CAPACITY = 16000
-        fun light(fluid: FluidStack) = if (fluid.isEmpty) 0 else fluid.fluidType.getLightLevel(fluid)
-        fun gaseous(fluid: FluidStack) = !fluid.isEmpty && ((fluid.fluidType as? SpaceFluidType)?.gaseous ?: (fluid.fluidType.density < 0))
+        fun light(fluid: FluidStack) = if (fluid.isEmpty) 0 else fluid.fluid.lightEmission
+        fun gaseous(fluid: FluidStack) = !fluid.isEmpty && SpaceFluids.gaseous(fluid.fluid)
     }
 }

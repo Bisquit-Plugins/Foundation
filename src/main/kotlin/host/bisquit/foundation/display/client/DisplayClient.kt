@@ -1,22 +1,33 @@
 package host.bisquit.foundation.display.client
 
+import com.mojang.blaze3d.platform.NativeImage
+import com.mojang.blaze3d.systems.RenderSystem
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.display.DisplayBlockEntity
 import host.bisquit.foundation.display.DisplayFeature
 import host.bisquit.foundation.display.DisplayMap
 import host.bisquit.foundation.display.DisplayMapPayload
 import host.bisquit.foundation.display.RequestDisplayMap
 import net.minecraft.client.Minecraft
-import net.minecraft.client.renderer.texture.DynamicTexture
+import net.minecraft.client.renderer.texture.ExternalTextureProvider
+import net.minecraft.client.renderer.texture.TextureResources
 import net.minecraft.resources.Identifier
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.ClientTickEvent
-import net.neoforged.neoforge.client.event.EntityRenderersEvent
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.client.network.ClientPacketDistributor
 
 internal object DisplayClient {
-    private class CachedMap(val width: Int, val height: Int, var texture: Identifier? = null, var image: DynamicTexture? = null,
+    /** A map's pixels on the CPU and the GPU texture they are copied to whenever a region arrives. */
+    private class MapImage(val pixels: NativeImage, val texture: TextureResources) {
+        fun close() {
+            pixels.close()
+            texture.close()
+        }
+    }
+
+    private class CachedMap(val width: Int, val height: Int, var texture: Identifier? = null, var image: MapImage? = null,
         var requested: Long? = null)
     private val maps = mutableMapOf<DisplayBlockEntity, CachedMap>()
     /** Released locations are reused so the memoized render types stay bounded by the number of maps shown at once. */
@@ -24,7 +35,7 @@ internal object DisplayClient {
     private var created = 0
 
     fun register(bus: IEventBus) {
-        bus.addListener { event: EntityRenderersEvent.RegisterRenderers ->
+        ClientRegistration.renderers(bus) { event ->
             event.registerBlockEntityRenderer(DisplayFeature.SCREEN.get()) { DisplayRenderer() }
         }
         NeoForge.EVENT_BUS.addListener { _: ClientTickEvent.Post ->
@@ -55,23 +66,24 @@ internal object DisplayClient {
         val existing = cached?.image
         val full = payload.region == DisplayMap.FULL
         if (existing == null && !full) return
-        val texture = existing ?: DynamicTexture("foundation_display", DisplayMap.SIZE, DisplayMap.SIZE, false)
-        val image = texture.pixels
-        DisplayMap.decode(payload.rgb, payload.region) { x, y, color -> image.setPixel(x, y, color) }
-        texture.upload()
+        val image = existing ?: NativeImage(DisplayMap.SIZE, DisplayMap.SIZE, false).let { MapImage(it, TextureResources.from2dImage({ "foundation_display" }, it)) }
+        DisplayMap.decode(payload.rgb, payload.region) { x, y, color -> image.pixels.setPixel(x, y, color) }
+        image.pixels.writeToGpuTexture(RenderSystem.getDevice().createCommandEncoder(), image.texture.texture())
         if (existing == null) {
             release(screen)
             val location = free.removeLastOrNull() ?: Foundation.id("dynamic/display_${created++}")
-            client.textureManager.register(location, texture)
-            maps[screen] = CachedMap(screen.width, screen.height, location, texture)
+            client.textureManager.registerProvider(location, ExternalTextureProvider(image.texture))
+            maps[screen] = CachedMap(screen.width, screen.height, location, image)
         }
     }
 
     fun release(screen: DisplayBlockEntity) {
-        maps.remove(screen)?.texture?.let {
+        val cached = maps.remove(screen)
+        cached?.texture?.let {
             Minecraft.getInstance().textureManager.release(it)
             free += it
         }
+        cached?.image?.close()
         TelemetryPreview.release(screen)
     }
 }

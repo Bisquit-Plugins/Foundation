@@ -44,7 +44,7 @@ private fun submitObj(key: StandaloneModelKey<BlockStateModel>, pose: PoseStack,
     val parts = TravelModels.parts(Minecraft.getInstance().modelManager, key)
     val instance = QuadInstance().apply {
         setColor(-1)
-        scaleColor(shade)
+        scaleBrightness(shade)
         setLightCoords(light)
         setOverlayCoords(OverlayTexture.NO_OVERLAY)
     }

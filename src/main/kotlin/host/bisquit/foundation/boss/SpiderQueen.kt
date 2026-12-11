@@ -11,8 +11,6 @@ import net.minecraft.sounds.SoundEvents
 import net.minecraft.tags.DamageTypeTags
 import net.minecraft.world.BossEvent
 import net.minecraft.world.damagesource.DamageSource
-import net.minecraft.world.effect.MobEffectInstance
-import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.EntitySpawnReason
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.LivingEntity
@@ -156,8 +154,6 @@ class SpiderQueen(type: EntityType<out SpiderQueen>, level: Level) :
 
     override fun isInvulnerableTo(level: ServerLevel, source: DamageSource) =
         burrowedCount >= 0 && !source.`is`(DamageTypeTags.BYPASSES_INVULNERABILITY) || super.isInvulnerableTo(level, source)
-    @Suppress("OVERRIDE_DEPRECATION")
-    override fun canBeAffected(effect: MobEffectInstance) = effect.effect != MobEffects.POISON && super.canBeAffected(effect)
     override fun makeStuckInBlock(state: BlockState, motion: Vec3) {
         if (!state.`is`(Blocks.COBWEB)) super.makeStuckInBlock(state, motion)
     }

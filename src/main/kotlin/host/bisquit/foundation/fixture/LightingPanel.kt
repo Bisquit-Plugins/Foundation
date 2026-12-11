@@ -6,7 +6,7 @@ import host.bisquit.foundation.machine.renderUpdatePacket
 import host.bisquit.foundation.utility.UtilityFeature
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderGetter
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.InteractionHand
@@ -101,7 +101,7 @@ class LightingPanelEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fixtur
         input.read("Base", BlockState.CODEC).ifPresent { base = it }
         color = input.getIntOr("Color", color)
     }
-    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
+    override fun getUpdateTag(registries: HolderGetter.Provider) = CompoundTag().apply {
         store("Base", BlockState.CODEC, base)
         putInt("Color", color)
     }

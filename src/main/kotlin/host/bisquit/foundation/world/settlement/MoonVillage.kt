@@ -20,7 +20,7 @@ internal class MoonVillage(settings: StructureSettings) : Structure(settings) {
         return Optional.of(GenerationStub(BlockPos(x, 64, z)) { builder ->
             VillageLayout(context.random(), x, z).pieces.forEach { piece ->
                 piece.ground { bx, bz ->
-                    context.chunkGenerator().getBaseHeight(bx, bz, Heightmap.Types.OCEAN_FLOOR_WG, context.heightAccessor(), context.randomState())
+                    context.chunkGenerator().getFirstFreeHeight(bx, bz, Heightmap.Types.OCEAN_FLOOR_WG, context.heightAccessor(), context.randomState())
                 }
                 builder.addPiece(piece)
             }

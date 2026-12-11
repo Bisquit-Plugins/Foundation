@@ -17,8 +17,8 @@ class WaterElectrolyzer(pos: BlockPos, state: BlockState) : FluidMachine(Refinin
     override val energyInput = Face.BOTTOM
     override val fluidTank = tank(4000, ::isWater)
     val waterTank get() = fluidTank
-    val oxygenTank = tank(4000) { it.fluid.isSame(SpaceFluids.OXYGEN.source.get()) }
-    val hydrogenTank = tank(4000) { it.fluid.isSame(SpaceFluids.HYDROGEN.source.get()) }
+    val oxygenTank = tank(4000) { it.fluid == SpaceFluids.OXYGEN.source.get() }
+    val hydrogenTank = tank(4000) { it.fluid == SpaceFluids.HYDROGEN.source.get() }
     override val fluidPorts = listOf(
         MachineFluidPort(waterTank, inputs = setOf(Face.LEFT)),
         MachineFluidPort(oxygenTank, outputs = setOf(Face.BACK), outputRate = 500),

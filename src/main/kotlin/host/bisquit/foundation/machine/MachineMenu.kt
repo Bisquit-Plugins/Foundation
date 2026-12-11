@@ -62,7 +62,7 @@ class MachineMenu<T : MachineBlockEntity>(type: MachineMenuType<T>, id: Int, val
     fun slot(index: Int, x: Int, y: Int, taken: ((Player, ItemStack) -> Unit)? = null) {
         machineSlots += slots.size
         val inventory = checkNotNull(machine.inventory) { "${machine.javaClass.simpleName} has no inventory" }
-        addSlot(object : ResourceHandlerSlot(inventory, { slot, resource, amount -> inventory.set(slot, resource, amount) }, index, x, y) {
+        addSlot(object : ResourceHandlerSlot(inventory, { slot, resource, amount -> inventory.set(slot, resource, amount) }, index, x, y, Slot.Section.CONTAINER) {
             override fun mayPlace(stack: ItemStack) = !machine.isSlotLocked(index) && inventory.rules[index].mayPlace(stack)
             override fun mayPickup(player: Player) = !machine.isSlotLocked(index) && !item.isEmpty
 
@@ -81,8 +81,7 @@ class MachineMenu<T : MachineBlockEntity>(type: MachineMenuType<T>, id: Int, val
     /** The player's inventory with its top-left slot at ([x], [y]) and the hotbar 58 pixels lower. */
     fun playerInventory(y: Int = 84, x: Int = 8) {
         val start = slots.size
-        for (row in 0 until 3) for (column in 0 until 9) addSlot(Slot(playerInventory, column + row * 9 + 9, x + column * 18, y + row * 18))
-        for (column in 0 until 9) addSlot(Slot(playerInventory, column, x + column * 18, y + 58))
+        addStandardInventorySlots(playerInventory, x, y)
         playerSlots = start until slots.size
     }
 

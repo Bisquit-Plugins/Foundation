@@ -23,8 +23,8 @@ class EnergyStorageScreen(menu: MachineMenu<EnergyStorageBlockEntity>, inventory
         titleLabelX = (imageWidth - font.width(title)) / 2
     }
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
-        super.extractLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
+        super.extractLabels(graphics)
         graphics.centered(Component.literal(formatEnergy(energy.stored)), 122, 25)
         graphics.centered(gui("of").append(" ${formatEnergy(energy.capacity)}"), 122, 34)
         graphics.centered(gui("max_output").append(": ${formatEnergy(energy.maxExtract)}/t"), 114, 64)

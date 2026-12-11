@@ -2,6 +2,8 @@ package host.bisquit.foundation.survival.client
 
 import host.bisquit.foundation.admin.AdminConfig
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.content.oxygen
+import host.bisquit.foundation.content.oxygenCapacity
 import host.bisquit.foundation.oxygen.Air
 import host.bisquit.foundation.oxygen.environment
 import host.bisquit.foundation.player.GearSlot
@@ -17,10 +19,10 @@ import host.bisquit.foundation.survival.protectedFromPressure
 import host.bisquit.foundation.survival.thermalModifier
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.render.TextureSetup
 import net.minecraft.client.gui.screens.ChatScreen
 import net.minecraft.client.player.LocalPlayer
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.renderer.state.gui.BlitRenderState
 import net.minecraft.core.Direction
 import net.minecraft.network.chat.Component
@@ -30,8 +32,8 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.ClientTickEvent
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent
-import net.neoforged.neoforge.client.gui.GuiLayer
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent
+import net.neoforged.neoforge.client.gui.HudLayer
 import net.neoforged.neoforge.common.NeoForge
 import org.joml.Matrix3x2f
 import kotlin.math.abs
@@ -53,7 +55,7 @@ internal object SurvivalHud {
 
     fun register(modBus: IEventBus) {
         NeoForge.EVENT_BUS.addListener { _: ClientTickEvent.Post -> waterColumn = waterColumn() }
-        modBus.addListener { event: RegisterGuiLayersEvent ->
+        modBus.addListener { event: RegisterHudLayersEvent ->
             event.registerAboveAll(Foundation.id("oxygen_tanks"), layer { it.tanks() })
             event.registerAboveAll(Foundation.id("environment_detectors"), layer { it.detectors() })
             event.registerAboveAll(Foundation.id("oxygen_warning"), layer { it.oxygenWarning() })
@@ -70,13 +72,13 @@ internal object SurvivalHud {
     }
 
     /** A layer that draws only in space outside the Overworld, with the HUD shown and no screen but chat open. */
-    private fun layer(draw: (View) -> Unit) = GuiLayer { graphics, _ ->
+    private fun layer(draw: (View) -> Unit) = HudLayer { graphics ->
         val minecraft = Minecraft.getInstance()
-        val player = minecraft.player ?: return@GuiLayer
-        val environment = player.level().environment ?: return@GuiLayer
+        val player = minecraft.player ?: return@HudLayer
+        val environment = player.level().environment ?: return@HudLayer
         val screen = minecraft.gui.screen()
-        if (player.level().dimension() == Level.OVERWORLD || player.isSpectator || minecraft.gui.hud.isHidden) return@GuiLayer
-        if (minecraft.debugOverlay.showDebugScreen() || screen != null && screen !is ChatScreen) return@GuiLayer
+        if (player.level().dimension() == Level.OVERWORLD || player.isSpectator || minecraft.gui.hud.isHidden) return@HudLayer
+        if (minecraft.debugOverlay.showDebugScreen() || screen != null && screen !is ChatScreen) return@HudLayer
         draw(View(graphics, player, environment))
     }
 
@@ -112,8 +114,8 @@ internal object SurvivalHud {
 
     /** The empty part of a tank gauge, 0 (full) to 90 (empty). */
     private fun emptiness(tank: ItemStack): Int {
-        if (tank.isEmpty || tank.maxDamage == 0) return 90
-        val shown = Mth.floor((tank.maxDamage - tank.damageValue) / (tank.maxDamage / 90f))
+        if (tank.isEmpty || tank.oxygenCapacity == 0) return 90
+        val shown = Mth.floor(tank.oxygen / (tank.oxygenCapacity / 90f))
         return if (shown <= 0) 90 else 90 - shown
     }
 
@@ -228,7 +230,7 @@ internal object SurvivalHud {
     private class Quads(private val graphics: GuiGraphicsExtractor, private val texture: TextureSetup) {
         fun quad(x0: Float, y0: Float, x1: Float, y1: Float, u0: Float, v0: Float, u1: Float, v1: Float, color: Int = WHITE) {
             val pose = Matrix3x2f(graphics.pose()).translate(x0, y0).scale(x1 - x0, y1 - y0)
-            graphics.submitGuiElementRenderState(BlitRenderState(RenderPipelines.GUI_TEXTURED, texture, pose, 0, 0, 1, 1,
+            graphics.submitGuiElementRenderState(BlitRenderState(GuiPipeline.TEXTURED, texture, pose, 0, 0, 1, 1,
                 u0 / 256, u1 / 256, v0 / 256, v1 / 256, color, graphics.peekScissorStack()))
         }
     }
@@ -236,6 +238,6 @@ internal object SurvivalHud {
     /** Draws the quads [draw] adds in the order added; text drawn afterwards lands on top. */
     private inline fun GuiGraphicsExtractor.quads(texture: Identifier, draw: Quads.() -> Unit) {
         val loaded = Minecraft.getInstance().textureManager.getTexture(texture)
-        Quads(this, TextureSetup.singleTexture(loaded.textureView, loaded.sampler)).draw()
+        Quads(this, TextureSetup.singleTexture(loaded.textureView(), loaded.sampler())).draw()
     }
 }

@@ -1,5 +1,5 @@
 #!/bin/sh
-# A production dedicated server: the official NeoForge 26.3.0.119 installer in build/prodserver, the mod jar and
+# A production dedicated server: the official NeoForge 26.4.0.16-beta installer in build/prodserver, the mod jar and
 # KotlinForForge in mods/, no JEI and no development classpath. Builds the jar (data generation included), boots a
 # fresh world, runs the given console commands over RCON, stops the server and prints errors from its log.
 #
@@ -15,8 +15,8 @@ ROOT=$(pwd)
 DIR=build/prodserver
 LOG=$DIR/logs/latest.log
 OUT=build/prodserver.log
-NEO=26.3.0.119
-KFF_URL=https://cdn.modrinth.com/data/ordsPcFz/versions/sGsRJU5e/kotlinforforge-6.5.0-all.jar
+NEO=26.4.0.16-beta
+KFF_URL=https://cdn.modrinth.com/data/ordsPcFz/versions/sGsRJU5e/kotlinforforge-6.6.0-all.jar
 KFF_SHA512=dc8b47e5af590255
 JAVA="${JAVA_HOME_25:-/Library/Java/JavaVirtualMachines/zulu-25.jdk/Contents/Home}/bin/java"
 GAME_PORT=25596
@@ -50,7 +50,7 @@ if [ ! -f "$DIR/libraries/net/neoforged/neoforge/$NEO/unix_args.txt" ]; then
         "https://maven.neoforged.net/releases/net/neoforged/neoforge/$NEO/neoforge-$NEO-installer.jar" || { echo "installer download failed"; exit 1; }
     (cd "$DIR" && "$JAVA" -jar cache/installer.jar --install-server . >cache/install.log 2>&1) || { tail -20 "$DIR/cache/install.log"; exit 1; }
 fi
-KFF="$DIR/cache/kotlinforforge-6.5.0-all.jar"
+KFF="$DIR/cache/kotlinforforge-6.6.0-all.jar"
 if [ ! -f "$KFF" ]; then
     curl -sfL -o "$KFF.part" "$KFF_URL" || { echo "KotlinForForge download failed"; exit 1; }
     shasum -a 512 "$KFF.part" | grep -q "^$KFF_SHA512" || { echo "KotlinForForge checksum mismatch"; rm -f "$KFF.part"; exit 1; }

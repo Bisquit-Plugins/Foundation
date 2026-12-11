@@ -3,6 +3,7 @@ package host.bisquit.foundation.gsmachine.test
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.admin.test.AdminGameTests
 import host.bisquit.foundation.content.gs.blocks.GsMachines
+import host.bisquit.foundation.content.oxygenCapacity
 import host.bisquit.foundation.energy.gj
 import host.bisquit.foundation.gsmachine.*
 import host.bisquit.foundation.machine.Face
@@ -446,7 +447,7 @@ object GsMachineGameTests {
         helper.assertTrue("epp" in installedModules(table.inventory[0]), "The tank upgrade must persist on the tank")
         helper.assertTrue(table.toggleModule(player, SuitModule.EPP), "The EPP module must be removable")
         val returned = player.inventory.nonEquipmentItems.first { it.`is`(item("oxygen_tank_epp_1")) }
-        helper.assertTrue(returned.damageValue == returned.maxDamage, "Removing EPP must return an empty tank")
+        helper.assertTrue(returned.damageValue == returned.oxygenCapacity, "Removing EPP must return an empty tank")
         for ((id, module, engine) in listOf(
             Triple("rocket_tier_4", SuitModule.ION_ENGINE, RocketEngine.ION_ENGINE),
             Triple("rocket_tier_5", SuitModule.ION_ENGINE, RocketEngine.ION_ENGINE),

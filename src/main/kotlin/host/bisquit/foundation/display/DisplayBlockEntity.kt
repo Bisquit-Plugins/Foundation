@@ -6,7 +6,7 @@ import host.bisquit.foundation.utility.TelemetryBlockEntity
 import host.bisquit.foundation.utility.TelemetryData
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderGetter
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.ChunkPos
@@ -317,7 +317,7 @@ class DisplayBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Display
         portrait = input.read("Portrait", TelemetryPortrait.CODEC).getOrNull()
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
+    override fun getUpdateTag(registries: HolderGetter.Provider) = CompoundTag().apply {
         putInt("Channel", channel)
         putIntArray("Connections", distances)
         if (channel == 4) {

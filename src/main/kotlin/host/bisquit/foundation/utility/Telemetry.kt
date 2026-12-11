@@ -1,6 +1,7 @@
 package host.bisquit.foundation.utility
 
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.content.oxygen
 import host.bisquit.foundation.core.block.FacingBlock
 import host.bisquit.foundation.machine.MachineBlock
 import host.bisquit.foundation.player.GearSlot
@@ -131,8 +132,8 @@ class TelemetryBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntit
         data = TelemetryData((if (player != null) entity.name else entity.type.description).string, entity.position(), motion.length(), health, maxHealth,
             hurt, if (health >= 0) pulse / 10 else -1,
             player?.foodData?.foodLevel?.times(5) ?: -1,
-            tanks?.get(0)?.let { if (it.isEmpty) 0 else it.maxDamage - it.damageValue } ?: -1,
-            tanks?.get(1)?.let { if (it.isEmpty) 0 else it.maxDamage - it.damageValue } ?: -1,
+            tanks?.get(0)?.oxygen ?: -1,
+            tanks?.get(1)?.oxygen ?: -1,
             rocket?.fuelPercent ?: -1, rocket?.countdown ?: -1, unitPresent = true)
     }
 

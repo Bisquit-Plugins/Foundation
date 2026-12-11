@@ -5,6 +5,7 @@ import host.bisquit.foundation.admin.ConfiguredOxygenTank
 import host.bisquit.foundation.content.armorMaterial
 import host.bisquit.foundation.content.burnTime
 import host.bisquit.foundation.content.description
+import host.bisquit.foundation.content.oxygenCapacity
 import host.bisquit.foundation.content.repairsArmor
 import host.bisquit.foundation.content.toolMaterial
 import host.bisquit.foundation.core.registry.ContentModule
@@ -154,13 +155,13 @@ object GsGeneralItems : ContentModule("gs_general_items") {
     val HELIUM_CANISTER = item("helium_canister") { CanisterItem(SpaceFluids.HELIUM_3, Item.Properties()) }
     val HH_CANISTER = item("hh_canister") { CanisterItem(SpaceFluids.HELIUM_HYDROGEN, Item.Properties()) }
     val NATUREGAS_CANISTER = item("naturegas_canister") { CanisterItem(SpaceFluids.NATURAL_GAS, Item.Properties()) }
-    val OXYGEN_TANK_4 = item("oxygen_tank_4", Tab.GEAR) { ConfiguredOxygenTank(Item.Properties().rarity(SpaceRarity.SPACE).durability(3500).setNoCombineRepair(),
+    val OXYGEN_TANK_4 = item("oxygen_tank_4", Tab.GEAR) { ConfiguredOxygenTank(Item.Properties().rarity(SpaceRarity.SPACE).oxygenCapacity(3500).setNoCombineRepair(),
         AdminConfig.storageOxygenTankTier4) }
-    val OXYGEN_TANK_5 = item("oxygen_tank_5", Tab.GEAR) { ConfiguredOxygenTank(Item.Properties().rarity(SpaceRarity.SPACE).durability(4000).setNoCombineRepair(),
+    val OXYGEN_TANK_5 = item("oxygen_tank_5", Tab.GEAR) { ConfiguredOxygenTank(Item.Properties().rarity(SpaceRarity.SPACE).oxygenCapacity(4000).setNoCombineRepair(),
         AdminConfig.storageOxygenTankTier5) }
-    val OXYGEN_TANK_6 = item("oxygen_tank_6", Tab.GEAR) { ConfiguredOxygenTank(Item.Properties().rarity(SpaceRarity.SPACE).durability(4500).setNoCombineRepair(),
+    val OXYGEN_TANK_6 = item("oxygen_tank_6", Tab.GEAR) { ConfiguredOxygenTank(Item.Properties().rarity(SpaceRarity.SPACE).oxygenCapacity(4500).setNoCombineRepair(),
         AdminConfig.storageOxygenTankTier6) }
-    val OXYGEN_TANK_EPP_1 = item("oxygen_tank_epp_1", Tab.GEAR) { ConfiguredOxygenTank(Item.Properties().rarity(SpaceRarity.SPACE).durability(2500).setNoCombineRepair(),
+    val OXYGEN_TANK_EPP_1 = item("oxygen_tank_epp_1", Tab.GEAR) { ConfiguredOxygenTank(Item.Properties().rarity(SpaceRarity.SPACE).oxygenCapacity(2500).setNoCombineRepair(),
         AdminConfig.storageOxygenTankTierEPP) }
     val GEO_SCANNER = item("geo_scanner") { GeologicalScannerItem() }
     val GAS_EXTRACTOR = item("gas_extractor") { GasExtractorItem() }

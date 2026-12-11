@@ -53,7 +53,7 @@ internal class TelepadScreen(menu: MachineMenu<Telepad>, inventory: Inventory, t
         })
     }
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
         graphics.centered(title, imageWidth / 2, 5)
         graphics.text(playerInventoryTitle, 8, inventoryLabelY)
         graphics.text(beamText("address").copy().append(":"), 7, 22)
@@ -171,13 +171,13 @@ internal class TurretScreen(menu: MachineMenu<LaserTurret>, inventory: Inventory
         return super.keyPressed(event)
     }
 
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
         labels.forEach { (button, label) -> button.message = label() }
-        super.extractRenderState(graphics, mouseX, mouseY, a)
+        super.extractRenderState(graphics)
     }
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
-        super.extractLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
+        super.extractLabels(graphics)
         graphics.centered(gui("status").append(": ").append(beamText(when {
             machine.disabled -> "disabled"
             machine.energy.stored <= LaserTurret.SHOT_COST -> "no_energy"

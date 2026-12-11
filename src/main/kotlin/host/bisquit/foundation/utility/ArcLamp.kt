@@ -5,7 +5,7 @@ import host.bisquit.foundation.machine.MachineBlock
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import com.mojang.serialization.Codec
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderGetter
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.InteractionHand
@@ -183,7 +183,7 @@ class ArcLampBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity(
         if (lights.replace(level, lit)) setChanged()
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply { putInt("Rotation", rotation) }
+    override fun getUpdateTag(registries: HolderGetter.Provider) = CompoundTag().apply { putInt("Rotation", rotation) }
 
     override fun broken() { level?.let(lights::clear) }
     override fun saveAdditional(output: ValueOutput) {

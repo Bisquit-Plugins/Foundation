@@ -40,8 +40,8 @@ class WorkbenchScreen(menu: WorkbenchMenu, inventory: Inventory, title: Componen
         Button.builder(title) { minecraft.gameMode?.handleInventoryButtonClick(menu.containerId, id) }.bounds(x, y, width, 20).build(),
     )
 
-    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-        super.extractBackground(graphics, mouseX, mouseY, a)
+    override fun extractBackground(graphics: GuiGraphicsExtractor) {
+        super.extractBackground(graphics)
         if (page == SchematicPages.add) {
             graphics.blitGui(texture, leftPos, (height - 220) / 2, 0, 0, imageWidth, 220)
         } else graphics.blitGui(texture, leftPos, topPos, 0, page.textureY, imageWidth, imageHeight)
@@ -58,16 +58,18 @@ class WorkbenchScreen(menu: WorkbenchMenu, inventory: Inventory, title: Componen
         }
     }
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
         val color = ARGB.opaque(if (page.galaxySpace) 0xFFFFFF else 0x404040)
         graphics.text(font, page.title, titleLabelX, titleLabelY, color, false)
         graphics.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, color, false)
     }
 
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+        val mouseX = graphics.mouseX()
+        val mouseY = graphics.mouseY()
         unlockButton?.active = SchematicPages.forItem(menu.matrix.getItem(0))?.let { !UnlockedSchematics.of(menu.playerInventory.player).canOpen(it) } == true
-        super.extractRenderState(graphics, mouseX, mouseY, a)
-        val hovered = hoveredSlot
+        super.extractRenderState(graphics)
+        val hovered = hoveredSlot?.slot()
         if (page == SchematicPages.add && hovered?.container === menu.matrix && !hovered.hasItem()) {
             graphics.setComponentTooltipForNextFrame(font, (0..3).map { gui("crafting.schematic_slot.$it") }, mouseX, mouseY)
         }

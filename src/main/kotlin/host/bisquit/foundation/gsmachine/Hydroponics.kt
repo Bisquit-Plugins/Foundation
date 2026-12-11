@@ -4,7 +4,7 @@ import host.bisquit.foundation.energy.EnergyBuffer
 import host.bisquit.foundation.energy.gj
 import host.bisquit.foundation.machine.*
 import net.minecraft.core.BlockPos
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderGetter
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.level.storage.ValueInput
 import net.minecraft.world.item.Item
@@ -162,7 +162,7 @@ class HydroponicFarmBlockEntity(pos: BlockPos, state: BlockState) : MachineBlock
         level?.sendBlockUpdated(worldPosition, blockState, blockState, Block.UPDATE_CLIENTS)
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
+    override fun getUpdateTag(registries: HolderGetter.Provider) = CompoundTag().apply {
         putInt("crop", crop)
         val maxAge = (hydroponicCrops.getOrNull(crop)?.block as? CropBlock)?.maxAge ?: 0
         val age = age(progress, maxAge)

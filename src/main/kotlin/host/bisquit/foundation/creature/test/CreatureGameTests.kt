@@ -1,6 +1,7 @@
 package host.bisquit.foundation.creature.test
 
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.content.oxygenCapacity
 import host.bisquit.foundation.creature.*
 import host.bisquit.foundation.energy.EnergyFeature
 import host.bisquit.foundation.fluid.CanisterItem
@@ -166,7 +167,7 @@ object CreatureGameTests {
             helper.assertTrue(wolf.gear.getItem(correct).count == 1, "Equipment is limited to one item")
         }
         helper.assertTrue(wolf.canBreatheWithoutOxygen, "Equipped wolf must breathe")
-        wolf.gear.getItem(2).damageValue = wolf.gear.getItem(2).maxDamage
+        wolf.gear.getItem(2).damageValue = wolf.gear.getItem(2).oxygenCapacity
         wolf.gear.setChanged()
         helper.assertTrue(!wolf.canBreatheWithoutOxygen, "Empty tank must not provide oxygen")
         wolf.gear.setItem(2, ItemStack(creatureItem("infinite_oxygen")))

@@ -57,5 +57,5 @@ class Refinery(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines
     }
 }
 
-internal fun isOil(stack: FluidStack) = stack.fluid.isSame(SpaceFluids.OIL.source.get()) || stack.fluid.isSame(SpaceFluids.OIL_GC.source.get())
-internal fun isFuel(stack: FluidStack) = stack.fluid.isSame(SpaceFluids.FUEL.source.get()) || stack.fluid.isSame(SpaceFluids.FUEL_GC.source.get())
+internal fun isOil(stack: FluidStack) = stack.fluid == SpaceFluids.OIL.source.get() || stack.fluid == SpaceFluids.OIL_GC.source.get()
+internal fun isFuel(stack: FluidStack) = stack.fluid == SpaceFluids.FUEL.source.get() || stack.fluid == SpaceFluids.FUEL_GC.source.get()

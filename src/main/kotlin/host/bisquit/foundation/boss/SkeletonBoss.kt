@@ -65,7 +65,7 @@ class SkeletonBoss(type: EntityType<out SkeletonBoss>, level: Level) :
     override fun isInWater() = false
     @Suppress("OVERRIDE_DEPRECATION")
     override fun isPushedByFluid() = false
-    override fun getDeathSound() = SoundEvents.EMPTY
+    override fun getDeathSound() = SILENT
     override fun playHurtSound(source: DamageSource) = playSound(ModSounds.ENTITY_OOH.get(), soundVolume, voicePitch + 1f)
 
     override fun aiStep() {

@@ -10,6 +10,7 @@ import host.bisquit.foundation.world.terrain.Primer
 import host.bisquit.foundation.world.terrain.SurfaceChunkGenerator
 import host.bisquit.foundation.world.terrain.TerrainGenerator
 import host.bisquit.foundation.world.terrain.ZoomedBiomeSource
+import host.bisquit.foundation.world.terrain.columnState
 import net.minecraft.core.registries.Registries
 import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
@@ -32,7 +33,7 @@ object SurfaceTerrainTests {
             val expected = generator.terrain(helper, seed).generate(0, 0, withCaves = false)
             for (x in 0..1) {
                 val column = generator.getBaseColumn(x, 0, helper.level, randomState)
-                helper.assertTrue((0 until Primer.HEIGHT).all { column.getBlock(it) == expected[x, it, 0] },
+                helper.assertTrue((0 until Primer.HEIGHT).all { column.getBlock(it) == columnState(expected[x, it, 0]) },
                     "A cached neighboring column must use the current world seed")
             }
         }

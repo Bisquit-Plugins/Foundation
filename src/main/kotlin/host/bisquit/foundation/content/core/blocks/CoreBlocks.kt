@@ -30,11 +30,11 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.DropExperienceBlock
 import net.minecraft.world.level.block.SlabBlock
-import net.minecraft.world.level.block.SoundType
 import net.minecraft.world.level.block.StairBlock
 import net.minecraft.world.level.block.TorchBlock
 import net.minecraft.world.level.block.WallBlock
 import net.minecraft.world.level.block.WallTorchBlock
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.material.MapColor
@@ -60,20 +60,20 @@ internal fun rock(hardness: Float, resistance: Float): Properties =
     Properties.of().mapColor(MapColor.STONE).strength(hardness, resistance).requiresCorrectToolForDrops()
 
 /** Deepslate counterpart of an Overworld ore, harder by the same margin as vanilla's. */
-private fun deepslate(hardness: Float): Properties = rock(hardness, 3f).mapColor(MapColor.DEEPSLATE).sound(SoundType.DEEPSLATE)
+private fun deepslate(hardness: Float): Properties = rock(hardness, 3f).mapColor(MapColor.DEEPSLATE).sound(BlockSoundSets.DEEPSLATE)
 
 /** Metal block that needs a pickaxe to drop anything. */
 internal fun metal(hardness: Float, resistance: Float): Properties =
-    Properties.of().mapColor(MapColor.METAL).strength(hardness, resistance).sound(SoundType.METAL).requiresCorrectToolForDrops()
+    Properties.of().mapColor(MapColor.METAL).strength(hardness, resistance).sound(BlockSoundSets.METAL).requiresCorrectToolForDrops()
 
 private fun vacuumGlass(hardness: Float, resistance: Float): Properties = Properties.of()
-    .strength(hardness, resistance).sound(SoundType.GLASS).noOcclusion()
+    .strength(hardness, resistance).sound(BlockSoundSets.GLASS).noOcclusion()
     .isValidSpawn { _, _, _, _ -> false }.isRedstoneConductor { _, _, _ -> false }
     .isSuffocating { _, _, _ -> false }.isViewBlocking { _, _, _, _ -> false }
 
 private fun lightingPanel(light: Int): Properties = metal(1f, 1f).lightLevel { light }
 
-private fun glowstoneTorch(): Properties = Properties.of().noCollision().instabreak().sound(SoundType.WOOD)
+private fun glowstoneTorch(): Properties = Properties.of().noCollision().instabreak().sound(BlockSoundSets.WOOD)
     .lightLevel { 12 }.pushReaction(PushReaction.POPPED)
 
 object CoreBlocks : GalacticraftBlocks("core_blocks") {
@@ -118,7 +118,7 @@ object CoreBlocks : GalacticraftBlocks("core_blocks") {
     val TIN_STRONG_VACUUM_GLASS = spaceBlock("tin_strong_vacuum_glass") { VacuumGlassBlock(vacuumGlass(4f, 21f)) }
 
     val GRATING = spaceBlock("grating") {
-        GratingBlock(Properties.of().mapColor(MapColor.METAL).strength(0.5f, 3f).sound(SoundType.METAL).noOcclusion())
+        GratingBlock(Properties.of().mapColor(MapColor.METAL).strength(0.5f, 3f).sound(BlockSoundSets.METAL).noOcclusion())
     }.pickaxe()
 
     val CONCEALED_REDSTONE = spaceBlock("concealed_redstone") { ConcealedRedstoneBlock(metal(1f, 3f)) }.pickaxe()

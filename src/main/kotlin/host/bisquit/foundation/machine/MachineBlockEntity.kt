@@ -9,9 +9,10 @@ import host.bisquit.foundation.energy.insert
 import net.minecraft.ChatFormatting
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderGetter
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.Connection
+import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.MutableComponent
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
@@ -384,8 +385,9 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     }
 
     override fun getDisplayName(): Component = blockState.block.name
+    override fun writeClientSideData(menu: AbstractContainerMenu, buffer: RegistryFriendlyByteBuf) { buffer.writeBlockPos(blockPos) }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag()
+    override fun getUpdateTag(registries: HolderGetter.Provider) = CompoundTag()
     override fun getUpdatePacket(): ClientboundBlockEntityDataPacket? = updatePacketIfChanged()
 
     /**

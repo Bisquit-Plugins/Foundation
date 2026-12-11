@@ -3,7 +3,7 @@ package host.bisquit.foundation.world.station.client
 import com.mojang.blaze3d.vertex.BufferBuilder
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.math.Axis
-import com.mojang.renderpearl.api.buffers.GpuBufferSlice
+import com.mojang.renderpearl.api.commands.RenderPass
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.admin.AdminConfig
 import host.bisquit.foundation.fluid.client.FluidClient
@@ -18,10 +18,11 @@ import host.bisquit.foundation.sky.SkyProfile
 import host.bisquit.foundation.sky.SkyTransform
 import host.bisquit.foundation.sky.Stars
 import host.bisquit.foundation.sky.Sun
+import host.bisquit.foundation.sky.client.SkyFrame
 import host.bisquit.foundation.sky.client.SkyState
 import host.bisquit.foundation.sky.client.SpaceSkyRenderer
 import host.bisquit.foundation.sky.rgb
-import net.minecraft.client.Minecraft
+import net.minecraft.client.Camera
 import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.client.renderer.state.level.LevelRenderState
 import net.minecraft.client.renderer.state.level.SkyRenderState
@@ -38,18 +39,26 @@ import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
 
-/** A station's sky, drawn in place of the vanilla one unless the camera is in fog, fluid, blindness or darkness, as the planet skies do. */
-internal sealed interface StationSky : CustomSkyboxRenderer {
-    fun draw(level: ClientLevel, sky: SkyRenderState, levelState: LevelRenderState, view: Matrix4fc, fog: GpuBufferSlice)
+/**
+ * A station's sky, drawn in place of the vanilla one unless the camera is in fog, fluid, blindness or darkness, as the
+ * planet skies do. [StationClient] has it [prepare] each frame before any render pass opens.
+ */
+internal sealed class StationSky : CustomSkyboxRenderer {
+    protected val painter = SkyPainter()
 
-    override fun renderSky(levelRenderState: LevelRenderState, skyRenderState: SkyRenderState, modelViewMatrix: Matrix4fc, skyFog: GpuBufferSlice): Boolean {
-        val minecraft = Minecraft.getInstance()
-        val level = minecraft.level ?: return true
-        val camera = minecraft.gameRenderer.mainCamera()
+    /** Records this frame's sky. */
+    protected abstract fun paint(level: ClientLevel, sky: SkyRenderState, levelState: LevelRenderState)
+
+    fun prepare(level: ClientLevel, levelState: LevelRenderState, camera: Camera) {
         val entity = camera.entity()
-        if (levelRenderState.cameraRenderState.fogType != FogType.NONE || FluidClient.submerged(camera) ||
-            entity is LivingEntity && (entity.hasEffect(MobEffects.BLINDNESS) || entity.hasEffect(MobEffects.DARKNESS))) return true
-        draw(level, skyRenderState, levelRenderState, modelViewMatrix, skyFog)
+        if (levelState.cameraRenderState.fogType != FogType.NONE || FluidClient.submerged(camera) ||
+            entity is LivingEntity && (entity.hasEffect(MobEffects.BLINDNESS) || entity.hasEffect(MobEffects.DARKNESS))) painter.prepare {}
+        else paint(level, levelState.skyRenderState, levelState)
+    }
+
+    override fun renderSky(renderPass: RenderPass, levelRenderState: LevelRenderState, skyRenderState: SkyRenderState,
+        modelViewMatrix: Matrix4fc): Boolean {
+        painter.draw(renderPass, modelViewMatrix)
         return true
     }
 }
@@ -57,14 +66,14 @@ internal sealed interface StationSky : CustomSkyboxRenderer {
 private val black = SkyColor(0f, 0f, 0f)
 
 /** 1.12's `SkyProviderOrbit` over the Overworld: a fixed star field, the orbital sun, the moon and Earth below. */
-internal object OrbitSky : StationSky {
+internal object OrbitSky : StationSky() {
     private val sun = Foundation.id("textures/gui/planets/orbitalsun.png")
     private val moon = Identifier.withDefaultNamespace("textures/environment/moon_phases.png")
     private val earth = SkyData.bodyTexture("overworld")
     private val stars by lazy { SkyPainter.StarField(::starField) }
 
-    override fun draw(level: ClientLevel, sky: SkyRenderState, levelState: LevelRenderState, view: Matrix4fc, fog: GpuBufferSlice) =
-        SkyPainter.paint(view) {
+    override fun paint(level: ClientLevel, sky: SkyRenderState, levelState: LevelRenderState) =
+        painter.prepare {
             val pose = PoseStack()
             rectangle(pose, -384f, -384f, 448f, 448f, 16f, black)
             pose.pushPose()
@@ -128,13 +137,21 @@ internal object OrbitSky : StationSky {
  * GalaxySpace's Mars and Venus station skies (`SkyProviderMarsSS`, `SkyProviderVenusSS`): AsmodeusCore's base sky of
  * [profile], then the planet below with its night side sweeping across it through the day.
  */
-internal class PlanetStationSky(val profile: SkyProfile, private val below: SkyPainter.(PoseStack, SkyState) -> Unit) : StationSky {
+internal class PlanetStationSky(val profile: SkyProfile, private val below: SkyPainter.(PoseStack, SkyState) -> Unit) : StationSky() {
     private val base = SpaceSkyRenderer(profile)
 
-    override fun draw(level: ClientLevel, sky: SkyRenderState, levelState: LevelRenderState, view: Matrix4fc, fog: GpuBufferSlice) {
-        base.renderSky(levelState, sky, view, fog)
+    override fun paint(level: ClientLevel, sky: SkyRenderState, levelState: LevelRenderState) {
         val state = SkyState(level, profile, levelState.worldPartialTicks, levelState.cameraRenderState.pos)
-        SkyPainter.paint(view) { below(PoseStack(), state) }
+        val frame = SkyFrame(state, true)
+        levelState.setRenderData(SkyFrame.KEY, frame)
+        base.prepare(frame)
+        painter.prepare { below(PoseStack(), state) }
+    }
+
+    override fun renderSky(renderPass: RenderPass, levelRenderState: LevelRenderState, skyRenderState: SkyRenderState,
+        modelViewMatrix: Matrix4fc): Boolean {
+        base.renderSky(renderPass, levelRenderState, skyRenderState, modelViewMatrix)
+        return super.renderSky(renderPass, levelRenderState, skyRenderState, modelViewMatrix)
     }
 
     companion object {

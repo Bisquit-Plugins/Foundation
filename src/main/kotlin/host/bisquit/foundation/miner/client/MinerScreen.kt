@@ -39,24 +39,26 @@ internal class MinerScreen(menu: MachineMenu<MinerBase>, inventory: Inventory, t
         }.bounds(leftPos + 173, topPos + 195, 76, 20).build())
     }
 
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+        val mouseX = graphics.mouseX()
+        val mouseY = graphics.mouseY()
         recall?.active = machine.minerState in 2..4
-        super.extractRenderState(graphics, mouseX, mouseY, a)
-        if (!menu.carried.isEmpty || hoveredSlot?.hasItem() == true) return
+        super.extractRenderState(graphics)
+        if (!menu.carried.isEmpty || hoveredSlot?.slot()?.hasItem() == true) return
         regions.firstNotNullOfOrNull { it.tooltip(mouseX - leftPos, mouseY - topPos) }
             ?.let { graphics.setComponentTooltipForNextFrame(font, it, mouseX, mouseY) }
     }
 
-    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-        super.extractBackground(graphics, mouseX, mouseY, a)
+    override fun extractBackground(graphics: GuiGraphicsExtractor) {
+        super.extractBackground(graphics)
         graphics.blitGui(texture, leftPos, topPos, 0, 0, imageWidth, imageHeight)
         val fill = (machine.energy.stored.toLong() * 66 / machine.energy.capacity).toInt()
         graphics.fill(leftPos + 234, topPos + 29 + 66 - fill, leftPos + 242, topPos + 95, 0xffc1aa24.toInt())
         if (machine.energy.stored > 0) graphics.blitGui(guiTexture("cargo_loader"), leftPos + 233, topPos + 17, 176, 0, 11, 10)
     }
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
-        super.extractLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
+        super.extractLabels(graphics)
         val status = when (machine.minerState) {
             -2 -> "out_of_range"
             -1 -> "offline"

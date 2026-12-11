@@ -1,6 +1,7 @@
 package host.bisquit.foundation.dungeon.client
 
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.dungeon.DungeonFeature
 import net.minecraft.client.model.geom.ModelLayerLocation
 import net.neoforged.bus.api.IEventBus
@@ -15,7 +16,7 @@ object DungeonClient {
             event.registerLayerDefinition(CHEST) { TreasureChestModel.layer(false) }
             event.registerLayerDefinition(LARGE_CHEST) { TreasureChestModel.layer(true) }
         }
-        bus.addListener { event: EntityRenderersEvent.RegisterRenderers ->
+        ClientRegistration.renderers(bus) { event ->
             event.registerBlockEntityRenderer(DungeonFeature.CHEST.get(), ::TreasureChestRenderer)
         }
     }

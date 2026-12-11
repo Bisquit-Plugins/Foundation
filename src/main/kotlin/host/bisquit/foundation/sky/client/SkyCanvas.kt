@@ -1,32 +1,33 @@
 package host.bisquit.foundation.sky.client
 
+import com.mojang.blaze3d.pipeline.RenderPipeline
 import com.mojang.blaze3d.systems.RenderSystem
 import com.mojang.blaze3d.vertex.BufferBuilder
 import com.mojang.blaze3d.vertex.ByteBufferBuilder
 import com.mojang.blaze3d.vertex.DefaultVertexFormat
-import com.mojang.renderpearl.api.GpuFormat
+import com.mojang.blaze3d.vertex.VertexFormat
 import com.mojang.renderpearl.api.buffers.GpuBuffer
-import com.mojang.renderpearl.api.buffers.GpuBufferSlice
+import com.mojang.renderpearl.api.commands.RenderPass
 import com.mojang.renderpearl.api.pipeline.BlendFactor
+import com.mojang.renderpearl.api.pipeline.DepthStencilState
 import com.mojang.renderpearl.api.pipeline.BlendFunction
 import com.mojang.renderpearl.api.pipeline.ColorTargetState
 import com.mojang.renderpearl.api.pipeline.PolygonMode
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology
-import com.mojang.renderpearl.api.pipeline.RenderPipeline
-import com.mojang.renderpearl.api.vertex.VertexFormat
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.admin.AdminConfig
 import host.bisquit.foundation.sky.SkyColor
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.BindGroupLayouts
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.renderer.RenderPassLayouts
+import net.minecraft.client.renderer.pipeline.RenderPipelines
+import net.minecraft.client.renderer.texture.TextureHandle
 import net.minecraft.resources.Identifier
 import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent
 import org.joml.Matrix4f
 import org.joml.Matrix4fc
 import org.joml.Vector4f
 import java.util.Optional
-import java.util.OptionalDouble
 
 /** How a sky shape mixes with what is behind it. */
 enum class SkyBlend(val target: ColorTargetState) {
@@ -81,28 +82,42 @@ internal object SkyPipelines {
         .withCull(false)
         .build()
 
-    /** Custom clouds: textured, tinted and sky-lit like particles, writing depth first so a layer covers itself once. */
-    val cloudDepth: RenderPipeline = RenderPipeline.builder(RenderPipelines.PARTICLE_SNIPPET)
-        .withLocation(Foundation.id("pipeline/cloud_depth"))
-        .withColorTargetState(ColorTargetState(Optional.empty(), GpuFormat.RGBA8_UNORM, ColorTargetState.WRITE_NONE))
+    /** Vanilla's particle shader with both samplers, which custom clouds and weather draw with. */
+    private val particle = RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
+        .withVertexShader("core/particle")
+        .withFragmentShader("core/particle")
+        .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
+        .withBindGroupLayout(BindGroupLayouts.SAMPLER2)
+        .withVertexBinding(0, DefaultVertexFormat.PARTICLE)
+        .withPrimitiveTopology(PrimitiveTopology.QUADS)
+        .withDepthStencilState(DepthStencilState.DEFAULT)
         .withCull(false)
+        .buildSnippet()
+
+    /** Custom clouds: textured, tinted and sky-lit like particles, writing depth first so a layer covers itself once. */
+    val cloudDepth: RenderPipeline = RenderPipeline.builder(particle)
+        .withLocation(Foundation.id("pipeline/cloud_depth"))
+        .withColorTargetState(ColorTargetState(Optional.empty<BlendFunction>(), ColorTargetState.WRITE_NONE))
         .build()
-    val clouds: RenderPipeline = RenderPipeline.builder(RenderPipelines.PARTICLE_SNIPPET)
+    val clouds: RenderPipeline = RenderPipeline.builder(particle)
         .withLocation(Foundation.id("pipeline/clouds"))
         .withColorTargetState(ColorTargetState(BlendFunction.TRANSLUCENT))
-        .withCull(false)
         .build()
 
+    /**
+     * Sky shapes draw in vanilla's sky pass, which has only a color target. The wireframe outline is left to compile
+     * when first drawn, since not every device has wireframe.
+     */
     fun register(event: RegisterRenderPipelinesEvent) {
-        (textured.values + listOf(colored, fan, stars, plane, cloudDepth, clouds)).forEach(event::registerPipeline)
-        event.registerOptionalPipeline(outline)
+        (textured.values + listOf(colored, fan, stars, plane)).forEach { event.registerStaticPipeline(it, RenderPassLayouts.COLOR_ONLY) }
+        listOf(cloudDepth, clouds).forEach { event.registerStaticPipeline(it, RenderPassLayouts.COLOR_DEPTH) }
     }
 }
 
 /**
  * One frame of sky drawing. Sky code adds shapes back to front with their pose baked into the vertices, or draws a
- * fixed buffer under a pose; [draw] uploads the frame's vertices and plays everything back in one render pass over the
- * main target, without depth, as vanilla's sky does.
+ * fixed buffer under a pose; [prepare] uploads the frame's vertices and textures before any render pass is open, and
+ * [draw] plays everything back in vanilla's sky pass.
  */
 class SkyCanvas {
     private class Batch(private val format: VertexFormat, private val topology: PrimitiveTopology, private val label: String) {
@@ -226,30 +241,38 @@ class SkyCanvas {
         draws += Draw(SkyPipelines.stars, null, buffer, 0, vertices, color = color, pose = Matrix4f(matrix))
     }
 
-    /** Uploads the frame and draws it under [view], vanilla's camera rotation for the sky, with the sky [fog]. */
-    fun draw(view: Matrix4fc, fog: GpuBufferSlice) {
-        val uploaded = listOf(textured, colored, fans).associateWith(Batch::upload)
-        if (draws.isEmpty()) return
+    private var uploaded = emptyMap<Batch, GpuBuffer?>()
+    private var textures = emptyMap<Identifier, TextureHandle>()
+
+    /**
+     * Uploads the frame's vertices and loads its textures, since GPU writes are not allowed once the sky pass is open.
+     * Shapes of an earlier frame whose sky was never drawn are dropped.
+     */
+    fun prepare(add: SkyCanvas.() -> Unit) {
+        draws.clear()
+        add()
+        uploaded = listOf(textured, colored, fans).associateWith(Batch::upload)
         val textureManager = Minecraft.getInstance().textureManager
-        val textures = draws.mapNotNull { it.texture }.distinct().associateWith(textureManager::getTexture)
+        textures = draws.mapNotNull { it.texture }.distinct().associateWith(textureManager::getTexture)
+        RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS).requestIndexCount((draws.filter { it.quads }.maxOfOrNull { it.count } ?: 0) / 4 * 6)
+    }
+
+    /** Draws the prepared frame into [pass] under [view], vanilla's camera rotation for the sky. */
+    fun draw(pass: RenderPass, view: Matrix4fc) {
+        if (draws.isEmpty()) return
         val quadIndices = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS)
         val indexBuffer = quadIndices.getBuffer((draws.filter { it.quads }.maxOfOrNull { it.count } ?: 0) / 4 * 6)
-        val target = Minecraft.getInstance().gameRenderer.mainRenderTarget()
-        RenderSystem.setShaderFog(fog)
-        RenderSystem.getDevice().createCommandEncoder().createRenderPass({ "Foundation sky" }, checkNotNull(target.colorTextureView), Optional.empty(),
-            target.depthTextureView, OptionalDouble.empty()).use { pass ->
-            RenderSystem.bindDefaultUniforms(pass)
-            for (draw in draws) {
-                val vertices = draw.buffer ?: draw.batch?.let(uploaded::get) ?: continue
-                pass.setPipeline(RenderSystem.getCompiledPipelineNullable(draw.pipeline) ?: continue)
-                pass.setUniform("DynamicTransforms", RenderSystem.getDynamicUniforms().writeTransform(Matrix4f(view).mul(draw.pose), draw.color))
-                draw.texture?.let { textures.getValue(it) }?.let { pass.setUniform("Sampler0", it.textureView, it.sampler) }
-                pass.setVertexBuffer(0, vertices.slice())
-                if (draw.quads) {
-                    pass.setIndexBuffer(indexBuffer, quadIndices.type())
-                    pass.drawIndexed(draw.count / 4 * 6, 1, 0, draw.first, 0)
-                } else pass.draw(draw.count, 1, draw.first, 0)
-            }
+        RenderSystem.bindDefaultUniforms(pass)
+        for (draw in draws) {
+            val vertices = draw.buffer ?: draw.batch?.let(uploaded::get) ?: continue
+            pass.setPipeline(RenderSystem.getCompiledPipelineNullable(draw.pipeline, pass.activeSubpass()) ?: continue)
+            pass.setUniform("DynamicTransforms", RenderSystem.getDynamicUniforms().writeTransform(Matrix4f(view).mul(draw.pose), draw.color))
+            draw.texture?.let(textures::get)?.let { pass.setUniform("Sampler0", it.textureView(), it.sampler()) }
+            pass.setVertexBuffer(0, vertices.slice())
+            if (draw.quads) {
+                pass.setIndexBuffer(indexBuffer, quadIndices.type())
+                pass.drawIndexed(draw.count / 4 * 6, 1, 0, draw.first, 0)
+            } else pass.draw(draw.count, 1, draw.first, 0)
         }
         draws.clear()
     }

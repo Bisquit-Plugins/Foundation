@@ -102,7 +102,7 @@ object DataGen {
                 module.blocks.forEach { entry -> if (entry.item != null) entry.itemTags.forEach { tag(it).add(ResourceKey.create(Registries.ITEM, entry.id)) } }
                 module.items.forEach { entry -> entry.tags.forEach { tag(it).add(ResourceKey.create(Registries.ITEM, entry.id)) } }
             }
-            ExtraTags.items.forEach { (key, ids) -> ids.forEach { tag(key).add(ResourceKey.create(Registries.ITEM, it)) } }
+            ExtraTags.items.forEach { (key, ids) -> tag(key).apply { ids.forEach { add(ResourceKey.create(Registries.ITEM, it)) } } }
         }
     }
 

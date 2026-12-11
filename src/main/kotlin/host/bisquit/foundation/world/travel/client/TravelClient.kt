@@ -2,6 +2,7 @@ package host.bisquit.foundation.world.travel.client
 
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.admin.AdminConfig
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.core.registry.ModSounds
 import host.bisquit.foundation.world.travel.ArrivalVehicle
 import host.bisquit.foundation.world.travel.CargoHold
@@ -13,11 +14,10 @@ import host.bisquit.foundation.world.travel.Parachutes
 import host.bisquit.foundation.world.travel.Travel
 import net.minecraft.ChatFormatting
 import net.minecraft.client.CameraType
-import net.minecraft.client.DeltaTracker
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.renderer.entity.LivingEntityRenderer
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState
 import net.minecraft.network.chat.Component
@@ -28,9 +28,7 @@ import net.minecraft.world.entity.player.Inventory
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent
 import net.neoforged.neoforge.client.event.ClientTickEvent
-import net.neoforged.neoforge.client.event.EntityRenderersEvent
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent
 import net.neoforged.neoforge.client.event.RenderLivingEvent
 import net.neoforged.neoforge.client.network.ClientPacketDistributor
 import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent
@@ -51,7 +49,7 @@ internal object TravelClient {
     private val inLander = ContextKey<Boolean>(Foundation.id("in_lander"))
 
     fun register(bus: IEventBus) {
-        bus.addListener { event: EntityRenderersEvent.RegisterRenderers ->
+        ClientRegistration.renderers(bus) { event ->
             event.registerEntityRenderer(Travel.lander.get(), ::LanderRenderer)
             event.registerEntityRenderer(Travel.landingBalloons.get(), ::BalloonsRenderer)
             event.registerEntityRenderer(Travel.entryPod.get(), ::EntryPodRenderer)
@@ -60,8 +58,8 @@ internal object TravelClient {
         }
         bus.addListener(TravelModels::register)
         bus.addListener(TravelModels::registerStandalone)
-        bus.addListener { event: RegisterMenuScreensEvent -> event.register(Travel.cargoMenu.get(), ::CargoScreen) }
-        bus.addListener { event: RegisterGuiLayersEvent -> event.registerAboveAll(Foundation.id("lander"), LanderHud::render) }
+        ClientRegistration.screens(bus) { event -> event.register(Travel.cargoMenu.get(), ::CargoScreen) }
+        bus.addListener { event: RegisterHudLayersEvent -> event.registerAboveAll(Foundation.id("lander"), LanderHud::render) }
         bus.addListener { event: RegisterRenderStateModifiersEvent ->
             event.registerEntityModifier<LivingEntity, LivingEntityRenderState>(LivingEntityRenderer::class.java) { entity, state ->
                 state.setRenderData(inLander, entity.vehicle is Lander)
@@ -113,11 +111,11 @@ internal class CargoScreen(menu: CargoMenu, inventory: Inventory, title: Compone
         inventoryLabelY = imageHeight - 103 + if (menu.size == 3) 2 else 4
     }
 
-    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick)
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, leftPos, topPos, 0f, 0f, imageWidth, imageHeight, 256, 256)
+    override fun extractBackground(graphics: GuiGraphicsExtractor) {
+        super.extractBackground(graphics)
+        graphics.blit(GuiPipeline.TEXTURED, texture, leftPos, topPos, 0f, 0f, imageWidth, imageHeight, 256, 256)
         val level = menu.fuelLevel * 28 / CargoHold.CAPACITY
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, leftPos + 17, topPos + (if (menu.size == 3) 40 else 42) - level + menu.size * 2,
+        graphics.blit(GuiPipeline.TEXTURED, texture, leftPos + 17, topPos + (if (menu.size == 3) 40 else 42) - level + menu.size * 2,
             176f, (28 - level).toFloat(), 34, level, 256, 256)
     }
 }
@@ -126,7 +124,7 @@ internal class CargoScreen(menu: CargoMenu, inventory: Inventory, title: Compone
  * 1.12's `OverlayLander`: the entry velocity, and a flashing warning to fire the engine when falling too fast to land.
  */
 internal object LanderHud {
-    fun render(graphics: GuiGraphicsExtractor, delta: DeltaTracker) {
+    fun render(graphics: GuiGraphicsExtractor) {
         val client = Minecraft.getInstance()
         val lander = client.player?.vehicle as? Lander ?: return
         if (client.gui.hud.isHidden) return

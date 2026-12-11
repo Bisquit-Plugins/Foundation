@@ -31,7 +31,7 @@ import net.minecraft.world.level.block.LeavesBlock
 import net.minecraft.world.level.block.LilyPadBlock
 import net.minecraft.world.level.block.RotatedPillarBlock
 import net.minecraft.world.level.block.SaplingBlock
-import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer
+import java.util.Optional
 import net.minecraft.world.level.block.grower.TreeGrower
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
@@ -156,10 +156,10 @@ class ExoCactusBlock(properties: Properties) : CactusBlock(properties) {
         if (plant.`is`(this)) TriState.TRUE else TriState.DEFAULT
 }
 
-class ExoLeavesBlock(properties: Properties) : LeavesBlock(AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties) {
-    override fun getFlammability(state: BlockState, level: BlockGetter, pos: BlockPos, direction: Direction) = 60
+class ExoLeavesBlock(properties: Properties) : LeavesBlock(Optional.empty(), properties) {
+    override fun getBurnOdds(state: BlockState, level: BlockGetter, pos: BlockPos, direction: Direction) = 60
 
-    override fun getFireSpreadSpeed(state: BlockState, level: BlockGetter, pos: BlockPos, direction: Direction) = 30
+    override fun getIgniteOdds(state: BlockState, level: BlockGetter, pos: BlockPos, direction: Direction) = 30
 }
 
 class ExoSaplingBlock(grower: TreeGrower, private val soil: Soil, properties: Properties) : SaplingBlock(grower, properties) {

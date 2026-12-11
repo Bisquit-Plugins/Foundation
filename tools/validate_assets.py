@@ -93,7 +93,7 @@ def check_model(ref, problems, seen):
         if texture_namespace == "minecraft" and not vanilla_has(f"textures/{texture_path}.png"):
             problems.append(f"missing vanilla texture {texture} (from {ref}); it was probably renamed since 1.12")
     if "overrides" in model:
-        problems.append(f"model {ref} has overrides, which 26.3 ignores; select models in items/ instead")
+        problems.append(f"model {ref} has overrides, which 26.4 ignores; select models in items/ instead")
     if "parent" in model:
         check_model(model["parent"], problems, seen)
 

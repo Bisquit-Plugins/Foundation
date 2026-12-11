@@ -1,6 +1,7 @@
 package host.bisquit.foundation.gadget.client
 
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.gadget.GadgetFeature
 import host.bisquit.foundation.gadget.Schematics
 import net.minecraft.client.Minecraft
@@ -23,7 +24,7 @@ internal object GadgetClient {
             event.registerLayerDefinition(FLAG, GadgetModels::flag)
             event.registerLayerDefinition(METEOR, GadgetModels::meteor)
         }
-        bus.addListener { event: EntityRenderersEvent.RegisterRenderers ->
+        ClientRegistration.renderers(bus) { event ->
             event.registerEntityRenderer(GadgetFeature.flag.get(), ::FlagRenderer)
             event.registerEntityRenderer(GadgetFeature.hangingSchematic.get(), ::SchematicRenderer)
             event.registerEntityRenderer(GadgetFeature.meteorChunk.get(), ::MeteorChunkRenderer)

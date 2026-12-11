@@ -17,8 +17,9 @@ import net.minecraft.client.renderer.entity.state.EntityRenderState
 import net.minecraft.client.renderer.rendertype.RenderType
 import net.minecraft.client.renderer.rendertype.RenderTypes
 import net.minecraft.client.renderer.state.level.CameraRenderState
-import net.minecraft.client.renderer.texture.DynamicTexture
+import net.minecraft.client.renderer.texture.ExternalTextureProvider
 import net.minecraft.client.renderer.texture.OverlayTexture
+import net.minecraft.client.renderer.texture.TextureResources
 import net.minecraft.resources.Identifier
 import net.minecraft.util.LightCoordsUtil
 import net.minecraft.world.phys.AABB
@@ -104,7 +105,7 @@ internal class FlagRenderer(context: EntityRendererProvider.Context) : EntityRen
  */
 internal object FlagTextures {
     val BLANK: Identifier = Foundation.id("textures/model/flag.png")
-    private class Entry(val design: FlagDesign, val location: Identifier)
+    private class Entry(val design: FlagDesign, val location: Identifier, val texture: TextureResources)
     private val entries = HashMap<Flag, Entry>()
     private val free = ArrayDeque<Identifier>()
     private var created = 0
@@ -119,8 +120,9 @@ internal object FlagTextures {
             image.setPixel(x, y, (0xFF shl 24) or (channel(16) shl 16) or (channel(8) shl 8) or channel(0))
         }
         val location = free.removeLastOrNull() ?: Foundation.id("dynamic/flag_${created++}")
-        Minecraft.getInstance().textureManager.register(location, DynamicTexture(location::toString, image))
-        entries[flag] = Entry(design, location)
+        val texture = image.use { TextureResources.from2dImage(location::toString, it) }
+        Minecraft.getInstance().textureManager.registerProvider(location, ExternalTextureProvider(texture))
+        entries[flag] = Entry(design, location, texture)
         return location
     }
 
@@ -132,6 +134,7 @@ internal object FlagTextures {
     private fun release(flag: Flag) {
         entries.remove(flag)?.let {
             Minecraft.getInstance().textureManager.release(it.location)
+            it.texture.close()
             free += it.location
         }
     }

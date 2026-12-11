@@ -111,7 +111,7 @@ data class LavaVentFeature(val ground: Block, val vent: BlockState, val fluid: B
                 level.setBlock(pos.above(), fluid, 2)
                 level.scheduleTick(pos.above(), fluid.fluidState.type, 0)
             }
-            below.fluidState.type.isSame(fluid.fluidState.type) -> {
+            below.fluidState.type == fluid.fluidState.type -> {
                 ventAt(level, pos.below(), vent, random)
                 level.setBlock(pos.below(2), fluid, 2)
             }

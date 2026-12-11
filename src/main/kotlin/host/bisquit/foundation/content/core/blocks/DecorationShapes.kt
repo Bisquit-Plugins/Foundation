@@ -17,9 +17,9 @@ import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.item.crafting.Recipe
 import net.minecraft.world.level.block.LadderBlock
 import net.minecraft.world.level.block.SlabBlock
-import net.minecraft.world.level.block.SoundType
 import net.minecraft.world.level.block.StairBlock
 import net.minecraft.world.level.block.WallBlock
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.material.PushReaction
 
@@ -35,7 +35,7 @@ fun slabOf(base: BlockEntry<*>) = SlabBlock(Properties.ofFullCopy(base.get()))
 fun stairsOf(base: BlockEntry<*>) = StairBlock(base.get().defaultBlockState(), Properties.ofFullCopy(base.get()))
 fun wallOf(base: BlockEntry<*>) = WallBlock(Properties.ofFullCopy(base.get()).forceSolidOn())
 fun ladderOf(base: BlockEntry<*>) =
-    LadderBlock(Properties.ofFullCopy(base.get()).noOcclusion().sound(SoundType.METAL).pushReaction(PushReaction.POPPED))
+    LadderBlock(Properties.ofFullCopy(base.get()).noOcclusion().sound(BlockSoundSets.METAL).pushReaction(PushReaction.POPPED))
 
 fun recipeKey(id: String): ResourceKey<Recipe<*>> = ResourceKey.create(Registries.RECIPE, Foundation.id(id))
 

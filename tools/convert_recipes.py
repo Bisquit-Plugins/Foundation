@@ -424,7 +424,7 @@ class Converter:
         raise MissingId(stack.old_id)
 
     def ingredient(self, value):
-        """A 26.3 ingredient: an item id, `#tag`, a list of item ids, or a NeoForge custom ingredient."""
+        """A 26.4 ingredient: an item id, `#tag`, a list of item ids, or a NeoForge custom ingredient."""
         if isinstance(value, list):
             parts = [self.ingredient(v) for v in value]
             items = [i for p in parts for i in (p if isinstance(p, list) else [p])]

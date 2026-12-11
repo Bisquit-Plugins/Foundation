@@ -46,8 +46,8 @@ abstract class OxygenScreen<T : OxygenMachine>(menu: MachineMenu<T>, inventory: 
         }
     }
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
-        super.extractLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
+        super.extractLabels(graphics)
         graphics.barLabels()
     }
 }
@@ -64,7 +64,7 @@ class CollectorScreen(menu: MachineMenu<OxygenCollector>, inventory: Inventory, 
         })
     }
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
         graphics.text(title, titleLabelX, titleLabelY)
         graphics.text(playerInventoryTitle, inventoryLabelX, inventoryLabelY)
         graphics.barLabels("out", 20, 32)
@@ -83,8 +83,8 @@ class ProcessorScreen(menu: MachineMenu<OxygenProcessor>, inventory: Inventory, 
         }
         if (!machine.decompress) info(16, 21, 18, 18) { listOf(gui("oxygen.supply_slot.0"), gui("oxygen.supply_slot.1")) }
     }
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
-        super.extractLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
+        super.extractLabels(graphics)
         status(graphics, gui("status").append(": ").append(machine.oxygenStatus()))
         status(graphics, gui(if (machine.decompress) "oxygen.max_output" else "oxygen.use").append(": ${if (machine.decompress) 2000 else 40}")
             .append(gui("oxygen.per_second")), 55)
@@ -97,8 +97,8 @@ class StorageScreen(menu: MachineMenu<OxygenStorage>, inventory: Inventory, titl
         fluidGauge(52, 52, 72, 3, fill = Fill.RIGHT)
         info(16, 21, 18, 18) { listOf(gui("oxygen.supply_slot.0"), gui("oxygen.supply_slot.1")) }
     }
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
-        super.extractLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
+        super.extractLabels(graphics)
         graphics.centered(Component.literal("${machine.oxygen} ").append(gui("of")), 87, 30)
         graphics.centered(Component.literal("${machine.fluidTank.capacity}"), 87, 40)
         graphics.centered(gui("oxygen.max_output").append(": ${machine.fluidOutputRate * 20}").append(gui("oxygen.per_second")), 87, 60)
@@ -119,8 +119,8 @@ class DistributorScreen(menu: MachineMenu<OxygenDistributor>, inventory: Invento
             ClientPacketDistributor.sendToServer(OxygenControl(menu.containerId, OxygenOption.BUBBLE, if (machine.bubbleVisible) 1 else 0))
         })
     }
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
-        super.extractLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
+        super.extractLabels(graphics)
         status(graphics, gui("status").append(": ").append(machine.status(gui("status.active"),
             if (machine.oxygen < 8) gui("oxygen.missing_oxygen") else null)))
         status(graphics, gui("oxygen.use").append(": 160").append(gui("oxygen.per_second")), 55)
@@ -135,8 +135,8 @@ class SealerScreen(menu: MachineMenu<OxygenSealer>, inventory: Inventory, title:
         disableButton(50, 86, 76, 20) { gui(if (machine.disabled) "oxygen.enable_seal" else "oxygen.disable_seal") }
         info(55, 21, 18, 18) { listOf(gui("oxygen.thermal_slot.0"), gui("oxygen.thermal_slot.1"), gui("oxygen.thermal_slot.2")) }
     }
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
-        super.extractLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
+        super.extractLabels(graphics)
         val color = when {
             machine.ventBlocked -> ChatFormatting.DARK_RED
             machine.disabled -> ChatFormatting.GOLD
@@ -188,12 +188,12 @@ class AirLockScreen(menu: MachineMenu<AirLockController>, inventory: Inventory, 
         toggle(OxygenOption.INVERT, "invert", 7, 80, { machine.invertSelection }) { machine.invertSelection = it }
     }
 
-    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-        super.extractBackground(graphics, mouseX, mouseY, a)
+    override fun extractBackground(graphics: GuiGraphicsExtractor) {
+        super.extractBackground(graphics)
         graphics.blitGui(guiTexture("air_lock_controller"), leftPos + imageWidth, topPos, imageWidth, 0, WIDTH - imageWidth, imageHeight)
     }
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
         graphics.centered(gui("oxygen.air_lock_title", machine.owner), WIDTH / 2, 4)
         graphics.centered(gui("status").append(":"), WIDTH / 2, 114)
         graphics.centered(gui(if (machine.active) "oxygen.air_lock_closed" else "oxygen.air_lock_open")
@@ -214,8 +214,8 @@ class ClusterScreen(menu: MachineMenu<OxygenStorage>, inventory: Inventory, titl
         info(16, 21, 18, 18) { listOf(gui("oxygen.supply_slot.0"), gui("oxygen.supply_slot.1")) }
     }
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
-        super.extractLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
+        super.extractLabels(graphics)
         graphics.centered(Component.literal("${machine.oxygen} ").append(gui("of")).withStyle(ChatFormatting.YELLOW), 87, 30, 0xFFFFFF)
         graphics.centered(Component.literal("${machine.fluidTank.capacity}"), 87, 40, 0xFFFFFF)
         graphics.centered(gui("oxygen.max_output").append(": ${machine.fluidOutputRate * 20}").append(gui("oxygen.per_second")), 87, 60, 0xFFFFFF)

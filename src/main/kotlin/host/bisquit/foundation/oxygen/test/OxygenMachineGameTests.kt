@@ -7,6 +7,7 @@ import host.bisquit.foundation.content.core.blocks.SealConnection
 import host.bisquit.foundation.content.core.blocks.CoreTechnical
 import host.bisquit.foundation.content.core.items.CoreItems
 import host.bisquit.foundation.content.gs.blocks.GsMachines
+import host.bisquit.foundation.content.oxygen
 import host.bisquit.foundation.core.block.FacingBlock
 import host.bisquit.foundation.core.test.CoreGameTests
 import host.bisquit.foundation.fluid.SpaceFluids
@@ -204,7 +205,7 @@ object OxygenMachineGameTests {
             decompressor.energy.stored = decompressor.energy.capacity
         }.thenWaitUntil {
             helper.assertTrue(decompressor.inventory[0].damageValue > 0 && decompressor.oxygen > 0, "Decompressor must recover oxygen by damaging the tank")
-            helper.assertTrue(decompressor.inventory[0].maxDamage - decompressor.inventory[0].damageValue + decompressor.oxygen == 900,
+            helper.assertTrue(decompressor.inventory[0].oxygen + decompressor.oxygen == 900,
                 "Decompression must conserve oxygen")
         }.thenSucceed()
     }
@@ -236,7 +237,7 @@ object OxygenMachineGameTests {
         val written = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, registries).also(fuel::serialize).buildResult()
         val restored = MachineTank(1000, { true }) {}
         restored.deserialize(TagValueInput.create(ProblemReporter.DISCARDING, registries, written))
-        helper.assertTrue(restored.fluidAmount == 600 && restored.fluid.fluid.isSame(SpaceFluids.FUEL.source.get()),
+        helper.assertTrue(restored.fluidAmount == 600 && restored.fluid.fluid == SpaceFluids.FUEL.source.get(),
             "Kit tanks must also save arbitrary fluids")
         helper.succeed()
     }

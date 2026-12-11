@@ -10,6 +10,7 @@ import host.bisquit.foundation.world.asteroids.AsteroidFields
 import host.bisquit.foundation.world.asteroids.AsteroidTerrain
 import host.bisquit.foundation.world.asteroids.asteroidCentersForChunk
 import host.bisquit.foundation.world.asteroids.nearestAsteroid
+import host.bisquit.foundation.world.terrain.columnState
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Holder
 import net.minecraft.core.registries.Registries
@@ -41,7 +42,7 @@ object AsteroidFieldTests {
                 val x = chunk.minBlockX + dx
                 val z = chunk.minBlockZ
                 val column = generator.getBaseColumn(x, z, helper.level, randomState)
-                helper.assertTrue((0 until 256).all { column.getBlock(it) == expected[x, it, z] },
+                helper.assertTrue((0 until 256).all { column.getBlock(it) == columnState(expected[x, it, z]) },
                     "Reseeding must invalidate every cached asteroid column")
             }
         }
@@ -79,7 +80,7 @@ object AsteroidFieldTests {
             for (cx in start.x - 2..start.x + 2) for (cz in start.z - 2..start.z + 2) {
                 val chunk = ProtoChunk(ChunkPos(cx, cz), UpgradeData.EMPTY, LevelHeightAccessor.create(0, 256),
                     level.palettedContainerFactory(), null)
-                generator.buildTerrain(chunk, Blender.empty(), level.chunkSource.randomState(), level.structureManager(), level.biomeManager, null, setOf()).join()
+                generator.buildTerrain(chunk, Blender.empty(), level.chunkSource.randomState(), level.structureManager(), null, setOf()).join()
                 for (x in 0 until 16) for (z in 0 until 16) for (y in 0 until 256) {
                     val state = chunk.getBlockState(BlockPos(cx * 16 + x, y, cz * 16 + z))
                     if (!state.isAir) solid++
@@ -91,11 +92,11 @@ object AsteroidFieldTests {
             helper.assertTrue(unexpected == 0, "$name generated $unexpected blocks outside its parameter palette")
             val column = generator.getBaseColumn(center.position.x, center.position.z, LevelHeightAccessor.create(0, 256), level.chunkSource.randomState())
             val expected = AsteroidTerrain(field, SEED).generate(start.x, start.z)
-            helper.assertTrue((0 until 256).all { column.getBlock(it) == expected[center.position.x, it, center.position.z] },
+            helper.assertTrue((0 until 256).all { column.isEmpty(it) == expected[center.position.x, it, center.position.z].isAir },
                 "$name base column differs from filled chunk")
-            val height = generator.getBaseHeight(center.position.x, center.position.z, Heightmap.Types.WORLD_SURFACE_WG, LevelHeightAccessor.create(0,
+            val height = generator.getFirstFreeHeight(center.position.x, center.position.z, Heightmap.Types.WORLD_SURFACE_WG, LevelHeightAccessor.create(0,
                 256), level.chunkSource.randomState())
-            helper.assertTrue(height == (255 downTo 0).first { !column.getBlock(it).isAir } + 1, "$name base height disagrees with its blocks")
+            helper.assertTrue(height == (255 downTo 0).first { !column.isEmpty(it) } + 1, "$name base height disagrees with its blocks")
         }
         helper.succeed()
     }

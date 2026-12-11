@@ -4,7 +4,7 @@
 usage: convert_model.py <source.json> <models-relative target, e.g. block/tin_ore> [more pairs...]
 
 Texture references go through tools/asset_map.json. Parents in an old mod namespace are rewritten to
-foundation:<same path>; convert the parent too if it is not a vanilla model. Item model overrides do not exist in 26.3:
+foundation:<same path>; convert the parent too if it is not a vanilla model. Item model overrides do not exist in 26.4:
 they are dropped, and the item's client item in assets/foundation/items/ selects between models instead."""
 import json
 import sys

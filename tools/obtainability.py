@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = Path('/Users/yolki/IdeaProjects/BisquitSpace')
-VANILLA = REFERENCE / 'mc-sources-26.3'
+VANILLA = REFERENCE / 'mc-sources-26.4'
 KOTLIN = ROOT / 'src/main/kotlin/host/bisquit/foundation'
 MOD = 'foundation:'
 
@@ -69,7 +69,7 @@ class Audit:
         self.load()
 
     def load(self):
-        # Vanilla and NeoForge data (the c: and neoforge: tags) as Minecraft 26.3 ships them.
+        # Vanilla and NeoForge data (the c: and neoforge: tags) as Minecraft 26.4 ships them.
         for path in sorted((VANILLA / 'data').rglob('*.json')):
             self.add_data(str(path.relative_to(VANILLA / 'data')), json.loads(path.read_text()), str(path))
         for directory in ('src/generated/resources/data', 'src/main/resources/data'):

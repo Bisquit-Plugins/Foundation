@@ -147,9 +147,11 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
         if (!browsing && mc.connection != null) ClientPacketDistributor.sendToServer(MapScreenClosed)
     }
 
-    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {}
+    override fun extractBackground(graphics: GuiGraphicsExtractor) {}
 
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+        val mouseX = graphics.mouseX()
+        val mouseY = graphics.mouseY()
         canvas = MapCanvas(graphics)
         advanceTime()
         drawBackdrop()

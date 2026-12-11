@@ -1,7 +1,7 @@
 package host.bisquit.foundation.rocket
 
+import host.bisquit.foundation.core.menu.DataMenuProvider
 import net.minecraft.server.level.ServerPlayer
-import net.minecraft.world.SimpleMenuProvider
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.AbstractContainerMenu
@@ -21,11 +21,11 @@ class RocketMenu(id: Int, inventory: Inventory, val rocket: RocketEntity) : Abst
     init {
         addDataSlot(status)
         addDataSlot(delay)
-        for (index in 0 until cargoSlots) addSlot(Slot(rocket.cargo, index, 8 + index % 9 * 18, 50 + index / 9 * 18))
+        for (index in 0 until cargoSlots) addSlot(Slot(rocket.cargo, index, 8 + index % 9 * 18, 50 + index / 9 * 18, Slot.Section.CONTAINER))
         val rows = if (cargoSlots == 0) 50 else height - 86
         val hotbar = if (cargoSlots == 0) 108 else height - 28
-        for (row in 0..2) for (column in 0..8) addSlot(Slot(inventory, 9 + row * 9 + column, 8 + column * 18, rows + row * 18))
-        for (column in 0..8) addSlot(Slot(inventory, column, 8 + column * 18, hotbar))
+        for (row in 0..2) for (column in 0..8) addSlot(Slot(inventory, 9 + row * 9 + column, 8 + column * 18, rows + row * 18, Slot.Section.INVENTORY))
+        for (column in 0..8) addSlot(Slot(inventory, column, 8 + column * 18, hotbar, Slot.Section.HOTBAR))
     }
 
     override fun stillValid(player: Player) = player.isAlive && rocket.isAlive && rocket.level() === player.level() &&
@@ -55,9 +55,7 @@ class RocketMenu(id: Int, inventory: Inventory, val rocket: RocketEntity) : Abst
 
     companion object {
         fun open(player: ServerPlayer, rocket: RocketEntity) {
-            player.openMenu(SimpleMenuProvider({ id, inventory, _ -> RocketMenu(id, inventory, rocket) }, rocket.item.hoverName)) {
-                it.writeVarInt(rocket.id)
-            }
+            player.openMenu(DataMenuProvider(rocket.item.hoverName, { buffer -> buffer.writeVarInt(rocket.id) }) { id, inventory, _ -> RocketMenu(id, inventory, rocket) })
         }
     }
 }

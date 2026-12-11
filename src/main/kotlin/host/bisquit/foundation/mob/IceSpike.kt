@@ -1,5 +1,6 @@
 package host.bisquit.foundation.mob
 
+import net.minecraft.core.particles.ItemParticleOption
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.server.level.ServerLevel
@@ -9,6 +10,7 @@ import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.entity.projectile.ThrowableProjectile
+import net.minecraft.world.item.Items
 import net.minecraft.world.level.Level
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.EntityHitResult
@@ -22,7 +24,7 @@ class IceSpike(type: EntityType<out IceSpike>, level: Level) : ThrowableProjecti
         if (!level().isClientSide && tickCount > MAX_AGE) discard()
         if (level().isClientSide && tickCount > 2) {
             repeat(minOf(20, tickCount)) {
-                level().addParticle(ParticleTypes.ITEM_SNOWBALL, x, y, z,
+                level().addParticle(SNOW, x, y, z,
                     random.nextGaussian() * 0.0025 * tickCount,
                     random.nextDouble() * 0.025 * minOf(25, tickCount),
                     random.nextGaussian() * 0.0025 * tickCount)
@@ -46,5 +48,6 @@ class IceSpike(type: EntityType<out IceSpike>, level: Level) : ThrowableProjecti
 
     private companion object {
         const val MAX_AGE = 200
+        val SNOW = ItemParticleOption(ParticleTypes.ITEM, Items.SNOWBALL)
     }
 }

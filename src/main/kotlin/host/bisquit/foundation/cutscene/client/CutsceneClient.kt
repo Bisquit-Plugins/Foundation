@@ -10,12 +10,13 @@ import host.bisquit.foundation.cutscene.Cutscene
 import host.bisquit.foundation.cutscene.CutsceneFinishedPayload
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.client.gui.render.TextureSetup
 import net.minecraft.client.gui.render.pip.PictureInPictureRenderer
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.renderer.ProjectionMatrixBuffer
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.renderer.RenderPassLayouts
 import net.minecraft.client.renderer.SubmitNodeCollector
 import net.minecraft.client.renderer.feature.FeatureRenderDispatcher
 import net.minecraft.client.renderer.state.gui.BlitRenderState
@@ -23,6 +24,7 @@ import net.minecraft.client.renderer.state.gui.GuiRenderState
 import net.minecraft.client.renderer.state.gui.pip.PictureInPictureRenderState
 import net.minecraft.client.resources.sounds.SimpleSoundInstance
 import net.minecraft.client.resources.sounds.SoundInstance
+import net.minecraft.core.Holder
 import net.minecraft.network.chat.Component
 import net.minecraft.sounds.SoundEvent
 import net.minecraft.util.Util
@@ -35,7 +37,7 @@ import org.joml.Vector4f
 
 internal object CutsceneClient {
     fun register(bus: IEventBus) {
-        bus.addListener { event: RegisterRenderPipelinesEvent -> StagePipelines.all.forEach(event::registerPipeline) }
+        bus.addListener { event: RegisterRenderPipelinesEvent -> StagePipelines.all.forEach { event.registerStaticPipeline(it, RenderPassLayouts.COLOR_DEPTH) } }
         bus.addListener { event: RegisterPictureInPictureRenderersEvent -> event.register(FilmFrame::class.java, ::FilmRenderer) }
     }
 
@@ -52,11 +54,11 @@ internal class CutsceneScreen(private val cutscene: Cutscene) : Screen(Component
         if (film != null) return
         film = Film.of(cutscene)
         minecraft.musicManager.stopPlaying()
-        sound = SimpleSoundInstance.forUI(SoundEvent.createVariableRangeEvent(cutscene.sound), 1f, 1f).also { minecraft.soundManager.play(it) }
+        sound = SimpleSoundInstance.forUI(Holder.direct(SoundEvent.createVariableRangeEvent(cutscene.sound)), 1f, 1f).also { minecraft.soundManager.play(it) }
         start = Util.getNanos()
     }
 
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
         val film = film ?: return
         val t = (Util.getNanos() - start) / 1e9f
         if (t >= film.seconds) {
@@ -72,7 +74,7 @@ internal class CutsceneScreen(private val cutscene: Cutscene) : Screen(Component
         }
     }
 
-    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {}
+    override fun extractBackground(graphics: GuiGraphicsExtractor) {}
 
     override fun isPauseScreen() = false
 
@@ -119,7 +121,7 @@ internal class FilmRenderer : PictureInPictureRenderer<FilmFrame>() {
         val depthTarget = depthView ?: return
         RenderSystem.getDevice().createCommandEncoder().clearColorAndDepthTextures(color ?: return, CLEAR, depthTexture, 0.0)
         state.film.draw(Stage(view, depthTexture, depthTarget, projection.getBuffer(Matrix4f()), width.toFloat() / height), state.t)
-        gui.addBlitToCurrentLayer(BlitRenderState(RenderPipelines.GUI_TEXTURED_PREMULTIPLIED_ALPHA,
+        gui.addBlitToCurrentLayer(BlitRenderState(GuiPipeline.TEXTURED_PREMULTIPLIED_ALPHA,
             TextureSetup.singleTexture(view, RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR)),
             state.pose(), state.x0(), state.y0(), state.x1(), state.y1(), 0f, 1f, 1f, 0f, -1, state.scissorArea(), null))
     }
@@ -131,9 +133,8 @@ internal class FilmRenderer : PictureInPictureRenderer<FilmFrame>() {
         val device = RenderSystem.getDevice()
         val usage = GpuTexture.USAGE_RENDER_ATTACHMENT or GpuTexture.USAGE_TEXTURE_BINDING or GpuTexture.USAGE_COPY_DST
         val newColor = device.createTexture("Cutscene", usage, GpuFormat.RGBA8_UNORM, width, height, 1, 1)
-        val depthFormat = Minecraft.getInstance().gameRenderer.mainRenderTarget().depthTexture?.format ?: GpuFormat.D32_FLOAT
         val newDepth = device.createTexture("Cutscene depth", GpuTexture.USAGE_RENDER_ATTACHMENT or GpuTexture.USAGE_COPY_DST,
-            depthFormat, width, height, 1, 1)
+            GpuFormat.D32_FLOAT, width, height, 1, 1)
         color = newColor
         depth = newDepth
         depthView = device.createTextureView(newDepth)

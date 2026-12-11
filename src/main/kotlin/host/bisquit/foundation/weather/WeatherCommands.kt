@@ -1,5 +1,6 @@
 package host.bisquit.foundation.weather
 
+import net.minecraft.commands.CommandPermissionLevels
 import net.minecraft.commands.Commands
 import net.minecraft.commands.Commands.literal
 import net.minecraft.network.chat.Component
@@ -15,7 +16,7 @@ object WeatherCommands {
 
     fun register(event: RegisterCommandsEvent) {
         kinds.forEach { (name, kind) ->
-            event.dispatcher.register(literal(name).requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes {
+            event.dispatcher.register(literal(name).requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS)).executes {
                 val level = it.source.level
                 val profile = weatherProfile(level)
                 if (profile != null && !profile.vanilla && profile.weather.any { description -> description.kind == kind }) {

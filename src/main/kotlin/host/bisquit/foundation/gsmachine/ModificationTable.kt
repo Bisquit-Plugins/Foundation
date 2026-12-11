@@ -2,6 +2,7 @@ package host.bisquit.foundation.gsmachine
 
 import com.mojang.serialization.Codec
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.content.oxygenCapacity
 import host.bisquit.foundation.machine.*
 import host.bisquit.foundation.rocket.RocketEngine
 import host.bisquit.foundation.rocket.RocketFeature
@@ -77,7 +78,7 @@ enum class SuitModule(val key: String, private val ingredient: String, private v
 
     fun material() = ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(ingredient)), count).also {
         if (this == NIGHTVISION) it.set(DataComponents.POTION_CONTENTS, PotionContents(Potions.LONG_NIGHT_VISION))
-        if (this == EPP) it.damageValue = it.maxDamage
+        if (this == EPP) it.damageValue = it.oxygenCapacity
     }
 
     fun accepts(stack: ItemStack): Boolean = stack.`is`(material().item) &&

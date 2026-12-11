@@ -2,24 +2,23 @@ package host.bisquit.foundation.mob.test
 
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.test.CoreGameTests
-import host.bisquit.foundation.mob.*
-import net.minecraft.core.BlockPos
 import host.bisquit.foundation.core.test.GameTest
+import host.bisquit.foundation.mob.*
+import kotlin.math.abs
+import net.minecraft.core.BlockPos
 import net.minecraft.gametest.framework.GameTestHelper
-
 import net.minecraft.tags.EntityTypeTags
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.effect.MobEffects
-import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.EntitySpawnReason
+import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.monster.Monster
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.material.Fluids
 import net.minecraft.world.level.storage.loot.LootTable
 import net.minecraft.world.phys.Vec3
-import net.neoforged.neoforge.common.NeoForgeMod
-import kotlin.math.abs
 
 object MobGameTests {
     @GameTest(timeoutTicks = 100)
@@ -142,7 +141,7 @@ object MobGameTests {
             val mob = helper.spawn(type, 0, 1, 0)
             helper.assertTrue(mob.isInvertedHealAndHarm, "$type must have undead healing behavior")
             helper.assertTrue(!mob.canBeAffected(MobEffectInstance(MobEffects.POISON, 100)), "$type must resist poison")
-            helper.assertTrue(!mob.canDrownInFluidType(NeoForgeMod.WATER_TYPE.value()), "$type must not drown")
+            helper.assertTrue(mob.canBreatheUnderFluid(Fluids.WATER), "$type must not drown")
             mob.discard()
         }
         listOf(MobEntities.EVOLVED_SPIDER.get(), MobEntities.SLUDGELING.get(), MobEntities.JUICER.get()).forEach { type ->
@@ -150,7 +149,7 @@ object MobGameTests {
         }
         listOf(MobEntities.SLUDGELING.get(), MobEntities.JUICER.get()).forEach { type ->
             val mob = helper.spawn(type, 0, 1, 0)
-            helper.assertTrue(!mob.canDrownInFluidType(NeoForgeMod.WATER_TYPE.value()), "$type must breathe underwater")
+            helper.assertTrue(mob.canBreatheUnderFluid(Fluids.WATER), "$type must breathe underwater")
             mob.discard()
         }
         helper.succeed()

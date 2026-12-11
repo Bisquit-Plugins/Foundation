@@ -25,8 +25,8 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.EntityBlock
-import net.minecraft.world.level.block.SoundType
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.material.MapColor
 import net.minecraft.world.level.storage.ValueInput
@@ -34,7 +34,7 @@ import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.BlockHitResult
 
 class CrashedProbeBlock : FacingBlock(Properties.of().mapColor(MapColor.METAL).strength(4.5f, 0.5f)
-    .sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()), EntityBlock {
+    .sound(BlockSoundSets.METAL).requiresCorrectToolForDrops().noOcclusion()), EntityBlock {
     override fun newBlockEntity(pos: BlockPos, state: BlockState) = CrashedProbeBlockEntity(pos, state)
     override fun useWithoutItem(state: BlockState, level: Level, pos: BlockPos, player: Player, hit: BlockHitResult): InteractionResult {
         if (!level.isClientSide) (level.getBlockEntity(pos) as? CrashedProbeBlockEntity)?.let(player::openMenu)
@@ -82,9 +82,8 @@ class CrashedProbeMenu(id: Int, inventory: Inventory, private val container: Con
     init {
         checkContainerSize(container, 6)
         container.startOpen(inventory.player)
-        for (i in 0..5) addSlot(Slot(container, i, 35 + i * 18, 18))
-        for (row in 0..2) for (column in 0..8) addSlot(Slot(inventory, column + row * 9 + 9, 8 + column * 18, 52 + row * 18))
-        for (i in 0..8) addSlot(Slot(inventory, i, 8 + i * 18, 110))
+        for (i in 0..5) addSlot(Slot(container, i, 35 + i * 18, 18, Slot.Section.CONTAINER))
+        addStandardInventorySlots(inventory, 8, 52)
     }
     override fun stillValid(player: Player) = player.isAlive &&
         (container !is CrashedProbeBlockEntity || container.level === player.level() && player.level().isLoaded(container.blockPos)) &&

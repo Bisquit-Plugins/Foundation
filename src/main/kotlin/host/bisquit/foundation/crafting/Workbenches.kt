@@ -1,5 +1,6 @@
 package host.bisquit.foundation.crafting
 
+import host.bisquit.foundation.core.menu.DataMenuProvider
 import host.bisquit.foundation.content.core.blocks.MultiblockPartBlock
 import host.bisquit.foundation.content.core.blocks.MultiblockType
 import host.bisquit.foundation.machine.MachineBlock
@@ -9,7 +10,6 @@ import host.bisquit.foundation.power.PowerMultiblock
 import host.bisquit.foundation.power.PowerPart
 import net.minecraft.core.BlockPos
 import net.minecraft.world.InteractionResult
-import net.minecraft.world.SimpleMenuProvider
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
@@ -34,10 +34,7 @@ object Workbenches : MachineFamily() {
 
     fun open(player: Player, pos: BlockPos, page: SchematicPage = UnlockedSchematics.of(player).available.first()): Boolean {
         if (!UnlockedSchematics.of(player).canOpen(page)) return false
-        if (!player.level().isClientSide) player.openMenu(
-            SimpleMenuProvider({ id, inventory, _ -> menuFor(id, inventory, pos, page) }, page.title),
-            { buffer -> buffer.writeBlockPos(pos); buffer.writeIdentifier(page.id) },
-        )
+        if (!player.level().isClientSide) player.openMenu(DataMenuProvider(page.title, { buffer -> buffer.writeBlockPos(pos).writeIdentifier(page.id) }) { id, inventory, _ -> menuFor(id, inventory, pos, page) })
         return true
     }
 

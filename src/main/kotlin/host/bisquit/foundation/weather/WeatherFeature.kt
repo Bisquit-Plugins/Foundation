@@ -114,7 +114,7 @@ object WeatherFeature : Feature {
         val dust = effectiveStorms(profile, WeatherState.of(level).snapshot)[WeatherKind.DUST_STORM]?.active == true
         if (dust) {
             if (!dustTick || entity.isInvertedHealAndHarm) return
-        } else if (!rainTick || !level.isRaining || level.celestialBody?.key?.identifier()?.path != "titan") return
+        } else if (!rainTick || !level.isRaining || level.celestialBody?.key()?.identifier()?.path != "titan") return
         val kind = if (dust) WeatherKind.DUST_STORM else WeatherKind.ACID_RAIN
         val multiplier = if (dust) WeatherConfig.stormDamageRate else WeatherConfig.toxicRainDamageRate
         applyWeatherEffects(entity, kind, true, time, weatherExposed(entity), true, multiplier.get().toFloat())
@@ -151,7 +151,7 @@ object WeatherFeature : Feature {
 private fun seen(profile: BodyWeather, storms: Map<WeatherKind, StormState>) =
     profile.weather.mapNotNull { description -> storms[description.kind]?.let { description.kind to (it.active to it.intensityGoal(description)) } }
 
-fun weatherProfile(level: Level) = level.celestialBody?.key?.identifier()?.let(WeatherTable.bodies::get)
+fun weatherProfile(level: Level) = level.celestialBody?.key()?.identifier()?.let(WeatherTable.bodies::get)
 
 private fun effectiveStorms(profile: BodyWeather, storms: Map<WeatherKind, StormState>) =
     if (profile.extraWeather && !WeatherConfig.extraWeather.get()) emptyMap() else storms

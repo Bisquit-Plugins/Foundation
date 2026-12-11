@@ -6,6 +6,7 @@ import host.bisquit.foundation.boss.BossFeature
 import host.bisquit.foundation.boss.GhastBoss
 import host.bisquit.foundation.boss.TntProjectile
 import host.bisquit.foundation.boss.WebShot
+import host.bisquit.foundation.core.client.ClientRegistration
 import net.minecraft.client.model.geom.ModelLayerLocation
 import net.minecraft.client.model.geom.builders.MeshTransformer
 import net.minecraft.client.model.monster.blaze.BlazeModel
@@ -32,7 +33,7 @@ object BossClient {
             // Vanilla bakes the ghast's 4.5x scale into its layer; the boss renderer applies its own size.
             event.registerLayerDefinition(GHAST) { GhastModel.createBodyLayer().apply(MeshTransformer.scaling(1 / 4.5f)) }
         }
-        bus.addListener { event: EntityRenderersEvent.RegisterRenderers ->
+        ClientRegistration.renderers(bus) { event ->
             event.registerEntityRenderer(BossFeature.SKELETON.get(), ::SkeletonBossRenderer)
             event.registerEntityRenderer(BossFeature.CREEPER.get(), ::CreeperBossRenderer)
             event.registerEntityRenderer(BossFeature.QUEEN.get(), ::SpiderQueenRenderer)

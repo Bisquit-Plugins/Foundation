@@ -1,6 +1,7 @@
 package host.bisquit.foundation.oxygen
 
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.content.oxygen
 import host.bisquit.foundation.energy.EnergyBuffer
 import host.bisquit.foundation.energy.energyHandler
 import host.bisquit.foundation.energy.gj
@@ -18,7 +19,7 @@ import host.bisquit.foundation.player.GearSlot
 import host.bisquit.foundation.space.Atmosphere
 import host.bisquit.foundation.survival.Protection
 import net.minecraft.core.BlockPos
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderGetter
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.tags.BlockTags
@@ -55,7 +56,7 @@ object OxygenMachines : MachineFamily() {
 
 /** Oxygen is measured in mB, with the same units used by tank-item durability. */
 abstract class OxygenMachine(type: BlockEntityType<*>, pos: BlockPos, state: BlockState, capacity: Int) : MachineBlockEntity(type, pos, state) {
-    final override val fluidTank = tank(capacity) { it.fluid.isSame(SpaceFluids.OXYGEN.source.get()) }
+    final override val fluidTank = tank(capacity) { it.fluid == SpaceFluids.OXYGEN.source.get() }
     override val fluidInputs = setOf(Face.RIGHT)
     val oxygen get() = fluidTank.fluidAmount
 
@@ -133,7 +134,7 @@ class OxygenCollector(pos: BlockPos, state: BlockState) : OxygenMachine(OxygenMa
 
     fun oxygenStatus() = status(gui("status.active"), if (collected == 0f) gui("oxygen.missing_leaves") else null)
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = super.getUpdateTag(registries).apply { putBoolean("areaVisible", areaVisible) }
+    override fun getUpdateTag(registries: HolderGetter.Provider) = super.getUpdateTag(registries).apply { putBoolean("areaVisible", areaVisible) }
 
     companion object { const val REACH = 5 }
 }
@@ -178,14 +179,14 @@ class OxygenProcessor(pos: BlockPos, state: BlockState, val decompress: Boolean)
 
     private fun tankSlot() = MachineSlot(
         mayPlace = { isTank(it) || decompress && it.`is`(Protection.INFINITE_OXYGEN) },
-        insert = { if (decompress) isTank(it) && it.damageValue < it.maxDamage else isTank(it) && it.damageValue > 1 },
+        insert = { if (decompress) isTank(it) && it.oxygen > 0 else isTank(it) && it.damageValue > 1 },
         extract = true, limit = 1,
-        canExtract = { isTank(it) && if (decompress) it.damageValue == it.maxDamage else it.damageValue == 0 },
+        canExtract = { isTank(it) && if (decompress) it.oxygen == 0 else it.damageValue == 0 },
     )
 
     private fun canTransfer(): Boolean {
         val stack = inventory[0]
-        return if (decompress) fluidTank.space > 0 && (isTank(stack) && stack.damageValue < stack.maxDamage || stack.`is`(Protection.INFINITE_OXYGEN))
+        return if (decompress) fluidTank.space > 0 && (isTank(stack) && stack.oxygen > 0 || stack.`is`(Protection.INFINITE_OXYGEN))
         else oxygen > 0 && isTank(stack) && stack.damageValue > 0
     }
 

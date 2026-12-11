@@ -11,6 +11,7 @@ import host.bisquit.foundation.world.station.StationPlatform
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import host.bisquit.foundation.core.test.GameTest
+import net.minecraft.commands.ParseContext
 import net.minecraft.gametest.framework.GameTestHelper
 import com.mojang.authlib.GameProfile
 import net.minecraft.nbt.NbtOps
@@ -151,7 +152,10 @@ object StationGameTests {
     fun buildCommandIsRefusedOutsideCreative(helper: GameTestHelper) {
         val player = AdminGameTests.mockPlayer(helper)
         val book = ServerStations.book(helper.level.server)
-        fun run(command: String) = player.level().server.commands.dispatcher.execute(command, player.createCommandSourceStack().withSuppressedOutput())
+        fun run(command: String): Int {
+            val source = player.createCommandSourceStack().withSuppressedOutput()
+            return player.level().server.commands.parseBox().parse(command, ParseContext.of(source)).unpack().executeAll(source) { _, _, _ -> }
+        }
         give(player, "tin_ingot" to 32, "aluminum_ingot" to 16, "minecraft:iron_ingot" to 24, "advanced_wafer" to 1)
         helper.assertTrue(run("ssbuild overworld") == 0 && book.ownedBy(player.uuid).isEmpty(), "Built a station outside creative")
         helper.assertTrue(count(player, "tin_ingot") == 32, "A refused command took materials")

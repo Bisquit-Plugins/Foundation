@@ -1,14 +1,16 @@
 package host.bisquit.foundation.miner.client
 
+import com.mojang.blaze3d.pipeline.RenderPipeline
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.renderpearl.api.pipeline.BlendFunction
 import com.mojang.renderpearl.api.pipeline.ColorTargetState
 import com.mojang.renderpearl.api.pipeline.CompareOp
 import com.mojang.renderpearl.api.pipeline.DepthStencilState
-import com.mojang.renderpearl.api.pipeline.RenderPipeline
 import host.bisquit.foundation.Foundation
 import net.minecraft.client.Minecraft
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.renderer.oit.OitStage
+import net.minecraft.client.renderer.pipeline.RenderPipelines
+import net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant
 import net.minecraft.client.renderer.SubmitNodeCollector
 import net.minecraft.client.renderer.rendertype.RenderSetup
 import net.minecraft.client.renderer.rendertype.RenderType
@@ -26,19 +28,18 @@ internal object MinerModels {
     private class Part(val quads: List<Vertex>, val type: RenderType)
 
     /** The miner's glow, scan fans and lasers: unlit and added onto what lies behind, seen from both sides. */
-    val EFFECT_PIPELINE: RenderPipeline = RenderPipeline.builder(RenderPipelines.ENTITY_NO_LIGHTMAP_SNIPPET, RenderPipelines.EYES_SNIPPET)
-        .withLocation(Foundation.id("pipeline/astro_miner_effect"))
-        .withColorTargetState(ColorTargetState(BlendFunction.LIGHTNING))
-        .withDepthStencilState(DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
-        .withCull(false)
-        .build()
+    val EFFECT = EntityRenderPipelineVariant("foundation_astro_miner_effect", ColorTargetState(BlendFunction.LIGHTNING),
+        DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false), EntityRenderPipelineVariant.Lighting.NONE,
+        true, false, false, false, false, true, false, false, true)
+
+    fun effectPipeline(stage: OitStage?): RenderPipeline = RenderPipelines.entity(RenderPipelines.EntityParameters(EFFECT, stage))
 
     private val parts = mutableMapOf<String, Map<String, Part>>()
     private val effects = mutableMapOf<Identifier, RenderType>()
     fun clear() { parts.clear() }
 
     fun effect(texture: Identifier): RenderType = effects.getOrPut(texture) {
-        RenderType.create("astro_miner_effect", RenderSetup.builder(EFFECT_PIPELINE).withTexture("Sampler0", texture).sortOnUpload().createRenderSetup())
+        RenderType.create("astro_miner_effect", RenderSetup.builder(::effectPipeline).withTexture("Sampler0", texture).sortOnUpload().createRenderSetup())
     }
 
     fun draw(model: String, group: String, pose: PoseStack, collector: SubmitNodeCollector, light: Int, brightness: Float = 1f, alpha: Float = 1f) {

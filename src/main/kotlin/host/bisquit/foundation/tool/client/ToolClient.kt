@@ -19,8 +19,8 @@ import host.bisquit.foundation.tool.soundVolume
 import net.minecraft.client.KeyMapping
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.screens.TitleScreen
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.resources.sounds.SoundInstance
 import net.minecraft.client.resources.sounds.TickableSoundInstance
 import net.minecraft.core.BlockPos
@@ -38,7 +38,7 @@ import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent
 import net.neoforged.neoforge.client.event.ClientTickEvent
 import net.neoforged.neoforge.client.event.RecipesReceivedEvent
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent
 import net.neoforged.neoforge.client.event.ScreenEvent
 import net.neoforged.neoforge.client.event.SelectMusicEvent
@@ -72,8 +72,8 @@ internal object ToolClient {
     private val indicator = Foundation.id("textures/gui/indicator.png")
 
     fun register(modBus: IEventBus) {
-        modBus.addListener { event: RegisterGuiLayersEvent -> event.registerAboveAll(Foundation.id("handheld_tools")) { graphics,
-            delta -> renderHud(graphics, delta.getGameTimeDeltaPartialTick(false)) } }
+        modBus.addListener { event: RegisterHudLayersEvent -> event.registerAboveAll(Foundation.id("handheld_tools")) { graphics ->
+            renderHud(graphics, graphics.deltaTracker().getGameTimeDeltaPartialTick(false)) } }
         modBus.addListener(::sensorLayers)
         modBus.addListener { event: RegisterKeyMappingsEvent -> event.register(sensorKey) }
         modBus.addListener(::finderRenderer)
@@ -186,7 +186,7 @@ internal object ToolClient {
         val height = graphics.guiHeight()
         if (player.getItemBySlot(EquipmentSlot.HEAD).item is SensorGlassesItem) {
             val swell = sin((player.tickCount + partialTick) * 3f / 80f) * 0.1f + 0.1f
-            graphics.blit(RenderPipelines.GUI_TEXTURED, hud, (width / 2 - height - swell * 80).toInt(), (-swell * 40).toInt(), 0f, 0f,
+            graphics.blit(GuiPipeline.TEXTURED, hud, (width / 2 - height - swell * 80).toInt(), (-swell * 40).toInt(), 0f, 0f,
                 (height * 2 + swell * 160).toInt(), (height + swell * 80).toInt(), 256, 256, 256, 256)
             if (ores.isNotEmpty()) {
                 val mode = Component.translatable(if (advancedSensor) "gui.foundation.sensor.advanced_on" else "gui.foundation.sensor.advanced_off")
@@ -202,7 +202,7 @@ internal object ToolClient {
                 val x = width / 2 + sin(bearing) * radius
                 val y = height / 2 - cos(bearing) * radius
                 val color = ARGB.colorFromFloat(((distance - 1) * 0.1).coerceIn(0.2, 1.0).toFloat(), 0f, 1f, 198f / 255f)
-                graphics.blit(RenderPipelines.GUI_TEXTURED, indicator, x.toInt() - 4, y.toInt() - 4, 0f, 0f, 8, 8, 8, 8, color)
+                graphics.blit(GuiPipeline.TEXTURED, indicator, x.toInt() - 4, y.toInt() - 4, 0f, 0f, 8, 8, 8, 8, color)
             }
         }
     }

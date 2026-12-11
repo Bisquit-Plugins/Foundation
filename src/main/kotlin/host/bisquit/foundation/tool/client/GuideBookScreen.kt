@@ -10,10 +10,10 @@ import host.bisquit.foundation.tool.GuidePage
 import host.bisquit.foundation.tool.guidePages
 import host.bisquit.foundation.tool.toolText
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.input.MouseButtonEvent
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.resources.language.I18n
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.locale.Language
@@ -111,16 +111,18 @@ internal class GuideBookScreen : Screen(Component.translatable("item.foundation.
         }
     }
 
-    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {}
+    override fun extractBackground(graphics: GuiGraphicsExtractor) {}
 
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+        val mouseX = graphics.mouseX()
+        val mouseY = graphics.mouseY()
         graphics.pose().pushMatrix()
         graphics.pose().translate(left, top)
         graphics.pose().scale(scale, scale)
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TABLET, 0, 0, 0f, 0f, 450, 250, 400, 256, 512, 256)
+        graphics.blit(GuiPipeline.TEXTURED, TABLET, 0, 0, 0f, 0f, 450, 250, 400, 256, 512, 256)
         val mx = ((mouseX - left) / scale).toInt()
         val my = ((mouseY - top) / scale).toInt()
-        super.extractRenderState(graphics, mx, my, a)
+        super.extractRenderState(graphics)
         val page = selected
         if (page != null) {
             if (page.system != null) {
@@ -164,13 +166,13 @@ internal class GuideBookScreen : Screen(Component.translatable("item.foundation.
         graphics.centeredText(font, view.title, 250, 22, -1)
         when (page.picture) {
             null -> {}
-            "about_addon" -> graphics.blit(RenderPipelines.GUI_TEXTURED, MENU, 100, 44, 250f, 5f, 180, 50, 180, 50, 512, 512)
+            "about_addon" -> graphics.blit(GuiPipeline.TEXTURED, MENU, 100, 44, 250f, 5f, 180, 50, 180, 50, 512, 512)
             else -> {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, STAR_BACKGROUND, 40, 50, 0f, 0f, 70, 90, 256, 256, 256, 256)
+                graphics.blit(GuiPipeline.TEXTURED, STAR_BACKGROUND, 40, 50, 0f, 0f, 70, 90, 256, 256, 256, 256)
                 when (page.picture) {
-                    "solar_radiation" -> graphics.blit(RenderPipelines.GUI_TEXTURED, GUI, 65, 60, 65f, 0f, 16, 61, 16, 56, 256, 256)
-                    "atmosphere_pressure" -> graphics.blit(RenderPipelines.GUI_TEXTURED, GUI, 45, 70, 0f, 0f, 60, 16, 64, 16, 256, 256)
-                    "temp_on_planet" -> graphics.blit(RenderPipelines.GUI_TEXTURED, GUI, 45, 65, 0f, 16f, 60, 28, 64, 28, 256, 256)
+                    "solar_radiation" -> graphics.blit(GuiPipeline.TEXTURED, GUI, 65, 60, 65f, 0f, 16, 61, 16, 56, 256, 256)
+                    "atmosphere_pressure" -> graphics.blit(GuiPipeline.TEXTURED, GUI, 45, 70, 0f, 0f, 60, 16, 64, 16, 256, 256)
+                    "temp_on_planet" -> graphics.blit(GuiPipeline.TEXTURED, GUI, 45, 65, 0f, 16f, 60, 28, 64, 28, 256, 256)
                 }
             }
         }
@@ -184,7 +186,7 @@ internal class GuideBookScreen : Screen(Component.translatable("item.foundation.
         recipe.inputs.forEachIndexed { index, stack ->
             val x = 285 + index % recipe.width * 25
             val y = 80 + index / recipe.width * 25
-            graphics.blit(RenderPipelines.GUI_TEXTURED, TABLET, x - 2, y - 2, 452f, 94f, 20, 20, 20, 20, 576, 250)
+            graphics.blit(GuiPipeline.TEXTURED, TABLET, x - 2, y - 2, 452f, 94f, 20, 20, 20, 20, 576, 250)
             graphics.item(stack, x, y)
             if (!stack.isEmpty && mouseX in x..x + 16 && mouseY in y..y + 16) graphics.setTooltipForNextFrame(font, stack, screenX, screenY)
         }
@@ -206,7 +208,7 @@ internal class GuideBookScreen : Screen(Component.translatable("item.foundation.
 
     private fun renderBody(graphics: GuiGraphicsExtractor, page: GuidePage) {
         val view = bodyView(page) ?: return
-        view.icon?.let { graphics.blit(RenderPipelines.GUI_TEXTURED, it, 250, 50, 0f, 0f, 70, 70, 16, 16, 16, 16) }
+        view.icon?.let { graphics.blit(GuiPipeline.TEXTURED, it, 250, 50, 0f, 0f, 70, 70, 16, 16, 16, 16) }
         graphics.centeredText(font, view.title, 290, 126, -1)
         graphics.textWithWordWrap(font, view.description, 215, 145, 180, -1, false)
         view.resources.forEachIndexed { index, stack -> graphics.item(stack, 215 + index % 9 * 20, 190 + index / 9 * 20) }

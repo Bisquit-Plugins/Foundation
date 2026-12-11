@@ -3,7 +3,7 @@ package host.bisquit.foundation.utility
 import host.bisquit.foundation.machine.MachineBlock
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderGetter
 import net.minecraft.core.NonNullList
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.NbtOps
@@ -62,7 +62,7 @@ class MagneticCraftingBlock(properties: Properties) : UtilityBlock(properties, U
     }
     override fun rotate(state: BlockState, rotation: Rotation) = state.setValue(FACING, rotation.rotate(state.getValue(FACING)))
     override fun useWithoutItem(state: BlockState, level: Level, pos: BlockPos, player: Player, hit: BlockHitResult): InteractionResult {
-        if (!level.isClientSide) (level.getBlockEntity(pos) as? MagneticCraftingBlockEntity)?.let { player.openMenu(it, pos) }
+        if (!level.isClientSide) (level.getBlockEntity(pos) as? MagneticCraftingBlockEntity)?.let(player::openMenu)
         return InteractionResult.SUCCESS
     }
     override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand,
@@ -254,6 +254,7 @@ class MagneticCraftingBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlo
     fun unwatch(menu: MagneticCraftingMenu) { viewers.remove(menu) }
     override fun getDisplayName() = blockState.block.name
     override fun createMenu(id: Int, inventory: Inventory, player: Player) = MagneticCraftingMenu(id, inventory, this)
+    override fun writeClientSideData(menu: AbstractContainerMenu, buffer: RegistryFriendlyByteBuf) { buffer.writeBlockPos(blockPos) }
     override fun broken() {
         val level = level ?: return
         for (i in 0 until 9) Containers.dropItemStack(level, worldPosition.x.toDouble(), worldPosition.y.toDouble(), worldPosition.z.toDouble(),
@@ -272,7 +273,7 @@ class MagneticCraftingBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlo
         if (level is ServerLevel) rememberChanged()
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
+    override fun getUpdateTag(registries: HolderGetter.Provider) = CompoundTag().apply {
         store("Memory", ItemStack.OPTIONAL_CODEC, registries.createSerializationContext(NbtOps.INSTANCE), shownMemory)
         putBoolean("Remembers", remembers)
     }
@@ -302,13 +303,12 @@ class MagneticCraftingMenu(id: Int, val inventory: Inventory,
     val table: MagneticCraftingBlockEntity) : AbstractContainerMenu(UtilityRegistries.CRAFTING_MENU.get(), id) {
     private val result = ResultContainer()
     init {
-        addSlot(object : Slot(result, 0, 124, 33) {
+        addSlot(object : Slot(result, 0, 124, 33, Slot.Section.RESULT) {
             override fun mayPlace(stack: ItemStack) = false
             override fun onTake(player: Player, stack: ItemStack) { if (!player.level().isClientSide) table.consume(player) }
         })
-        for (y in 0 until 3) for (x in 0 until 3) addSlot(Slot(table.grid, x + y * 3, 30 + x * 18, 17 + y * 18))
-        for (y in 0 until 3) for (x in 0 until 9) addSlot(Slot(inventory, 9 + x + y * 9, 8 + x * 18, 84 + y * 18))
-        for (x in 0 until 9) addSlot(Slot(inventory, x, 8 + x * 18, 142))
+        for (y in 0 until 3) for (x in 0 until 3) addSlot(Slot(table.grid, x + y * 3, 30 + x * 18, 17 + y * 18, Slot.Section.INPUT))
+        addStandardInventorySlots(inventory, 8, 84)
         table.watch(this)
         updateResult()
     }

@@ -1,10 +1,9 @@
 package host.bisquit.foundation.beam.client
 
 import host.bisquit.foundation.beam.BeamMachines
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.utility.client.StandaloneModels
 import net.neoforged.bus.api.IEventBus
-import net.neoforged.neoforge.client.event.EntityRenderersEvent
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
 
 internal object BeamClient {
     val models = StandaloneModels("block/beam/", listOf("reflector_base", "reflector_axle", "reflector_head", "reflector_ring", "receiver_main",
@@ -12,11 +11,11 @@ internal object BeamClient {
         "orb_inner", "orb_outer"))
 
     fun register(bus: IEventBus) {
-        bus.addListener { event: RegisterMenuScreensEvent ->
+        ClientRegistration.screens(bus) { event ->
             event.register(BeamMachines.TELEPAD_MENU.get(), ::TelepadScreen)
             event.register(BeamMachines.TURRET_MENU.get(), ::TurretScreen)
         }
-        bus.addListener { event: EntityRenderersEvent.RegisterRenderers ->
+        ClientRegistration.renderers(bus) { event ->
             event.registerBlockEntityRenderer(BeamMachines.REFLECTOR.get()) { BeamNodeRenderer() }
             event.registerBlockEntityRenderer(BeamMachines.RECEIVER.get()) { BeamNodeRenderer() }
             event.registerBlockEntityRenderer(BeamMachines.TELEPAD.get()) { TelepadRenderer() }

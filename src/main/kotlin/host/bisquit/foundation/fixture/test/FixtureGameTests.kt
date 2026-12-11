@@ -273,16 +273,16 @@ object FixtureGameTests {
         helper.setBlock(lava, grating)
         for ((pos, fluid) in listOf(water to Fluids.WATER, lava to Fluids.LAVA)) {
             val absolute = helper.absolutePos(pos)
-            helper.assertTrue(grating.placeLiquid(helper.level, absolute, helper.getBlockState(pos), fluid.getSource(false)), "Grating must accept $fluid")
-            helper.assertTrue(helper.getBlockState(pos).`is`(grating) && helper.getBlockState(pos).fluidState.type.isSame(fluid),
+            helper.assertTrue(grating.placeLiquid(helper.level, absolute, helper.getBlockState(pos), fluid.getSource()), "Grating must accept $fluid")
+            helper.assertTrue(helper.getBlockState(pos).`is`(grating) && helper.getBlockState(pos).fluidState.type == fluid,
                 "The mesh and contained fluid must coexist")
         }
         val item = helper.spawnItem(Items.IRON_INGOT, Vec3.atCenterOf(water.above()))
         helper.assertTrue(!helper.getBlockState(water).getCollisionShape(helper.level, helper.absolutePos(water), CollisionContext.of(item)).isEmpty,
             "Dropped items must collide with the grating's top surface")
         helper.succeedWhen {
-            helper.assertTrue(helper.level.getFluidState(helper.absolutePos(water.below())).type.isSame(Fluids.WATER), "Water must flow down through the mesh")
-            helper.assertTrue(helper.level.getFluidState(helper.absolutePos(lava.below())).type.isSame(Fluids.LAVA), "Lava must flow down through the mesh")
+            helper.assertTrue(helper.level.getFluidState(helper.absolutePos(water.below())).type == Fluids.WATER, "Water must flow down through the mesh")
+            helper.assertTrue(helper.level.getFluidState(helper.absolutePos(lava.below())).type == Fluids.LAVA, "Lava must flow down through the mesh")
         }
     }
 
@@ -293,7 +293,7 @@ object FixtureGameTests {
         val absolute = helper.absolutePos(pos)
         val grating = block("grating") as GratingBlock
         helper.setBlock(pos, grating)
-        grating.placeLiquid(helper.level, absolute, helper.getBlockState(pos), Fluids.WATER.getSource(false))
+        grating.placeLiquid(helper.level, absolute, helper.getBlockState(pos), Fluids.WATER.getSource())
         fun ticking() = helper.level.blockTicks.hasScheduledTick(absolute, grating)
         helper.startSequence().thenWaitUntil { helper.assertFalse(ticking(), "A settled water grating must stop scheduling ticks") }
             .thenExecute {
@@ -310,12 +310,12 @@ object FixtureGameTests {
         val grating = block("grating") as GratingBlock
         val oil = SpaceFluids.OIL.source.get()
         helper.setBlock(pos, grating)
-        helper.setBlock(pos.above(), oil.getSource(false).createLegacyBlock())
+        helper.setBlock(pos.above(), oil.getSource().createLegacyBlock())
         helper.startSequence().thenWaitUntil {
             val held = helper.getBlockState(pos)
-            helper.assertTrue(held.`is`(grating) && oil.isSame(held.fluidState.type), "Incoming oil must become a contained fluid without removing the mesh")
+            helper.assertTrue(held.`is`(grating) && oil == held.fluidState.type, "Incoming oil must become a contained fluid without removing the mesh")
             helper.assertTrue(!held.fluidState.isSource, "Flowing oil must retain its flowing level inside the mesh")
-            helper.assertTrue(oil.isSame(helper.level.getFluidState(helper.absolutePos(pos.below())).type), "Oil must flow on below the grating")
+            helper.assertTrue(oil == helper.level.getFluidState(helper.absolutePos(pos.below())).type, "Oil must flow on below the grating")
         }.thenExecute { helper.setBlock(pos.above(), Blocks.AIR) }.thenWaitUntil {
             val held = helper.getBlockState(pos)
             helper.assertTrue(held.`is`(grating) && held.fluidState.isEmpty, "Unfed oil must drain away while leaving the mesh")
@@ -330,24 +330,24 @@ object FixtureGameTests {
         val grating = block("grating") as GratingBlock
         for (entry in SpaceFluids.all.filter { !it.gaseous && it.block != null }) {
             helper.setBlock(pos, grating)
-            val fluid = entry.source.get().getSource(false)
+            val fluid = entry.source.get().getSource()
             helper.assertTrue(grating.placeLiquid(helper.level, absolute, helper.getBlockState(pos), fluid), "Grating must accept ${entry.id}")
             helper.assertTrue(helper.getBlockState(pos).fluidState == fluid, "Grating must preserve ${entry.id}'s source")
             val bucket = grating.pickupBlock(null, helper.level, absolute, helper.getBlockState(pos))
-            helper.assertTrue(bucket.item == entry.source.get().bucket, "Pickup must return ${entry.id}'s own bucket")
+            helper.assertTrue(bucket.`is`(entry.source.get().bucket), "Pickup must return ${entry.id}'s own bucket")
         }
         for (entry in SpaceFluids.all.filter { it.gaseous }) {
-            helper.assertFalse(grating.canPlaceLiquid(null, helper.level, absolute, helper.getBlockState(pos), entry.source.get()),
+            helper.assertFalse(grating.canPlaceLiquid(null, helper.level, absolute, helper.getBlockState(pos), entry.source.get().getSource()),
                 "Gratings must reject ${entry.id}")
         }
         val previous = AdminConfig.allowLiquidGratings.get()
         try {
             AdminConfig.allowLiquidGratings.set(false)
             for (liquid in GratingLiquid.entries.filter { it != GratingLiquid.EMPTY }) {
-                helper.assertFalse(grating.placeLiquid(helper.level, absolute, helper.getBlockState(pos), liquid.fluid.getSource(false)),
+                helper.assertFalse(grating.placeLiquid(helper.level, absolute, helper.getBlockState(pos), liquid.fluid.getSource()),
                     "Disabled liquid gratings must reject $liquid")
             }
-            helper.setBlock(pos.above(), SpaceFluids.OIL.source.get().getSource(false).createLegacyBlock())
+            helper.setBlock(pos.above(), SpaceFluids.OIL.source.get().getSource().createLegacyBlock())
             helper.getBlockState(pos).tick(helper.level, absolute, helper.level.random)
             helper.assertTrue(helper.getBlockState(pos).fluidState.isEmpty, "Disabled liquid gratings must not pull in neighboring oil")
         } finally {

@@ -14,7 +14,7 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.LevelReader
 import net.minecraft.world.level.ScheduledTickAccess
 import net.minecraft.world.level.block.ChestBlock
-import net.minecraft.world.level.block.SoundType
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.properties.ChestType
@@ -23,7 +23,7 @@ import net.minecraft.world.phys.BlockHitResult
 
 class DungeonChestBlock(val tier: DungeonTier) : ChestBlock(
     { DungeonFeature.CHEST.get() }, SoundEvents.CHEST_OPEN, SoundEvents.CHEST_CLOSE,
-    Properties.of().mapColor(MapColor.STONE).strength(100000f, 100000f).sound(SoundType.STONE).noOcclusion(),
+    Properties.of().mapColor(MapColor.STONE).strength(100000f, 100000f).sound(BlockSoundSets.STONE).noOcclusion(),
 ) {
     override fun newBlockEntity(pos: BlockPos, state: BlockState) = DungeonChestBlockEntity(pos, state)
 

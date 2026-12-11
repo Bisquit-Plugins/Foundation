@@ -5,7 +5,6 @@ import host.bisquit.foundation.sky.SideSun
 import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.client.renderer.block.BlockAndTintGetter
 import net.minecraft.client.resources.model.geometry.BakedQuad
-import net.minecraft.util.ARGB
 import net.minecraft.util.LightCoordsUtil
 import net.minecraft.world.level.CardinalLighting
 
@@ -22,7 +21,7 @@ object SideSunShading {
 
     /**
      * Block light brings back the ordinary face shading the sun took away, so a torch lights the faces around it
-     * whichever way they turn. [quad]'s vertex colors already hold ambient occlusion times the sun's shade.
+     * whichever way they turn. [quad]'s vertex brightness already holds ambient occlusion times the sun's shade.
      */
     @JvmStatic
     fun withBlockLight(level: BlockAndTintGetter, quad: BakedQuad, instance: QuadInstance) {
@@ -33,7 +32,7 @@ object SideSunShading {
         if (lamp <= sun) return
         for (vertex in 0..3) {
             val scale = (sun + (lamp - sun) * LightCoordsUtil.block(instance.getLightCoords(vertex)) / 15f) / sun
-            instance.setColor(vertex, ARGB.scaleRGB(instance.getColor(vertex), scale))
+            instance.setBrightness(vertex, (instance.getBrightness(vertex) * scale).toInt().coerceIn(0, 255).toShort())
         }
     }
 }

@@ -31,8 +31,10 @@ import net.minecraft.world.level.block.BonemealableBlock
 import net.minecraft.world.level.block.BonemealSource
 import net.minecraft.world.level.block.DoublePlantBlock
 import net.minecraft.world.level.block.SimpleWaterloggedBlock
-import net.minecraft.world.level.block.SoundType
+import net.minecraft.resources.ResourceKey
+import net.minecraft.world.level.block.sounds.BlockSoundSet
 import net.minecraft.world.level.block.VegetationBlock
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
@@ -49,17 +51,17 @@ import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraft.world.phys.shapes.VoxelShape
 import java.util.function.Supplier
 
-internal fun groundProperties(hardness: Float, sound: SoundType = SoundType.GRAVEL): Properties =
+internal fun groundProperties(hardness: Float, sound: ResourceKey<BlockSoundSet> = BlockSoundSets.GRAVEL): Properties =
     Properties.of().mapColor(MapColor.DIRT).strength(hardness, 0f).sound(sound).requiresCorrectToolForDrops()
 
 /** Stone-like blocks with zero resistance unless specified. */
 internal fun rockProperties(hardness: Float, resistance: Float = 0f): Properties =
-    Properties.of().mapColor(MapColor.STONE).strength(hardness, resistance).sound(SoundType.STONE).requiresCorrectToolForDrops()
+    Properties.of().mapColor(MapColor.STONE).strength(hardness, resistance).sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()
 
-internal fun logProperties(): Properties = Properties.of().mapColor(MapColor.WOOD).strength(2f).sound(SoundType.WOOD).instrument(NoteBlockInstrument.BASS)
+internal fun logProperties(): Properties = Properties.of().mapColor(MapColor.WOOD).strength(2f).sound(BlockSoundSets.WOOD).instrument(NoteBlockInstrument.BASS)
 
 internal fun plantProperties(): Properties =
-    Properties.of().mapColor(MapColor.DIRT).noCollision().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.POPPED)
+    Properties.of().mapColor(MapColor.DIRT).noCollision().instabreak().sound(BlockSoundSets.GRASS).pushReaction(PushReaction.POPPED)
 
 internal fun <T : Block> BlockEntry<T>.log(level: ToolLevel) = axe(level).tag(BlockTags.LOGS).itemTag(ItemTags.LOGS)
 
@@ -94,7 +96,7 @@ class WaterPlantBlock(soil: Soil, properties: Properties) : ExoPlantBlock(soil, 
         defaultBlockState().setValue(WATERLOGGED, context.level.getFluidState(context.clickedPos).type == Fluids.WATER)
 
     override fun getFluidState(state: BlockState): FluidState =
-        if (state.getValue(WATERLOGGED)) Fluids.WATER.getSource(false) else super.getFluidState(state)
+        if (state.getValue(WATERLOGGED)) Fluids.WATER.getSource() else super.getFluidState(state)
 
     override fun updateShape(state: BlockState, level: LevelReader, ticks: ScheduledTickAccess, pos: BlockPos, direction: Direction,
         neighborPos: BlockPos, neighbor: BlockState, random: RandomSource): BlockState {

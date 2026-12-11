@@ -3,10 +3,10 @@ package host.bisquit.foundation.player.client
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.player.GearMenu
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.client.gui.screens.inventory.EffectsInInventory
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.player.Inventory
@@ -27,9 +27,9 @@ internal class GearScreen(menu: GearMenu, private val inventory: Inventory, titl
     }
 
     /** The background, and the player turned [rotation] degrees standing on the preview's floor 60 pixels down. */
-    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-        super.extractBackground(graphics, mouseX, mouseY, a)
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, leftPos, topPos, 0f, 0f, imageWidth, imageHeight, 256, 256)
+    override fun extractBackground(graphics: GuiGraphicsExtractor) {
+        super.extractBackground(graphics)
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos, topPos, 0f, 0f, imageWidth, imageHeight, 256, 256)
         val player = inventory.player
         val state = minecraft.entityRenderDispatcher.getRenderer(player).createRenderState(player, 1f)
         state.shadowPieces.clear()
@@ -48,11 +48,11 @@ internal class GearScreen(menu: GearMenu, private val inventory: Inventory, titl
             leftPos + 8, floor - height, leftPos + 58, floor)
     }
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, xm: Int, ym: Int) {}
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {}
 
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-        effects.extractRenderState(graphics, mouseX, mouseY)
-        super.extractRenderState(graphics, mouseX, mouseY, a)
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+        effects.extractRenderState(graphics)
+        super.extractRenderState(graphics)
     }
 
     override fun showsActiveEffects() = effects.canSeeEffects()

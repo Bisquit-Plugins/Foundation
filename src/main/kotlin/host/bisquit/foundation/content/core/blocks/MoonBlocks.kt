@@ -6,9 +6,9 @@ import host.bisquit.foundation.core.registry.ToolLevel
 import net.minecraft.util.valueproviders.UniformInt
 import net.minecraft.world.level.block.DropExperienceBlock
 import net.minecraft.world.level.block.SlabBlock
-import net.minecraft.world.level.block.SoundType
 import net.minecraft.world.level.block.StairBlock
 import net.minecraft.world.level.block.WallBlock
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.material.MapColor
 import net.minecraft.world.level.material.PushReaction
@@ -37,6 +37,6 @@ object MoonBlocks : GalacticraftBlocks("moon_blocks") {
     val MOON_DUNGEON_BRICK_WALL = spaceBlock("moon_dungeon_brick_wall") { WallBlock(rock(1.5f, 1.5f)) }.pickaxe(ToolLevel.DIAMOND).wall()
 
     val CHEESE_BLOCK = spaceBlock("cheese_block") {
-        CheeseBlock(Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.5f).sound(SoundType.WOOL).pushReaction(PushReaction.POPPED))
+        CheeseBlock(Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.5f).sound(BlockSoundSets.WOOL).pushReaction(PushReaction.POPPED))
     }.dropsNothing()
 }

@@ -1,5 +1,6 @@
 package host.bisquit.foundation.compat.jei
 
+import host.bisquit.foundation.content.oxygenCapacity
 import host.bisquit.foundation.fluid.SpaceFluids
 import mezz.jei.api.neoforge.NeoForgeTypes
 import mezz.jei.api.gui.drawable.IDrawableAnimated.StartDirection
@@ -25,7 +26,7 @@ internal class OxygenCategories(gui: IGuiHelper) {
             layout = { builder, recipe ->
                 builder.addInputSlot(14, 62).setStandardSlotBackground().addItemStack(if (reverse) recipe.full else recipe.empty)
                 builder.addInvisibleIngredients(if (reverse) OUTPUT else INPUT)
-                    .addIngredient(NeoForgeTypes.FLUID_STACK, FluidStack(SpaceFluids.OXYGEN.source, recipe.full.maxDamage))
+                    .addIngredient(NeoForgeTypes.FLUID_STACK, FluidStack(SpaceFluids.OXYGEN.source, recipe.full.oxygenCapacity))
                 builder.addOutputSlot(130, 62).addItemStack(if (reverse) recipe.empty else recipe.full)
             }, extras = { graphics, _ -> label.draw(graphics, 97, 15); bar.draw(graphics, 110, 16) },
         )

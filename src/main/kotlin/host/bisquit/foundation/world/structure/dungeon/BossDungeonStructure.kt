@@ -32,7 +32,7 @@ class BossDungeonStructure(settings: StructureSettings, val configuration: Dunge
                 for (cx in ((x - radius) shr 4)..((x + radius) shr 4)) for (cz in ((z - radius) shr 4)..((z + radius) shr 4))
                     for (bx in maxOf(x - radius, cx * 16)..minOf(x + radius, cx * 16 + 15))
                         for (bz in maxOf(z - radius, cz * 16)..minOf(z + radius, cz * 16 + 15)) {
-                            top = maxOf(top, context.chunkGenerator().getBaseHeight(bx, bz, Heightmap.Types.WORLD_SURFACE_WG,
+                            top = maxOf(top, context.chunkGenerator().getFirstFreeHeight(bx, bz, Heightmap.Types.WORLD_SURFACE_WG,
                                 context.heightAccessor(), context.randomState()) + 2)
                         }
                 room.copy(surfaceTop = top.coerceAtMost(if (room.crater) room.y + 152 else 153))

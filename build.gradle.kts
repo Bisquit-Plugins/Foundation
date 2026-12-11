@@ -78,8 +78,8 @@ neoForge {
 dependencies {
     implementation("thedarkcolour:kotlinforforge-neoforge:${property("kff_version")}")
     // JEI is optional: the plugin compiles against its API, and it is present in development runs only.
-    compileOnly("mezz.jei:jei-26.3-neoforge-api:${property("jei_version")}")
-    runtimeOnly("mezz.jei:jei-26.3-neoforge:${property("jei_version")}")
+    compileOnly("mezz.jei:jei-${property("minecraft_version")}-neoforge-api:${property("jei_version")}")
+    runtimeOnly("mezz.jei:jei-${property("minecraft_version")}-neoforge:${property("jei_version")}")
 }
 
 // Language files are authored as fragments in src/main/lang/<module>/<locale>.json so that
@@ -153,7 +153,7 @@ tasks.jar {
 }
 
 tasks.processResources {
-    val props = mapOf("mod_id" to modId, "mod_version" to modVersion)
+    val props = mapOf("mod_id" to modId, "mod_version" to modVersion, "neo_version" to project.property("neo_version") as String)
     inputs.properties(props)
     filesMatching("META-INF/neoforge.mods.toml") { expand(props) }
     // iCloud leaves conflict copies such as "stone 2.json", which the game rejects

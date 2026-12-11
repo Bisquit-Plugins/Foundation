@@ -1,11 +1,11 @@
 package host.bisquit.foundation.creature.client
 
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.creature.CreatureFeature
 import net.minecraft.client.model.geom.ModelLayerLocation
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.EntityRenderersEvent
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
 
 internal object CreatureClient {
     val ALIEN = ModelLayerLocation(Foundation.id("alien_villager"), "main")
@@ -20,11 +20,11 @@ internal object CreatureClient {
             event.registerLayerDefinition(WOLF_BABY, AstroWolfModel::babyLayer)
             event.registerLayerDefinition(WOLF_GEAR, AstroWolfGearModel::layer)
         }
-        bus.addListener { event: EntityRenderersEvent.RegisterRenderers ->
+        ClientRegistration.renderers(bus) { event ->
             event.registerEntityRenderer(CreatureFeature.alienVillager.get(), ::AlienVillagerRenderer)
             event.registerEntityRenderer(CreatureFeature.astroWolf.get(), ::AstroWolfRenderer)
         }
-        bus.addListener { event: RegisterMenuScreensEvent ->
+        ClientRegistration.screens(bus) { event ->
             event.register(CreatureFeature.wolfMenu.get(), ::CreatureInventoryScreen)
         }
     }

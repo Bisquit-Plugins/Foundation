@@ -12,7 +12,7 @@ import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.RotatedPillarBlock
-import net.minecraft.world.level.block.SoundType
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.material.MapColor
 import java.util.function.Supplier
@@ -40,7 +40,7 @@ object Centauri : ContentModule("gs_exo_centauri") {
     val MUSHROOM_LOG = block("proxima_b_mushroom_log") { RotatedPillarBlock(logProperties()) }.log(ToolLevel.IRON)
 
     val GRASS: BlockEntry<ExoGrassBlock> = block("proxima_b_grass") {
-        ExoGrassBlock(MUD, TALLGRASS_2, null, Properties.of().mapColor(MapColor.GRASS).strength(0.8f).sound(SoundType.GRAVEL).randomTicks())
+        ExoGrassBlock(MUD, TALLGRASS_2, null, Properties.of().mapColor(MapColor.GRASS).strength(0.8f).sound(BlockSoundSets.GRAVEL).randomTicks())
     }.shovel().drops(host.bisquit.foundation.content.core.blocks.mineralDrop(MUD))
     private val soil = soilOf(GRASS)
     private val grassSoil = soilOf(GRASS, Supplier { BuiltInRegistries.BLOCK.getValue(Foundation.id("proxima_b_surface")) })
