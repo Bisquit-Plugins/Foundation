@@ -16,7 +16,7 @@ import host.bisquit.foundation.weather.GeneratorKind
 import host.bisquit.foundation.weather.stormFactor
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderGetter
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.item.ItemStack
@@ -262,7 +262,7 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
             else stack.copy().also { worn -> CustomData.update(DataComponents.CUSTOM_DATA, worn) { it.putInt("destroyedLvl", wear + 1) } }
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = super.getUpdateTag(registries).apply {
+    override fun getUpdateTag(registries: HolderGetter.Provider) = super.getUpdateTag(registries).apply {
         if (kind.animated) {
             putFloat("currentAngle", currentAngle)
             putFloat("targetAngle", targetAngle)

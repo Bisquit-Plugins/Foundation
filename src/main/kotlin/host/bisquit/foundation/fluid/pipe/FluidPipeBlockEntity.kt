@@ -2,7 +2,7 @@ package host.bisquit.foundation.fluid.pipe
 
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderGetter
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.NbtOps
 import net.minecraft.server.level.ServerLevel
@@ -149,7 +149,7 @@ class FluidPipeBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
         renderFraction = input.getFloatOr("Fraction", 0f)
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider): CompoundTag {
+    override fun getUpdateTag(registries: HolderGetter.Provider): CompoundTag {
         val stored = if (level?.isClientSide == false) network.contents else FluidStack.EMPTY
         val fluid = if (stored.isEmpty) renderFluid else stored
         val fraction = if (stored.isEmpty) renderFraction else stored.amount.toFloat() / network.capacity

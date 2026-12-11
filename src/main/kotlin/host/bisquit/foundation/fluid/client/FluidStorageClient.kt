@@ -122,7 +122,7 @@ private class FluidPaint(private val sprite: TextureAtlasSprite, private val tin
     companion object {
         fun of(fluid: FluidStack, light: Int, opacity: Float): FluidPaint {
             val (sprite, tint) = FluidClient.still(fluid)
-            val brightness = maxOf(light and 0xffff, fluid.fluidType.getLightLevel(fluid) shl 4) or (light and -0x10000)
+            val brightness = maxOf(light and 0xffff, fluid.fluid.lightEmission shl 4) or (light and -0x10000)
             return FluidPaint(sprite, tint, ((tint ushr 24) * opacity).toInt(), brightness)
         }
     }

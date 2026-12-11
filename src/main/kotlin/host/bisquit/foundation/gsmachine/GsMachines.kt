@@ -33,7 +33,7 @@ private val UPGRADES = listOf("module_expander", "module_stabiliser", "module_sp
 internal fun MachineMenu<*>.hotbarAt(y: Int) {
     for (index in slots.size - 9 until slots.size) {
         val old = slots[index]
-        slots[index] = Slot(playerInventory, old.containerSlot, old.x, y).apply { this.index = index }
+        slots[index] = Slot(playerInventory, old.containerSlot, old.x, y, Slot.Section.HOTBAR).apply { this.index = index }
     }
 }
 
@@ -138,7 +138,7 @@ class AssemblyBlockEntity(pos: BlockPos, state: BlockState, val rocket: Boolean)
         inventory.output(OUTPUT, recipe.result)
         inputSlots.forEach(inventory::consumeOne)
         progress = 0
-        level?.let { it.playSound(null, worldPosition, if (rocket) SoundEvents.METAL_PLACE else SoundEvents.ANVIL_LAND,
+        level?.let { it.playSound(null, worldPosition, if (rocket) SoundEvents.METAL.placeSound().orElseThrow().value() else SoundEvents.ANVIL_LAND,
             SoundSource.BLOCKS, 0.3f, it.random.nextFloat() * 0.1f + 0.9f) }
     }
 

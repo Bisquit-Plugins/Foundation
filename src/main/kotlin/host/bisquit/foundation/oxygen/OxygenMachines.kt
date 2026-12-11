@@ -18,7 +18,7 @@ import host.bisquit.foundation.player.GearSlot
 import host.bisquit.foundation.space.Atmosphere
 import host.bisquit.foundation.survival.Protection
 import net.minecraft.core.BlockPos
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderGetter
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.tags.BlockTags
@@ -55,7 +55,7 @@ object OxygenMachines : MachineFamily() {
 
 /** Oxygen is measured in mB, with the same units used by tank-item durability. */
 abstract class OxygenMachine(type: BlockEntityType<*>, pos: BlockPos, state: BlockState, capacity: Int) : MachineBlockEntity(type, pos, state) {
-    final override val fluidTank = tank(capacity) { it.fluid.isSame(SpaceFluids.OXYGEN.source.get()) }
+    final override val fluidTank = tank(capacity) { it.fluid == SpaceFluids.OXYGEN.source.get() }
     override val fluidInputs = setOf(Face.RIGHT)
     val oxygen get() = fluidTank.fluidAmount
 
@@ -133,7 +133,7 @@ class OxygenCollector(pos: BlockPos, state: BlockState) : OxygenMachine(OxygenMa
 
     fun oxygenStatus() = status(gui("status.active"), if (collected == 0f) gui("oxygen.missing_leaves") else null)
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = super.getUpdateTag(registries).apply { putBoolean("areaVisible", areaVisible) }
+    override fun getUpdateTag(registries: HolderGetter.Provider) = super.getUpdateTag(registries).apply { putBoolean("areaVisible", areaVisible) }
 
     companion object { const val REACH = 5 }
 }

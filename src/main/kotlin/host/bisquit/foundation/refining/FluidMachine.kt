@@ -112,4 +112,4 @@ private val VALVE by lazy { refiningItem("atmospheric_valve") }
 
 internal fun isValve(stack: ItemStack) = stack.`is`(VALVE)
 internal fun refiningItem(id: String) = BuiltInRegistries.ITEM.getValue(Foundation.id(id))
-internal fun isWater(stack: FluidStack) = stack.fluid.isSame(Fluids.WATER)
+internal fun isWater(stack: FluidStack) = stack.fluid == Fluids.WATER

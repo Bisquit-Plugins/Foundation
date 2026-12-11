@@ -22,7 +22,7 @@ import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.DoubleHighBlockItem
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
-import net.minecraft.world.item.PlaceOnWaterBlockItem
+import net.minecraft.world.item.PlaceOnFluidBlockItem
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.FarmlandBlock
 import net.minecraft.world.level.block.Blocks
@@ -75,7 +75,7 @@ object Barnards : ContentModule("gs_exo_barnards") {
     val BIRCH_LOG = block("barnarda_c_birch_log", Tab.WIP) { RotatedPillarBlock(logProperties()) }.log(ToolLevel.STONE).dropsOther(VIOLET_LOG)
 
     private val violetTreeFeature = ResourceKey.create(Registries.FEATURE, Foundation.id("barnarda_c_violet_tree"))
-    private val violetTree = TreeGrower("${Foundation.ID}:barnarda_c_violet", WeightedList.of(violetTreeFeature), WeightedList.of(), WeightedList.of(),
+    private val violetTree = TreeGrower(WeightedList.of(violetTreeFeature), WeightedList.of(), WeightedList.of(),
         violetTreeFeature)
     val SAPLING = block("barnarda_c_violet_sapling") { ExoSaplingBlock(violetTree, soil, Properties.ofFullCopy(Blocks.OAK_SAPLING).mapColor(MapColor.DIRT)) }
         .dropsNothing()
@@ -102,14 +102,14 @@ object Barnards : ContentModule("gs_exo_barnards") {
     val REEDS: BlockEntry<ReedsBlock> = block("barnarda_c_reeds", tab = null, blockItem = null) { ReedsBlock(soil, YELLOW_FRUITS, VIOLET_REEDS,
         plantProperties().randomTicks()) }
         .dropsOther(VIOLET_REEDS)
-    val WATER_GRASS = block("barnarda_c_water_grass", Tab.BLOCKS, ::PlaceOnWaterBlockItem) {
+    val WATER_GRASS = block("barnarda_c_water_grass", Tab.BLOCKS, ::PlaceOnFluidBlockItem) {
         WaterGrassBlock(Properties.of().mapColor(MapColor.PLANT).instabreak().sound(BlockSoundSets.GRASS).noCollision().noOcclusion()
             .pushReaction(PushReaction.POPPED))
     }.dropsNothing()
 
-    val VIOLET_DOOR = block("barnarda_c_violet_door", blockItem = ::DoubleHighBlockItem) { DoorBlock(BlockSetType.OAK, Properties.ofFullCopy(Blocks.OAK_DOOR)) }
+    val VIOLET_DOOR = block("barnarda_c_violet_door", blockItem = ::DoubleHighBlockItem) { DoorBlock(BlockSetType.DEFAULT_WOOD, Properties.ofFullCopy(Blocks.OAK_DOOR)) }
         .axe().drops(doorDrops).tag(BlockTags.WOODEN_DOORS).itemTag(ItemTags.WOODEN_DOORS)
-    val VIOLET_TRAPDOOR = block("barnarda_c_violet_trapdoor") { TrapDoorBlock(BlockSetType.OAK, Properties.ofFullCopy(Blocks.OAK_TRAPDOOR).strength(3f)) }
+    val VIOLET_TRAPDOOR = block("barnarda_c_violet_trapdoor") { TrapDoorBlock(BlockSetType.DEFAULT_WOOD, Properties.ofFullCopy(Blocks.OAK_TRAPDOOR).strength(3f)) }
         .axe().tag(BlockTags.WOODEN_TRAPDOORS).itemTag(ItemTags.WOODEN_TRAPDOORS)
 
     val COAL_ORE = ore("coal", ToolLevel.ANY).dropsOre({ Items.COAL })

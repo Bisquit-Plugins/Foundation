@@ -142,8 +142,8 @@ class AssemblyScreen(menu: MachineMenu<AssemblyBlockEntity>, inventory: Inventor
         leftPos = (width - fullWidth) / 2
     }
 
-    override fun hasClickedOutside(mx: Double, my: Double, xo: Int, yo: Int) =
-        mx < xo || my < yo || mx >= xo + fullWidth || my >= yo + imageHeight
+    override fun hasClickedOutside(mx: Double, my: Double) =
+        mx < leftPos || my < topPos || mx >= leftPos + fullWidth || my >= topPos + imageHeight
 
     /** Slot backgrounds and the colored frames of the rocket parts, the output and the upgrade slots, as GalaxySpace drew them. */
     private fun drawRocketSlots(graphics: GuiGraphicsExtractor, texture: Identifier, left: Int, top: Int) {

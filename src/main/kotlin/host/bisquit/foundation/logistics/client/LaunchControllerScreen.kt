@@ -90,7 +90,7 @@ internal class LaunchControllerScreen(menu: MachineMenu<LaunchController>, inven
             destination?.value = machine.destinationFrequency.takeIf { it >= 0 }?.toString().orEmpty()
             initializedFields = true
         }
-        destination?.visible = owner || !machine.hideDestination
+        destination?.setVisible(owner || !machine.hideDestination)
         hideButton?.message = hideLabel()
         enableButton?.message = gui(if (machine.disabled) "button.enable" else "button.disable")
         hideButton?.active = owner

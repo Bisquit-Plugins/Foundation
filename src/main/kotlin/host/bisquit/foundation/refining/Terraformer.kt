@@ -8,7 +8,7 @@ import host.bisquit.foundation.machine.inputSlot
 import net.minecraft.core.BlockPos
 import com.mojang.serialization.Codec
 import net.minecraft.core.Direction
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderGetter
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.item.BlockItem
@@ -188,7 +188,7 @@ class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachi
         else -> null
     })
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = super.getUpdateTag(registries).apply {
+    override fun getUpdateTag(registries: HolderGetter.Provider) = super.getUpdateTag(registries).apply {
         putFloat("radius", radius)
         putBoolean("bubbleVisible", bubbleVisible)
     }

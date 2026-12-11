@@ -12,7 +12,6 @@ import net.minecraft.util.StringRepresentable
 import net.minecraft.world.attribute.EnvironmentAttributes
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.item.ItemStack
-import net.minecraft.world.item.Items
 import net.minecraft.world.item.context.BlockPlaceContext
 import net.minecraft.world.level.*
 import net.minecraft.world.level.block.*
@@ -39,7 +38,7 @@ enum class GratingLiquid : StringRepresentable {
         if (this == LAVA && !level.environmentAttributes().getDimensionValue(EnvironmentAttributes.FAST_LAVA)) 2 else entry?.dropOff ?: 1
 
     companion object {
-        fun of(fluid: Fluid) = entries.firstOrNull { it != EMPTY && it.fluid.isSame(fluid) } ?: EMPTY
+        fun of(fluid: Fluid) = entries.firstOrNull { it != EMPTY && it.fluid == fluid } ?: EMPTY
     }
 }
 
@@ -62,22 +61,22 @@ class GratingBlock(properties: Properties) : Block(properties.dynamicShape().pus
     private fun contained(state: BlockState, fluid: FluidState): BlockState {
         val liquid = GratingLiquid.of(fluid.type)
         return state.setValue(LIQUID, liquid).setValue(LEVEL,
-            if (liquid == GratingLiquid.EMPTY || fluid.isSource) 0 else if (fluid.getValue(FlowingFluid.FALLING)) 8 else 8 - fluid.amount)
+            if (liquid == GratingLiquid.EMPTY || fluid.isSource) 0 else if (fluid.isFalling) 8 else 8 - fluid.amount)
     }
 
     override fun getFluidState(state: BlockState): FluidState {
         val liquid = state.getValue(LIQUID)
         if (liquid == GratingLiquid.EMPTY) return Fluids.EMPTY.defaultFluidState()
         val depth = state.getValue(LEVEL)
-        return if (depth == 0) liquid.fluid.getSource(false) else liquid.fluid.getFlowing(if (depth >= 8) 8 else 8 - depth, depth >= 8)
+        return if (depth == 0) liquid.fluid.getSource() else liquid.fluid.getFlowing(if (depth >= 8) 8 else 8 - depth)
     }
 
-    override fun canPlaceLiquid(user: LivingEntity?, level: BlockGetter, pos: BlockPos, state: BlockState, fluid: Fluid) =
-        AdminConfig.allowLiquidGratings.get() && GratingLiquid.of(fluid) != GratingLiquid.EMPTY && (state.getValue(LIQUID) == GratingLiquid.EMPTY ||
-            !state.fluidState.isSource && state.fluidState.type.isSame(fluid))
+    override fun canPlaceLiquid(user: LivingEntity?, level: BlockGetter, pos: BlockPos, state: BlockState, fluid: FluidState) =
+        AdminConfig.allowLiquidGratings.get() && GratingLiquid.of(fluid.type) != GratingLiquid.EMPTY && (state.getValue(LIQUID) == GratingLiquid.EMPTY ||
+            !state.fluidState.isSource && state.fluidState.type == fluid.type)
 
     override fun placeLiquid(level: LevelAccessor, pos: BlockPos, state: BlockState, fluid: FluidState): Boolean {
-        if (!canPlaceLiquid(null, level, pos, state, fluid.type)) return false
+        if (!canPlaceLiquid(null, level, pos, state, fluid)) return false
         if (!level.isClientSide) {
             level.setBlock(pos, contained(state, fluid), UPDATE_ALL)
             level.scheduleTick(pos, this, fluid.type.getTickDelay(level))
@@ -87,10 +86,10 @@ class GratingBlock(properties: Properties) : Block(properties.dynamicShape().pus
 
     override fun pickupBlock(user: LivingEntity?, level: LevelAccessor, pos: BlockPos, state: BlockState): ItemStack {
         if (state.getValue(LIQUID) == GratingLiquid.EMPTY || !state.fluidState.isSource) return ItemStack.EMPTY
-        val bucket = state.getValue(LIQUID).fluid.bucket
-        if (bucket == Items.AIR) return ItemStack.EMPTY
+        val bucket = state.getValue(LIQUID).fluid.getBucket(level, pos, state.fluidState)
+        if (bucket.isEmpty) return ItemStack.EMPTY
         level.setBlock(pos, defaultBlockState(), UPDATE_ALL)
-        return ItemStack(bucket)
+        return bucket
     }
     @Suppress("OVERRIDE_DEPRECATION")
     override fun getPickupSound(): Optional<SoundEvent> = Optional.of(SoundEvents.BUCKET_FILL)
@@ -115,9 +114,9 @@ class GratingBlock(properties: Properties) : Block(properties.dynamicShape().pus
             val liquid = GratingLiquid.of(incoming.type)
             val fluid = liquid.fluid
             val drop = liquid.dropOff(level)
-            val amount = (neighbors.filter { it.type.isSame(fluid) }.maxOfOrNull { it.amount } ?: 0) - drop
-            if (above.type.isSame(fluid)) placeLiquid(level, pos, state, fluid.getFlowing(8, true))
-            else if (amount > 0) placeLiquid(level, pos, state, fluid.getFlowing(amount, false))
+            val amount = (neighbors.filter { it.type == fluid }.maxOfOrNull { it.amount } ?: 0) - drop
+            if (above.type == fluid) placeLiquid(level, pos, state, fluid.getFlowing(8))
+            else if (amount > 0) placeLiquid(level, pos, state, fluid.getFlowing(amount))
             return
         }
         var current = state
@@ -125,14 +124,14 @@ class GratingBlock(properties: Properties) : Block(properties.dynamicShape().pus
         val drop = state.getValue(LIQUID).dropOff(level)
         if (!state.fluidState.isSource) {
             val above = level.getFluidState(pos.above())
-            val neighbors = Direction.Plane.HORIZONTAL.map { level.getFluidState(pos.relative(it)) }.filter { it.type.isSame(fluid) }
+            val neighbors = Direction.Plane.HORIZONTAL.map { level.getFluidState(pos.relative(it)) }.filter { it.type == fluid }
             val amount = (neighbors.maxOfOrNull { it.amount } ?: 0) - drop
             val source = fluid == Fluids.WATER && neighbors.count { it.isSource } >= 2 && (level.getBlockState(pos.below())
                 .isSolid || level.getFluidState(pos.below()).isSource)
             current = when {
-                source -> contained(state, fluid.getSource(false))
-                above.type.isSame(fluid) -> contained(state, fluid.getFlowing(8, true))
-                amount > 0 -> contained(state, fluid.getFlowing(amount, false))
+                source -> contained(state, fluid.getSource())
+                above.type == fluid -> contained(state, fluid.getFlowing(8))
+                amount > 0 -> contained(state, fluid.getFlowing(amount))
                 else -> defaultBlockState()
             }
             if (current != state) level.setBlockAndUpdate(pos, current)
@@ -155,10 +154,10 @@ class GratingBlock(properties: Properties) : Block(properties.dynamicShape().pus
             return true
         }
         val below = level.getBlockState(pos.below())
-        val falls = flow(pos.below(), fluid.getFlowing(8, true)) || below.fluidState.type.isSame(fluid)
+        val falls = flow(pos.below(), fluid.getFlowing(8)) || below.fluidState.type == fluid
         if (!falls) {
             val amount = (if (current.getValue(LEVEL) >= 8) 8 else current.fluidState.amount) - drop
-            if (amount > 0) Direction.Plane.HORIZONTAL.forEach { flow(pos.relative(it), fluid.getFlowing(amount, false)) }
+            if (amount > 0) Direction.Plane.HORIZONTAL.forEach { flow(pos.relative(it), fluid.getFlowing(amount)) }
         }
         if (changed) schedule(current, level, pos)
     }

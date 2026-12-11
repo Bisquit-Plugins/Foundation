@@ -6,7 +6,7 @@ import host.bisquit.foundation.mob.MobEntities
 import host.bisquit.foundation.space.celestialBody
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderGetter
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
@@ -122,7 +122,7 @@ class MeteorBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(FixtureE
         super.loadAdditional(input)
         heat = input.getIntOr("Heat", 0).coerceIn(0, MAX_HEAT)
     }
-    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply { putInt("Heat", heat) }
+    override fun getUpdateTag(registries: HolderGetter.Provider) = CompoundTag().apply { putInt("Heat", heat) }
     override fun getUpdatePacket() = renderUpdatePacket()
     companion object { const val MAX_HEAT = 5000 }
 }
