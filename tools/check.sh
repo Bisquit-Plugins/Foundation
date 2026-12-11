@@ -16,6 +16,14 @@ tools/gradle.sh runData >"$LOG" 2>&1 || { grep -E "^e: |ERROR|Exception|Caused b
 # EntityAttributeCreationEvent, so every modded mob is reported as having none.
 if grep -E "\[.*/ERROR\]" "$LOG" | grep -v "has no attributes" | head -20 | grep .; then echo "runData logged errors"; exit 1; fi
 
+echo "== final scan"
+# The development Minecraft jar has no final modifiers, so check overrides against the production jars.
+MC=$(sed -n 's/^minecraft_version=//p' gradle.properties)
+NEO=$(sed -n 's/^neo_version=//p' gradle.properties)
+find "$HOME/.gradle/caches/neoformruntime/artifacts/minecraft_${MC}_client.jar" \
+    "$HOME/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/$NEO" -name "*.jar" ! -name "*sources*" ! -name "*userdev*" -print0 |
+    xargs -0 java tools/FinalScan.java build/classes/kotlin/main:build/classes/java/main
+
 echo "== dist scan"
 python3 tools/dist_scan.py >build/dist_scan.log || { grep -v "^ok " build/dist_scan.log; exit 1; }
 tail -1 build/dist_scan.log

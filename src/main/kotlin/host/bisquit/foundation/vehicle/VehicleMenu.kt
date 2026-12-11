@@ -1,8 +1,7 @@
 package host.bisquit.foundation.vehicle
 
-import net.minecraft.network.RegistryFriendlyByteBuf
+import host.bisquit.foundation.core.menu.DataMenuProvider
 import net.minecraft.server.level.ServerPlayer
-import net.minecraft.world.SimpleMenuProvider
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.AbstractContainerMenu
@@ -55,11 +54,7 @@ class VehicleMenu(id: Int, inventory: Inventory, val vehicle: GroundVehicle) : A
     companion object {
         fun open(player: ServerPlayer, vehicle: GroundVehicle) {
             if (vehicle.firstPassenger !== player || !vehicle.isAlive) return
-            player.openMenu(object : SimpleMenuProvider({ id, inventory, _ -> VehicleMenu(id, inventory, vehicle) }, vehicle.name) {
-                override fun writeClientSideData(menu: AbstractContainerMenu, buffer: RegistryFriendlyByteBuf) {
-                    buffer.writeVarInt(vehicle.id)
-                }
-            })
+            player.openMenu(DataMenuProvider(vehicle.name, { buffer -> buffer.writeVarInt(vehicle.id) }) { id, inventory, _ -> VehicleMenu(id, inventory, vehicle) })
         }
     }
 }

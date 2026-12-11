@@ -69,6 +69,7 @@ object BossFeature : Feature {
         }
         ExtraTags.entity(EntityTypeTags.SKELETONS, SKELETON.id.path)
         ExtraTags.entity(EntityTypeTags.ARTHROPOD, QUEEN.id.path)
+        ExtraTags.entity(EntityTypeTags.IMMUNE_TO_POISON, QUEEN.id.path)
         ExtraTags.entity(EntityTypeTags.REDIRECTABLE_PROJECTILE, TNT.id.path)
         NeoForge.EVENT_BUS.addListener(::finishBossFireballLaunch)
         NeoForge.EVENT_BUS.addListener { event: EntityMountEvent ->

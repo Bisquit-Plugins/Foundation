@@ -1,8 +1,7 @@
 package host.bisquit.foundation.rocket
 
-import net.minecraft.network.RegistryFriendlyByteBuf
+import host.bisquit.foundation.core.menu.DataMenuProvider
 import net.minecraft.server.level.ServerPlayer
-import net.minecraft.world.SimpleMenuProvider
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.AbstractContainerMenu
@@ -56,11 +55,7 @@ class RocketMenu(id: Int, inventory: Inventory, val rocket: RocketEntity) : Abst
 
     companion object {
         fun open(player: ServerPlayer, rocket: RocketEntity) {
-            player.openMenu(object : SimpleMenuProvider({ id, inventory, _ -> RocketMenu(id, inventory, rocket) }, rocket.item.hoverName) {
-                override fun writeClientSideData(menu: AbstractContainerMenu, buffer: RegistryFriendlyByteBuf) {
-                    buffer.writeVarInt(rocket.id)
-                }
-            })
+            player.openMenu(DataMenuProvider(rocket.item.hoverName, { buffer -> buffer.writeVarInt(rocket.id) }) { id, inventory, _ -> RocketMenu(id, inventory, rocket) })
         }
     }
 }

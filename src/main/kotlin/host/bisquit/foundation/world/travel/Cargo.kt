@@ -1,14 +1,13 @@
 package host.bisquit.foundation.world.travel
 
+import host.bisquit.foundation.core.menu.DataMenuProvider
 import host.bisquit.foundation.fluid.SpaceFluids
 import host.bisquit.foundation.rocket.RocketEntity
-import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.Container
 import net.minecraft.world.ContainerHelper
 import net.minecraft.world.SimpleContainer
-import net.minecraft.world.SimpleMenuProvider
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.AbstractContainerMenu
@@ -168,13 +167,9 @@ class CargoMenu(
         fun open(player: ServerPlayer, title: Component, hold: CargoHold, valid: (Player) -> Boolean) {
             val level = player.level()
             val items = hold.items
-            player.openMenu(object : SimpleMenuProvider({ id, inventory, _ -> CargoMenu(id, inventory, items, hold.fuelData) {
+            player.openMenu(DataMenuProvider(title, { buffer -> buffer.writeVarInt(items.containerSize) }) { id, inventory, _ -> CargoMenu(id, inventory, items, hold.fuelData) {
                 it.level() === level && hold.items === items && valid(it)
-            } }, title) {
-                override fun writeClientSideData(menu: AbstractContainerMenu, buffer: RegistryFriendlyByteBuf) {
-                    buffer.writeVarInt(items.containerSize)
-                }
-            })
+            } })
         }
     }
 }

@@ -1,9 +1,8 @@
 package host.bisquit.foundation.creature
 
-import net.minecraft.network.RegistryFriendlyByteBuf
+import host.bisquit.foundation.core.menu.DataMenuProvider
 import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerPlayer
-import net.minecraft.world.SimpleMenuProvider
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.AbstractContainerMenu
@@ -50,12 +49,7 @@ class CreatureMenu(id: Int, inventory: Inventory, val wolf: AstroWolf) : Abstrac
     companion object {
         internal fun open(player: ServerPlayer, wolf: AstroWolf) {
             if (!wolf.isOwnedBy(player) || wolf.distanceToSqr(player) > 64.0 || !wolf.isAlive) return
-            player.openMenu(object : SimpleMenuProvider({ id, inventory, _ -> CreatureMenu(id, inventory, wolf) },
-                Component.translatable("entity.foundation.astro_wolf")) {
-                override fun writeClientSideData(menu: AbstractContainerMenu, buffer: RegistryFriendlyByteBuf) {
-                    buffer.writeVarInt(wolf.id)
-                }
-            })
+            player.openMenu(DataMenuProvider(Component.translatable("entity.foundation.astro_wolf"), { buffer -> buffer.writeVarInt(wolf.id) }) { id, inventory, _ -> CreatureMenu(id, inventory, wolf) })
         }
     }
 }
