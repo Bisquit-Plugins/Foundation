@@ -50,7 +50,7 @@ object MinerRules {
         val id = BuiltInRegistries.BLOCK.getKey(state.block)
         if (id == Foundation.id("fallen_meteor")) return listOf(ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("raw_meteoric_iron"))))
         if (state.`is`(BlockTags.LEAVES) || state.block is VegetationBlock) return emptyList()
-        if (state.block is SpaceGlassBlock) return Block.getDrops(state, miner.serverLevel(), pos, null)
+        if (state.block is SpaceGlassBlock) return Block.getDrops(state, miner.serverLevel(), pos, null, null, ItemStack.EMPTY)
         return Block.getDrops(state, miner.serverLevel(), pos, null, miner, tool(miner))
     }
 

@@ -101,7 +101,7 @@ class PlasmaAxeItem : PlasmaToolItem(Properties().axe(PLASMA, 0f, -3f).component
     }
     override fun getDestroySpeed(stack: ItemStack, state: BlockState): Float = when {
         broken(stack) || plasmaHeat(stack) >= maxHeat -> 0f
-        state.soundType in woodSounds || state.block is VegetationBlock || state.block is VineBlock -> 30f
+        state.sounds.orElse(null) in woodSounds || state.block is VegetationBlock || state.block is VineBlock -> 30f
         else -> super.getDestroySpeed(stack, state)
     }
 

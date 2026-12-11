@@ -14,6 +14,7 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState
 import net.minecraft.client.renderer.rendertype.RenderTypes
 import net.minecraft.client.renderer.state.level.CameraRenderState
 import net.minecraft.client.renderer.texture.OverlayTexture
+import net.minecraft.util.CommonColors
 
 internal class AlienVillagerRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<AlienVillager, LivingEntityRenderState, AlienVillagerModel>(context, AlienVillagerModel(context.bakeLayer(CreatureClient.ALIEN)), 0.5f) {
@@ -73,7 +74,7 @@ private class AstroWolfCollarLayer(renderer: AstroWolfRenderer) : RenderLayer<As
         val collar = state.collarColor ?: return
         if (state.isInvisible) return
         collector.order(1).submitModel(parentModel, state, pose, TYPE, light, OverlayTexture.NO_OVERLAY,
-            -0x1000000 or collar.textureDiffuseColor, null, state.outlineColor)
+            CommonColors.TEXTURE_TINT_COLORS.pick(collar), null, state.outlineColor)
     }
 
     private companion object {

@@ -9,7 +9,7 @@ import host.bisquit.foundation.machine.MachineSlot
 import host.bisquit.foundation.machine.holdsEnergy
 import com.mojang.serialization.Codec
 import net.minecraft.core.BlockPos
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderGetter
 import net.minecraft.core.UUIDUtil
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
@@ -160,7 +160,7 @@ class Telepad(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMachine
         owner = input.read("Owner", UUIDUtil.CODEC).orElse(null)
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
+    override fun getUpdateTag(registries: HolderGetter.Provider) = CompoundTag().apply {
         putBoolean("addressValid", addressValid)
         putInt("targetStatus", targetStatus)
         putInt("teleportTime", teleportTime)

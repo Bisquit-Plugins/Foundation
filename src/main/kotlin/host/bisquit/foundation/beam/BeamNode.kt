@@ -7,7 +7,7 @@ import host.bisquit.foundation.machine.simulate
 import host.bisquit.foundation.machine.transact
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderGetter
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.Level
@@ -228,7 +228,7 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
         target = input.getLong("Target").map(BlockPos::of).orElse(null)
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
+    override fun getUpdateTag(registries: HolderGetter.Provider) = CompoundTag().apply {
         target?.let { putLong("Target", it.asLong()) }
         putBoolean("active", active)
         putInt("mode", mode)

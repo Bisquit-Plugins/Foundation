@@ -3,7 +3,6 @@ package host.bisquit.foundation.mob.client
 import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.mob.*
-import net.minecraft.client.model.BabyModelTransform
 import net.minecraft.client.model.HumanoidModel
 import net.minecraft.client.model.geom.ModelLayerLocation
 import net.minecraft.client.model.geom.builders.CubeDeformation
@@ -33,7 +32,7 @@ object MobClient {
     private fun armor(slot: String) = ModelLayerLocation(Foundation.id("evolved_zombie_baby"), slot)
 
     /** 1.12 shrank babies the same way for the zombie and the creeper: half size, with a larger head. */
-    private val BABY = BabyModelTransform(true, 16f, 0f, setOf("head"))
+    private val BABY = babyTransform(setOf("head"), scaleHead = true, headY = 16f, headZ = 0f)
 
     fun register(bus: IEventBus) {
         bus.addListener(::layers)

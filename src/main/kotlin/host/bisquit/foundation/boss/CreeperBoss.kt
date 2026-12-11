@@ -2,7 +2,6 @@ package host.bisquit.foundation.boss
 
 import host.bisquit.foundation.core.registry.ModSounds
 import net.minecraft.server.level.ServerLevel
-import net.minecraft.sounds.SoundEvents
 import net.minecraft.tags.DamageTypeTags
 import net.minecraft.world.BossEvent
 import net.minecraft.world.damagesource.DamageSource
@@ -49,7 +48,7 @@ class CreeperBoss(type: EntityType<out CreeperBoss>, level: Level) :
     override fun hurtServer(level: ServerLevel, source: DamageSource, amount: Float) =
         (isFireball(source) || source.`is`(DamageTypeTags.BYPASSES_INVULNERABILITY)) && super.hurtServer(level, source, amount)
     override fun getAmbientSound() = null
-    override fun getDeathSound() = SoundEvents.EMPTY
+    override fun getDeathSound() = SILENT
     override fun playHurtSound(source: DamageSource) = playSound(ModSounds.ENTITY_OUCH.get(), soundVolume, voicePitch - 0.15f)
     override fun deathSoundTick() = 1
     override fun deathSoundPitch() = voicePitch - 0.1f

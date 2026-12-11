@@ -3,7 +3,6 @@ package host.bisquit.foundation.rocket.client
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.rocket.RocketEntity
 import host.bisquit.foundation.space.celestialBody
-import net.minecraft.client.DeltaTracker
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.GuiPipeline
@@ -17,7 +16,7 @@ import kotlin.math.floor
 internal object RocketHud {
     private val BARS = setOf("overworld", "moon", "mars", "venus")
 
-    fun render(graphics: GuiGraphicsExtractor, delta: DeltaTracker) {
+    fun render(graphics: GuiGraphicsExtractor) {
         val client = Minecraft.getInstance()
         val player = client.player ?: return
         val rocket = player.vehicle as? RocketEntity ?: return

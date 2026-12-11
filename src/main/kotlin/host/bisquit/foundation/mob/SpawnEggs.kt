@@ -1,5 +1,6 @@
 package host.bisquit.foundation.mob
 
+import net.minecraft.core.dispenser.DispenseBehaviorIds
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.SpawnEggItem
@@ -10,5 +11,5 @@ import java.util.function.Supplier
  * registered after entity types, so [item] can resolve its type at construction.
  */
 internal object SpawnEggs {
-    fun item(type: Supplier<out EntityType<*>>) = SpawnEggItem(Item.Properties().spawnEgg(type.get()))
+    fun item(type: Supplier<out EntityType<*>>) = SpawnEggItem(Item.Properties().spawns(type.get()).dispensed(DispenseBehaviorIds.SPAWN_EGG))
 }

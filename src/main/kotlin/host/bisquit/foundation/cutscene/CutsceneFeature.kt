@@ -5,6 +5,7 @@ import host.bisquit.foundation.core.Feature
 import host.bisquit.foundation.cutscene.client.CutsceneClient
 import host.bisquit.foundation.cutscene.test.CutsceneGameTests
 import io.netty.buffer.ByteBuf
+import net.minecraft.commands.CommandPermissionLevels
 import net.minecraft.commands.CommandSourceStack
 import net.minecraft.commands.Commands
 import net.minecraft.commands.Commands.argument
@@ -104,7 +105,7 @@ object CutsceneFeature : Feature {
     }
 
     private fun commands(event: RegisterCommandsEvent) {
-        val root = literal("cutscene").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+        val root = literal("cutscene").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
         Cutscene.entries.forEach { cutscene ->
             root.then(literal(cutscene.id)
                 .executes { play(it.source, listOf(it.source.playerOrException), cutscene) }
