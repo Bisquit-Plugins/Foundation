@@ -1,6 +1,6 @@
 #!/bin/sh
 # Plays a tour in a production client, installed the way a player installs the mod: the Prism Launcher instance
-# "Foundation Test" (Minecraft 26.4, NeoForge 26.4.0.16-beta) with the mod jar from build/libs, KotlinForForge and JEI
+# "Foundation Test" (Minecraft 26.4, NeoForge 26.4.0.5-beta) with the mod jar from build/libs, KotlinForForge and JEI
 # in mods/. (Re)creates the instance, launches it offline as the player Tour, waits for the game to quit (the tour
 # ends with `quit`; after PRISM_TIMEOUT seconds, default 900, it is killed) and prints crashes and errors from the
 # instance's log. Touches nothing in Prism outside the instance directory, and refuses to run while Prism is open,
@@ -19,7 +19,7 @@ NAME="Foundation Test"
 INST="$HOME/Library/Application Support/PrismLauncher/instances/$NAME"
 GAME="$INST/minecraft"
 JAVA="${JAVA_HOME_25:-/Library/Java/JavaVirtualMachines/zulu-25.jdk/Contents/Home}/bin/java"
-NEO=26.4.0.16-beta
+NEO=26.4.0.5-beta
 KFF=build/prodserver/cache/kotlinforforge-6.6.0-all.jar
 JEI_VERSION=32.2.0.2
 JEI=$(ls "$HOME"/.gradle/caches/modules-2/files-2.1/mezz.jei/jei-26.4-neoforge/$JEI_VERSION/*/jei-26.4-neoforge-$JEI_VERSION.jar 2>/dev/null | head -1)
@@ -96,7 +96,7 @@ cat >"$INST/mmc-pack.json" <<'PACK'
         {"uid": "org.lwjgl3", "version": "3.4.3", "cachedName": "LWJGL 3", "cachedVersion": "3.4.3", "cachedVolatile": true, "dependencyOnly": true},
         {"uid": "net.minecraft", "version": "26.4", "cachedName": "Minecraft", "cachedVersion": "26.4", "important": true,
             "cachedRequires": [{"suggests": "3.4.3", "uid": "org.lwjgl3"}]},
-        {"uid": "net.neoforged", "version": "26.4.0.16-beta", "cachedName": "NeoForge", "cachedVersion": "26.4.0.16-beta",
+        {"uid": "net.neoforged", "version": "26.4.0.5-beta", "cachedName": "NeoForge", "cachedVersion": "26.4.0.5-beta",
             "cachedRequires": [{"equals": "26.4", "uid": "net.minecraft"}]}
     ],
     "formatVersion": 1

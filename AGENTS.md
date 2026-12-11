@@ -18,7 +18,7 @@ absolute paths:
 - `/Users/yolki/IdeaProjects/BisquitSpace/GalaxySpace` - GalaxySpace 1.12.2. Code in
   `src/main/java/galaxyspace`, assets in `src/main/resources/assets/galaxyspace`.
 - `/Users/yolki/IdeaProjects/BisquitSpace/AsmodeusCore-src` and `AsmodeusCore-decompiled` - the library.
-- `/Users/yolki/IdeaProjects/BisquitSpace/mc-sources-26.4` - Minecraft 26.4 and NeoForge 26.4.0.16-beta sources, with
+- `/Users/yolki/IdeaProjects/BisquitSpace/mc-sources-26.4` - Minecraft 26.4 and NeoForge 26.4.0.16-beta sources (the build targets 26.4.0.5-beta; 0.6 renamed `GuiLayer` to `HudLayer`), with
   the vanilla `assets` and `data` JSON. Grep here to confirm a class, method or signature instead of guessing.
   `mc-sources` holds the 1.21.1 sources the `1.21.1` branch builds against.
 
