@@ -182,5 +182,5 @@ val BLOCK_STATE: Codec<BlockState> = BuiltInRegistries.BLOCK.byNameCodec().xmap(
 
 private val BLOCKS: Codec<Set<Block>> = BuiltInRegistries.BLOCK.byNameCodec().listOf().xmap({ it.toSet() }, { it.toList() })
 
-private fun <O, A : Any> Codec<A>.nullable(name: String, getter: (O) -> A?): RecordCodecBuilder<O, Optional<A>> =
+private fun <O : Any, A : Any> Codec<A>.nullable(name: String, getter: (O) -> A?): RecordCodecBuilder<O, Optional<A>> =
     optionalFieldOf(name).forGetter { Optional.ofNullable(getter(it)) }

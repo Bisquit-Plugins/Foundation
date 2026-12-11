@@ -2,6 +2,7 @@ package host.bisquit.foundation.world.engine
 
 import com.mojang.serialization.MapCodec
 import host.bisquit.foundation.world.terrain.fillChunkAsync
+import host.bisquit.foundation.world.terrain.noiseColumn
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Holder
 import net.minecraft.core.HolderLookup
@@ -10,20 +11,19 @@ import net.minecraft.world.level.LevelHeightAccessor
 import net.minecraft.world.level.levelgen.NoiseColumn
 import net.minecraft.world.level.StructureManager
 import net.minecraft.world.level.biome.Biome
-import net.minecraft.world.level.biome.BiomeManager
-import net.minecraft.world.level.biome.BiomeResolver
+import net.minecraft.world.level.biome.NoiseBiomeResolver
 import net.minecraft.world.level.biome.BiomeSource
 import net.minecraft.world.level.biome.Climate
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.chunk.ChunkAccess
 import net.minecraft.world.level.chunk.ChunkGenerator
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState
-import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.level.levelgen.RandomState
 import net.minecraft.world.level.levelgen.blending.Blender
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext
 import net.minecraft.world.level.levelgen.structure.StructureSet
 import java.util.concurrent.CompletableFuture
+import java.util.function.BiConsumer
 
 /**
  * The `foundation:world_engine` chunk generator: a [Planet]'s height-field terrain, decorated afterwards by
@@ -41,7 +41,7 @@ class WorldEngineGenerator private constructor(val planet: Holder<Planet>, priva
         return super.createState(structureSets, randomState, seed)
     }
 
-    override fun buildTerrain(chunk: ChunkAccess, blender: Blender, randomState: RandomState, structures: StructureManager, biomeManager: BiomeManager,
+    override fun buildTerrain(chunk: ChunkAccess, blender: Blender, randomState: RandomState, structures: StructureManager,
         carverBiomeRegion: WorldGenRegion?, possibleBiomes: Set<Holder<Biome>>): CompletableFuture<ChunkAccess> =
         fillChunkAsync(chunk) {
             val primer = terrain.generate(chunk.pos.x, chunk.pos.z)
@@ -55,30 +55,22 @@ class WorldEngineGenerator private constructor(val planet: Holder<Planet>, priva
             }
         }
 
-    override fun getBaseHeight(x: Int, z: Int, type: Heightmap.Types, level: LevelHeightAccessor, randomState: RandomState): Int {
-        val ground = terrain.heightAt(x, z)
-        val sea = planet.value().sea
-        val top = if (sea != null && type.isOpaque().test(sea)) maxOf(ground, planet.value().seaLevel) else ground
-        return top + 1
-    }
-
     override fun getBaseColumn(x: Int, z: Int, level: LevelHeightAccessor, randomState: RandomState): NoiseColumn {
         val planet = planet.value()
         val ground = terrain.heightAt(x, z)
-        return NoiseColumn(level.minY, Array(level.height) { i ->
-            val y = level.minY + i
+        return noiseColumn(level.minY, level.height) { y ->
             when {
                 y == 0 -> planet.bedrock
                 y in 1..ground -> planet.stone
                 planet.sea != null && y in 1..planet.seaLevel -> planet.sea
                 else -> Blocks.AIR.defaultBlockState()
             }
-        })
+        }
     }
 
     override fun spawnOriginalMobs(region: WorldGenRegion) {}
 
-    override fun addDebugScreenInfo(info: MutableList<String>, randomState: RandomState, pos: BlockPos, samplerContext: SamplerContext) {}
+    override fun addDebugScreenInfo(addFact: BiConsumer<String, String>, randomState: RandomState, pos: BlockPos, samplerContext: SamplerContext) {}
 
     override fun getGenDepth() = Primer.HEIGHT
 
@@ -103,7 +95,7 @@ class PlanetBiomeSource(val planet: Holder<Planet>) : BiomeSource() {
 
     override fun collectPossibleBiomes() = planet.value().biomes.stream().map(PlanetBiome::biome).distinct()
 
-    override fun createResolver(sampler: Climate.Sampler) = BiomeResolver { x, _, z -> terrain.biomeAt((x shl 2) + 2, (z shl 2) + 2).biome }
+    override fun createResolver(sampler: Climate.Sampler) = NoiseBiomeResolver { x, _, z -> terrain.biomeAt((x shl 2) + 2, (z shl 2) + 2).biome }
 
     companion object {
         val CODEC: MapCodec<PlanetBiomeSource> = Planet.HOLDER_CODEC.fieldOf("planet").xmap(::PlanetBiomeSource, PlanetBiomeSource::planet)

@@ -9,18 +9,14 @@ import com.mojang.renderpearl.api.commands.RenderPass
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology
 import com.mojang.blaze3d.pipeline.RenderPipeline
 import com.mojang.renderpearl.api.textures.FilterMode
-import com.mojang.renderpearl.api.textures.GpuTextureView
 import host.bisquit.foundation.sky.Clouds
 import host.bisquit.foundation.sky.SkyColor
 import host.bisquit.foundation.sky.SkyData
 import host.bisquit.foundation.sky.SkyProfile
 import net.minecraft.client.CloudStatus
 import net.minecraft.client.Minecraft
-import net.minecraft.client.renderer.pipeline.RenderPipelines
-import net.minecraft.client.renderer.oit.OitRenderPassProvider
-import net.minecraft.client.renderer.oit.OitStage
 import net.minecraft.client.renderer.state.level.LevelRenderState
-import net.minecraft.client.renderer.texture.AbstractTexture
+import net.minecraft.client.renderer.texture.TextureHandle
 import net.minecraft.util.LightCoordsUtil
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.client.CustomCloudsRenderer
@@ -44,7 +40,7 @@ class SpaceCloudRenderer(private val profile: SkyProfile) : CustomCloudsRenderer
     private val layers = levels.map { Layer<Settings>() }
     private val baseLayer = Layer<BaseSettings>()
     private val draws = mutableListOf<Draw>()
-    private var texture: AbstractTexture? = null
+    private var texture: TextureHandle? = null
     private var cloudTicks = 0.0
     private var lastTicks: Long? = null
 
@@ -70,21 +66,13 @@ class SpaceCloudRenderer(private val profile: SkyProfile) : CustomCloudsRenderer
         return true
     }
 
-    override fun renderCloudsOit(levelRenderState: LevelRenderState, cloudStatus: CloudStatus, modelViewMatrix: Matrix4fc, stage: OitStage,
-        mainDepthTextureView: GpuTextureView, params: OitRenderPassProvider.Parameters): Boolean {
-        if (draws.isNotEmpty()) OitRenderPassProvider.createRenderPass(stage, { "Foundation clouds" }, params).use { pass ->
-            draw(pass, RenderPipelines.OIT_WEATHER.getPipeline(stage), modelViewMatrix)
-        }
-        return true
-    }
-
     private fun draw(pass: RenderPass, pipeline: RenderPipeline, view: Matrix4fc) {
         if (draws.isEmpty()) return
         val texture = texture ?: return
         val indices = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS)
         RenderSystem.bindDefaultUniforms(pass)
-        pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline))
-        pass.setUniform("Sampler0", texture.textureView, texture.sampler)
+        pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline, pass.activeSubpass()))
+        pass.setUniform("Sampler0", texture.textureView(), texture.sampler())
         pass.setUniform("Sampler2", Minecraft.getInstance().gameRenderer.lightmap(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR))
         for (draw in draws) {
             pass.setUniform("DynamicTransforms", RenderSystem.getDynamicUniforms().writeTransform(Matrix4f(view).mul(draw.pose), Vector4f(1f, 1f, 1f, draw.alpha)))

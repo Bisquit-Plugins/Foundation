@@ -1,17 +1,21 @@
 package host.bisquit.foundation.world.station
 
-import com.mojang.brigadier.arguments.IntegerArgumentType
-import com.mojang.brigadier.arguments.StringArgumentType
 import com.mojang.brigadier.context.CommandContext
 import host.bisquit.foundation.space.displayName
 import host.bisquit.foundation.world.travel.Journeys
 import host.bisquit.foundation.world.travel.RocketCargo
 import net.minecraft.commands.CommandSourceStack
 import net.minecraft.commands.Commands
-import net.minecraft.commands.SharedSuggestionProvider
+import net.minecraft.commands.CommandPermissionLevels
 import net.minecraft.commands.arguments.GameProfileArgument
+import net.minecraft.commands.arguments.IntegerArgument
+import net.minecraft.commands.arguments.StringArgument
+import net.minecraft.commands.suggestions.SuggestionContext
+import net.minecraft.commands.suggestions.SuggestionProviders
 import net.minecraft.network.chat.Component
+import net.minecraft.server.MinecraftServer
 import net.neoforged.neoforge.event.RegisterCommandsEvent
+import java.util.UUID
 
 /**
  * Any player may run `/ssinvite <player> | +all | -all` and `/ssuninvite <player>` for the
@@ -28,21 +32,25 @@ internal object StationCommands {
         )
         event.dispatcher.register(
             Commands.literal("ssuninvite").then(
-                Commands.argument("player", StringArgumentType.word())
-                    .suggests { context, builder -> SharedSuggestionProvider.suggest(invitedNames(context), builder) }
+                Commands.argument("player", StringArgument.word())
+                    .suggests(SuggestionProviders.serverOnly { server, context, builder ->
+                        SuggestionContext.suggest(invitedNames(server, context.source.entity()?.uuid), builder)
+                    })
                     .executes(::uninvite),
             ),
         )
         event.dispatcher.register(
-            Commands.literal("ssnewowner").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).then(
-                Commands.argument("station", IntegerArgumentType.integer(1))
+            Commands.literal("ssnewowner").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS)).then(
+                Commands.argument("station", IntegerArgument.integer(1))
                     .then(Commands.argument("player", GameProfileArgument.gameProfile()).executes(::changeOwner)),
             ),
         )
         event.dispatcher.register(
             Commands.literal("ssbuild").then(
-                Commands.argument("orbit", StringArgumentType.word())
-                    .suggests { _, builder -> SharedSuggestionProvider.suggest(StationOrbit.entries.map { it.serializedName }, builder) }
+                Commands.argument("orbit", StringArgument.word())
+                    .suggests(SuggestionProviders.serverOnly { _, _, builder ->
+                        SuggestionContext.suggest(StationOrbit.entries.map { it.serializedName }, builder)
+                    })
                     .executes(::build),
             ),
         )
@@ -50,7 +58,7 @@ internal object StationCommands {
 
     private fun build(context: CommandContext<CommandSourceStack>): Int {
         val player = context.source.playerOrException
-        val name = StringArgumentType.getString(context, "orbit")
+        val name = StringArgument.getString(context, "orbit")
         val orbit = StationOrbit.entries.find { it.serializedName == name }
             ?: return fail(context, Component.translatable("commands.foundation.ssbuild.unknown_orbit", name))
         if (!player.isCreative) return fail(context, Component.translatable("commands.foundation.ssbuild.not_creative"))
@@ -88,7 +96,7 @@ internal object StationCommands {
     private fun uninvite(context: CommandContext<CommandSourceStack>): Int {
         val owner = context.source.playerOrException
         val book = ServerStations.book(context.source.server)
-        val name = StringArgumentType.getString(context, "player")
+        val name = StringArgument.getString(context, "player")
         if (book.ownedBy(owner.uuid).isEmpty()) return notFound(context)
         if (!book.uninvite(owner.uuid, name)) {
             context.source.sendFailure(Component.translatable("commands.foundation.ssuninvite.no_player", "\"$name\""))
@@ -99,7 +107,7 @@ internal object StationCommands {
     }
 
     private fun changeOwner(context: CommandContext<CommandSourceStack>): Int {
-        val id = IntegerArgumentType.getInteger(context, "station")
+        val id = IntegerArgument.getInteger(context, "station")
         val owner = GameProfileArgument.getGameProfiles(context, "player").singleOrNull()
         val previous = owner?.let { ServerStations.book(context.source.server).changeOwner(id, it) }
         if (owner == null || previous == null) {
@@ -117,8 +125,8 @@ internal object StationCommands {
         return 0
     }
 
-    private fun invitedNames(context: CommandContext<CommandSourceStack>): List<String> {
-        val player = context.source.player ?: return listOf()
-        return ServerStations.book(context.source.server).ownedBy(player.uuid).flatMap { it.invited.values }.distinct()
+    private fun invitedNames(server: MinecraftServer, owner: UUID?): List<String> {
+        if (owner == null) return listOf()
+        return ServerStations.book(server).ownedBy(owner).flatMap { it.invited.values }.distinct()
     }
 }

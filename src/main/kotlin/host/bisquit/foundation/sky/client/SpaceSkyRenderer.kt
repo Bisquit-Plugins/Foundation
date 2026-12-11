@@ -2,7 +2,7 @@ package host.bisquit.foundation.sky.client
 
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.math.Axis
-import com.mojang.renderpearl.api.buffers.GpuBufferSlice
+import com.mojang.renderpearl.api.commands.RenderPass
 import host.bisquit.foundation.admin.AdminConfig
 import host.bisquit.foundation.sky.Blend
 import host.bisquit.foundation.sky.ImageLight
@@ -24,19 +24,19 @@ import java.time.LocalDate
 private val halloween = LocalDate.now().let { it.monthValue == 10 && it.dayOfMonth >= 30 || it.monthValue == 11 && it.dayOfMonth <= 1 }
 
 /**
- * AsmodeusCore's sky for one [profile]: drawn from the [SkyFrame] extracted for this frame, through a [SkyCanvas], in
+ * AsmodeusCore's sky for one [profile]: prepared from the [SkyFrame] extracted for this frame, through a [SkyCanvas], in
  * place of vanilla's sky. A frame whose sky is hidden by fog, fluid or blindness draws nothing.
  */
 class SpaceSkyRenderer(override val profile: SkyProfile) : ProfileSkybox {
     private val special = BodySkyDrawing()
 
-    override fun renderSky(levelRenderState: LevelRenderState, skyRenderState: SkyRenderState, modelViewMatrix: Matrix4fc,
-        skyFog: GpuBufferSlice): Boolean {
-        val frame = levelRenderState.getRenderData(SkyFrame.KEY)
-        if (frame != null && frame.skyVisible) {
-            draw(canvas, frame.state)
-            canvas.draw(modelViewMatrix, skyFog)
-        }
+    override fun prepare(frame: SkyFrame) {
+        if (frame.skyVisible) canvas.prepare { draw(this, frame.state) }
+    }
+
+    override fun renderSky(renderPass: RenderPass, levelRenderState: LevelRenderState, skyRenderState: SkyRenderState,
+        modelViewMatrix: Matrix4fc): Boolean {
+        if (levelRenderState.getRenderData(SkyFrame.KEY)?.skyVisible == true) canvas.draw(renderPass, modelViewMatrix)
         return true
     }
 

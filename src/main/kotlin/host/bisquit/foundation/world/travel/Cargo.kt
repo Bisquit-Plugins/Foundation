@@ -2,6 +2,7 @@ package host.bisquit.foundation.world.travel
 
 import host.bisquit.foundation.fluid.SpaceFluids
 import host.bisquit.foundation.rocket.RocketEntity
+import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.Container
@@ -137,15 +138,12 @@ class CargoMenu(
         items.startOpen(inventory.player)
         val rows = (size - 3) / 9
         val shift = (rows - 4) * 18 + 19
-        for (row in 0 until rows) for (column in 0..8) addSlot(Slot(items, column + row * 9, 8 + column * 18, 18 + row * 18))
+        for (row in 0 until rows) for (column in 0..8) addSlot(Slot(items, column + row * 9, 8 + column * 18, 18 + row * 18, Slot.Section.CONTAINER))
         val y = (if (rows == 0) 24 else 26) + rows * 18
-        addSlot(Slot(items, size - 3, 125, y))
-        addSlot(Slot(items, size - 2, 143, y))
-        addSlot(Slot(items, size - 1, 75, y))
-        for (row in 0..2) for (column in 0..8) {
-            addSlot(Slot(inventory, 9 + row * 9 + column, 8 + column * 18, (if (rows == 0) 116 else 118) + row * 18 + shift))
-        }
-        for (column in 0..8) addSlot(Slot(inventory, column, 8 + column * 18, (if (rows == 0) 174 else 176) + shift))
+        addSlot(Slot(items, size - 3, 125, y, Slot.Section.CONTAINER))
+        addSlot(Slot(items, size - 2, 143, y, Slot.Section.CONTAINER))
+        addSlot(Slot(items, size - 1, 75, y, Slot.Section.CONTAINER))
+        addStandardInventorySlots(inventory, 8, (if (rows == 0) 116 else 118) + shift)
         addDataSlots(fuel)
     }
 
@@ -170,11 +168,13 @@ class CargoMenu(
         fun open(player: ServerPlayer, title: Component, hold: CargoHold, valid: (Player) -> Boolean) {
             val level = player.level()
             val items = hold.items
-            player.openMenu(SimpleMenuProvider({ id, inventory, _ -> CargoMenu(id, inventory, items, hold.fuelData) {
+            player.openMenu(object : SimpleMenuProvider({ id, inventory, _ -> CargoMenu(id, inventory, items, hold.fuelData) {
                 it.level() === level && hold.items === items && valid(it)
-            } }, title)) {
-                it.writeVarInt(hold.items.containerSize)
-            }
+            } }, title) {
+                override fun writeClientSideData(menu: AbstractContainerMenu, buffer: RegistryFriendlyByteBuf) {
+                    buffer.writeVarInt(items.containerSize)
+                }
+            })
         }
     }
 }

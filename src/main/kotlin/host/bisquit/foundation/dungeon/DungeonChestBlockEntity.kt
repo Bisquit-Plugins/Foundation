@@ -3,7 +3,7 @@ package host.bisquit.foundation.dungeon
 import host.bisquit.foundation.core.registry.ModSounds
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderGetter
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.entity.ContainerUser
 import net.minecraft.network.chat.Component
@@ -129,7 +129,7 @@ class DungeonChestBlockEntity(pos: BlockPos, state: BlockState) : ChestBlockEnti
 
     override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
     /** Clients only draw the lock: the treasure and loot seed stay on the server. */
-    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply { putBoolean("DungeonLocked", locked) }
+    override fun getUpdateTag(registries: HolderGetter.Provider) = CompoundTag().apply { putBoolean("DungeonLocked", locked) }
 
     companion object {
         /** Server chests only, so only the server thread touches it. */

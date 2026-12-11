@@ -18,6 +18,7 @@ import host.bisquit.foundation.world.physics.livingGravityMultiplier
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import host.bisquit.foundation.core.test.GameTest
+import net.minecraft.commands.ParseContext
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.entity.Entity
 import net.minecraft.server.permissions.LevelBasedPermissionSet
@@ -106,9 +107,11 @@ object GravityGameTests {
     @JvmStatic
     fun gravityCommandSwitchesEarthGravity(helper: GameTestHelper) {
         val player = AdminGameTests.mockPlayer(helper)
-        val dispatcher = player.level().server.commands.dispatcher
-        fun run(command: String, permission: PermissionSet = LevelBasedPermissionSet.GAMEMASTER) =
-            dispatcher.execute(command, player.createCommandSourceStack().withPermission(permission).withSuppressedOutput())
+        val commands = player.level().server.commands
+        fun run(command: String, permission: PermissionSet = LevelBasedPermissionSet.GAMEMASTER): Int {
+            val source = player.createCommandSourceStack().withPermission(permission).withSuppressedOutput()
+            return commands.parseBox().parse(command, ParseContext.of(source)).unpack().executeAll(source) { _, _, _ -> }
+        }
         val denied = try { run("gravity earth", permission = PermissionSet.NO_PERMISSIONS); false } catch (_: CommandSyntaxException) { true }
         helper.assertTrue(denied && !player.getData(Physics.earthGravity), "Non-operators must not change their gravity")
         run("gravity earth")

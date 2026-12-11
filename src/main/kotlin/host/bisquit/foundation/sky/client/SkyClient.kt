@@ -20,15 +20,21 @@ import net.minecraft.world.phys.Vec3
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.CustomSkyboxRenderer
 import net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent
-import net.neoforged.neoforge.client.event.RegisterCustomEnvironmentEffectRendererEvent
 import net.neoforged.neoforge.client.event.ViewportEvent
+import net.neoforged.neoforge.client.registries.NeoForgeClientRegistries
 import net.neoforged.neoforge.common.NeoForge
+import net.neoforged.neoforge.registries.RegisterEvent
 import kotlin.math.PI
 import kotlin.math.cos
 
-/** A skybox drawn from a [SkyState] of its [profile]; [SkyClient] extracts a [SkyFrame] for it every frame. */
+/**
+ * A skybox drawn from a [SkyState] of its [profile]; [SkyClient] extracts a [SkyFrame] for it every frame and hands it
+ * to [prepare] before any render pass opens.
+ */
 interface ProfileSkybox : CustomSkyboxRenderer {
     val profile: SkyProfile
+
+    fun prepare(frame: SkyFrame)
 }
 
 /** A sky's state for this frame; [skyVisible] is false where fog, fluid or blindness hides the sky. */
@@ -58,12 +64,16 @@ object SkyClient {
         NeoForge.EVENT_BUS.addListener(::fogDistance)
     }
 
-    private fun registerRenderers(event: RegisterCustomEnvironmentEffectRendererEvent) {
+    private fun registerRenderers(event: RegisterEvent) {
         for ((name, profile) in SkyData.profiles) {
             val id = Foundation.id(name)
-            event.registerSkyboxRenderer(id, SpaceSkyRenderer(profile))
-            if (profile.clouds == Clouds.BASE || profile.clouds == Clouds.LAYERED) event.registerCloudRenderer(id, SpaceCloudRenderer(profile))
-            if (profile.weather != Weather.VANILLA) event.registerWeatherEffectRenderer(id, SpaceWeatherRenderer(profile.weather))
+            event.register(NeoForgeClientRegistries.Keys.CUSTOM_SKYBOX_RENDERER, id) { SpaceSkyRenderer(profile) }
+            if (profile.clouds == Clouds.BASE || profile.clouds == Clouds.LAYERED) {
+                event.register(NeoForgeClientRegistries.Keys.CUSTOM_CLOUDS_RENDERER, id) { SpaceCloudRenderer(profile) }
+            }
+            if (profile.weather != Weather.VANILLA) {
+                event.register(NeoForgeClientRegistries.Keys.CUSTOM_WEATHER_EFFECT_RENDERER, id) { SpaceWeatherRenderer(profile.weather) }
+            }
         }
     }
 
@@ -75,13 +85,15 @@ object SkyClient {
         val sky = renderState.customSkyboxRenderer as? ProfileSkybox ?: return
         val camera = event.camera
         val state = SkyState(level, sky.profile, renderState.worldPartialTicks, camera.position())
-        renderState.setRenderData(SkyFrame.KEY, SkyFrame(state, skyVisible(camera)))
+        val frame = SkyFrame(state, skyVisible(camera))
+        renderState.setRenderData(SkyFrame.KEY, frame)
+        sky.prepare(frame)
         (renderState.customWeatherEffectRenderer as? SpaceWeatherRenderer)?.extract(level, state, renderState)
     }
 
     private fun skyVisible(camera: Camera): Boolean {
         val entity = camera.entity()
-        return !Minecraft.getInstance().gui.hud.bossOverlay.shouldCreateWorldFog() && camera.fluidInCamera == FogType.NONE &&
+        return !Minecraft.getInstance().gui.hud.bossOverlay.shouldCreateWorldFog() && camera.fogType == FogType.NONE &&
             !FluidClient.submerged(camera) && !(entity is LivingEntity && (entity.hasEffect(MobEffects.BLINDNESS) || entity.hasEffect(MobEffects.DARKNESS)))
     }
 
@@ -93,7 +105,7 @@ object SkyClient {
 
     /** Mars dust storms and Barnarda C1's frozen storms grey the fog toward 40% of its color as they strengthen. */
     private fun fogColor(event: ViewportEvent.ComputeFogColor) {
-        if (event.camera.fluidInCamera != FogType.NONE || FluidClient.submerged(event.camera)) return
+        if (event.camera.fogType != FogType.NONE || FluidClient.submerged(event.camera)) return
         val state = state(event) ?: return
         var color = state.color(state.profile.fog)
         if ((state.profile.density == FogDensity.MARS || state.profile.density == FogDensity.BARNARDA_C1) && state.rain > 0f) {
