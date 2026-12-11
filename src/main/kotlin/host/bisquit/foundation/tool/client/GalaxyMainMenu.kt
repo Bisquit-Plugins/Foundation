@@ -83,7 +83,11 @@ internal class GalaxyMainMenu : TitleScreen() {
         showPanorama(VANILLA_PANORAMA)
     }
 
-    private fun showPanorama(source: Identifier) = minecraft.textureManager.registerProvider(VANILLA_PANORAMA, CubeMapFrom(source))
+    /** Loads the cube map at once: the panorama draws inside a render pass, where uploading a texture is not allowed. */
+    private fun showPanorama(source: Identifier) = with(minecraft.textureManager) {
+        registerProvider(VANILLA_PANORAMA, CubeMapFrom(source))
+        getTexture(VANILLA_PANORAMA)
+    }
 
     /** Loads the cube map registered under another id from the six faces of [source]. */
     private class CubeMapFrom(private val source: Identifier, private val cubeMap: CubemapTextureProvider = CubemapTextureProvider()) :
