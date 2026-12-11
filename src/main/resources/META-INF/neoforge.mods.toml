@@ -15,7 +15,7 @@ config = "foundation.mixins.json"
 [[dependencies.${mod_id}]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.4,)"
+versionRange = "[${neo_version},)"
 ordering = "NONE"
 side = "BOTH"
 

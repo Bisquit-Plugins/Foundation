@@ -153,7 +153,7 @@ tasks.jar {
 }
 
 tasks.processResources {
-    val props = mapOf("mod_id" to modId, "mod_version" to modVersion)
+    val props = mapOf("mod_id" to modId, "mod_version" to modVersion, "neo_version" to project.property("neo_version") as String)
     inputs.properties(props)
     filesMatching("META-INF/neoforge.mods.toml") { expand(props) }
     // iCloud leaves conflict copies such as "stone 2.json", which the game rejects
