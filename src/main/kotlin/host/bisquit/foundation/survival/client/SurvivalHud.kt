@@ -2,6 +2,8 @@ package host.bisquit.foundation.survival.client
 
 import host.bisquit.foundation.admin.AdminConfig
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.content.oxygen
+import host.bisquit.foundation.content.oxygenCapacity
 import host.bisquit.foundation.oxygen.Air
 import host.bisquit.foundation.oxygen.environment
 import host.bisquit.foundation.player.GearSlot
@@ -112,8 +114,8 @@ internal object SurvivalHud {
 
     /** The empty part of a tank gauge, 0 (full) to 90 (empty). */
     private fun emptiness(tank: ItemStack): Int {
-        if (tank.isEmpty || tank.maxDamage == 0) return 90
-        val shown = Mth.floor((tank.maxDamage - tank.damageValue) / (tank.maxDamage / 90f))
+        if (tank.isEmpty || tank.oxygenCapacity == 0) return 90
+        val shown = Mth.floor(tank.oxygen / (tank.oxygenCapacity / 90f))
         return if (shown <= 0) 90 else 90 - shown
     }
 

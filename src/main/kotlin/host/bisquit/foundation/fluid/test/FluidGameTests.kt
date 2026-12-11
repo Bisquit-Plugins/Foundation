@@ -2,6 +2,7 @@ package host.bisquit.foundation.fluid.test
 
 import com.google.gson.JsonParser
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.content.oxygenCapacity
 import host.bisquit.foundation.fluid.CanisterItem
 import host.bisquit.foundation.fluid.GasFluid
 import host.bisquit.foundation.fluid.SpaceFluids
@@ -268,7 +269,7 @@ object FluidGameTests {
         gear[GearSlot.MASK] = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("oxygen_mask")))
         gear[GearSlot.GEAR] = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("oxygen_gear")))
         val tank = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("light_oxygen_tank")))
-        tank.damageValue = tank.maxDamage
+        tank.damageValue = tank.oxygenCapacity
         gear[GearSlot.LEFT_TANK] = tank
         gas.entityInside(helper.level, helper.absolutePos(BlockPos.ZERO), player, InsideBlockEffectApplier.NOOP, true)
         helper.assertTrue(player.hasEffect(MobEffects.BLINDNESS) && !player.hasEffect(MobEffects.POISON),

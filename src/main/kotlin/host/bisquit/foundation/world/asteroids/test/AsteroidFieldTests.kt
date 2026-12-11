@@ -10,6 +10,7 @@ import host.bisquit.foundation.world.asteroids.AsteroidFields
 import host.bisquit.foundation.world.asteroids.AsteroidTerrain
 import host.bisquit.foundation.world.asteroids.asteroidCentersForChunk
 import host.bisquit.foundation.world.asteroids.nearestAsteroid
+import host.bisquit.foundation.world.terrain.columnState
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Holder
 import net.minecraft.core.registries.Registries
@@ -41,7 +42,7 @@ object AsteroidFieldTests {
                 val x = chunk.minBlockX + dx
                 val z = chunk.minBlockZ
                 val column = generator.getBaseColumn(x, z, helper.level, randomState)
-                helper.assertTrue((0 until 256).all { column.getBlock(it) == expected[x, it, z] },
+                helper.assertTrue((0 until 256).all { column.getBlock(it) == columnState(expected[x, it, z]) },
                     "Reseeding must invalidate every cached asteroid column")
             }
         }

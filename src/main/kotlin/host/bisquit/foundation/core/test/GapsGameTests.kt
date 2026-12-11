@@ -1,6 +1,7 @@
 package host.bisquit.foundation.core.test
 
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.content.oxygenCapacity
 import host.bisquit.foundation.energy.EnergyFeature
 import host.bisquit.foundation.fluid.CanisterItem
 import host.bisquit.foundation.fluid.SpaceFluids
@@ -129,7 +130,7 @@ object GapsGameTests {
         gas.defaultBlockState().entityInside(helper.level, helper.absolutePos(BlockPos(5, 1, 5)), player, InsideBlockEffectApplier.NOOP, true)
         helper.assertTrue(player.hasEffect(MobEffects.BLINDNESS) && !player.hasEffect(MobEffects.POISON) && tank.damageValue == 1,
             "Tank oxygen must prevent gas poisoning and consume one unit every ten ticks")
-        tank.damageValue = tank.maxDamage
+        tank.damageValue = tank.oxygenCapacity
         gas.defaultBlockState().entityInside(helper.level, helper.absolutePos(BlockPos(5, 1, 5)), player, InsideBlockEffectApplier.NOOP, true)
         helper.assertTrue(player.hasEffect(MobEffects.POISON), "Empty oxygen tanks must not protect from gas")
         helper.succeed()

@@ -1,6 +1,7 @@
 package host.bisquit.foundation.oxygen
 
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.content.oxygen
 import host.bisquit.foundation.energy.EnergyBuffer
 import host.bisquit.foundation.energy.energyHandler
 import host.bisquit.foundation.energy.gj
@@ -178,14 +179,14 @@ class OxygenProcessor(pos: BlockPos, state: BlockState, val decompress: Boolean)
 
     private fun tankSlot() = MachineSlot(
         mayPlace = { isTank(it) || decompress && it.`is`(Protection.INFINITE_OXYGEN) },
-        insert = { if (decompress) isTank(it) && it.damageValue < it.maxDamage else isTank(it) && it.damageValue > 1 },
+        insert = { if (decompress) isTank(it) && it.oxygen > 0 else isTank(it) && it.damageValue > 1 },
         extract = true, limit = 1,
-        canExtract = { isTank(it) && if (decompress) it.damageValue == it.maxDamage else it.damageValue == 0 },
+        canExtract = { isTank(it) && if (decompress) it.oxygen == 0 else it.damageValue == 0 },
     )
 
     private fun canTransfer(): Boolean {
         val stack = inventory[0]
-        return if (decompress) fluidTank.space > 0 && (isTank(stack) && stack.damageValue < stack.maxDamage || stack.`is`(Protection.INFINITE_OXYGEN))
+        return if (decompress) fluidTank.space > 0 && (isTank(stack) && stack.oxygen > 0 || stack.`is`(Protection.INFINITE_OXYGEN))
         else oxygen > 0 && isTank(stack) && stack.damageValue > 0
     }
 

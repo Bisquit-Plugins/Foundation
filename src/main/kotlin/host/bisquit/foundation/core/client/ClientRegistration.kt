@@ -26,6 +26,8 @@ import net.neoforged.neoforge.registries.RegisterEvent
 /**
  * Menu screens, renderers and particle providers live in client registries, each entry under the id of the menu,
  * entity, block entity or particle type it serves. These register them in the shape of the old registration events.
+ * A client registry refuses one value under two ids, and Kotlin shares one instance of a lambda that captures
+ * nothing, so each entry is wrapped in its own instance.
  */
 object ClientRegistration {
     fun screens(bus: IEventBus, block: (Screens) -> Unit) = bus.addListener { event: RegisterEvent ->
@@ -42,22 +44,28 @@ object ClientRegistration {
 
     class Screens(private val event: RegisterEvent) {
         fun <M : AbstractContainerMenu, S> register(type: MenuType<M>, constructor: MenuScreens.ScreenConstructor<M, S>) where S : Screen, S : MenuAccess<M> =
-            event.register(ClientRegistries.MENU_SCREEN, id(BuiltInRegistries.MENU, type)) { constructor }
+            event.register(ClientRegistries.MENU_SCREEN, id(BuiltInRegistries.MENU, type)) {
+                MenuScreens.ScreenConstructor<M, S> { menu, inventory, title -> constructor.create(menu, inventory, title) }
+            }
     }
 
     class Renderers(private val event: RegisterEvent) {
         fun <E : Entity> registerEntityRenderer(type: EntityType<out E>, provider: EntityRendererProvider<E>) =
-            event.register(ClientRegistries.ENTITY_RENDERER, id(BuiltInRegistries.ENTITY_TYPE, type)) { provider }
+            event.register(ClientRegistries.ENTITY_RENDERER, id(BuiltInRegistries.ENTITY_TYPE, type)) { EntityRendererProvider<E> { provider.create(it) } }
 
         fun <B : BlockEntity, S : BlockEntityRenderState> registerBlockEntityRenderer(
             type: BlockEntityType<out B>,
             provider: BlockEntityRendererProvider<B, S>,
-        ) = event.register(ClientRegistries.BLOCK_ENTITY_RENDERER, id(BuiltInRegistries.BLOCK_ENTITY_TYPE, type)) { provider }
+        ) = event.register(ClientRegistries.BLOCK_ENTITY_RENDERER, id(BuiltInRegistries.BLOCK_ENTITY_TYPE, type)) {
+            BlockEntityRendererProvider<B, S> { provider.create(it) }
+        }
     }
 
     class Particles(private val event: RegisterEvent) {
         fun <T : ParticleOptions> registerSpecial(type: ParticleType<T>, provider: ParticleProvider<T>) =
-            event.register(ClientRegistries.PARTICLE_PROVIDER, id(BuiltInRegistries.PARTICLE_TYPE, type)) { provider }
+            event.register(ClientRegistries.PARTICLE_PROVIDER, id(BuiltInRegistries.PARTICLE_TYPE, type)) {
+                ParticleProvider<T> { options, level, x, y, z, dx, dy, dz, random -> provider.createParticle(options, level, x, y, z, dx, dy, dz, random) }
+            }
 
         fun <T : ParticleOptions> registerSpriteSet(type: ParticleType<T>, registration: ParticleResources.SpriteParticleRegistration<T>) =
             event.register(ClientRegistries.PARTICLE_PROVIDER, id(BuiltInRegistries.PARTICLE_TYPE, type)) {

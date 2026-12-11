@@ -32,11 +32,17 @@ fun fillChunkAsync(chunk: ChunkAccess, fill: () -> Unit): CompletableFuture<Chun
  */
 fun noiseColumn(minY: Int, height: Int, block: (Int) -> BlockState) = NoiseColumn(minY, height).apply {
     for (y in minY until minY + height) {
-        val state = block(y)
-        when {
-            state.isAir -> {}
-            state.fluidState.isEmpty -> setSolid(y)
+        when (val state = columnState(block(y))) {
+            NoiseColumn.AIR -> {}
+            null -> setSolid(y)
             else -> setFluid(y, state)
         }
     }
+}
+
+/** What a [noiseColumn] keeps of [state]: [NoiseColumn.AIR], the state itself if it holds a fluid, or [NoiseColumn.SOLID]. */
+fun columnState(state: BlockState): BlockState? = when {
+    state.isAir -> NoiseColumn.AIR
+    state.fluidState.isEmpty -> NoiseColumn.SOLID
+    else -> state
 }

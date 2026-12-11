@@ -18,7 +18,7 @@ object ExtraTags {
     internal val blocks = linkedMapOf<TagKey<Block>, MutableSet<Identifier>>()
     internal val entities = linkedMapOf<TagKey<EntityType<*>>, MutableSet<Identifier>>()
 
-    /** [ids] are paths in this mod's namespace, or full ids containing a colon. */
+    /** [ids] are paths in this mod's namespace, or full ids containing a colon. With none, the tag is written empty. */
     fun item(tag: TagKey<Item>, vararg ids: String) {
         items.getOrPut(tag, ::linkedSetOf) += ids.map(::resolve)
     }

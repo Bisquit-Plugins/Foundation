@@ -4,6 +4,7 @@ import host.bisquit.foundation.content.OxygenTankItem
 import host.bisquit.foundation.content.armorMaterial
 import host.bisquit.foundation.content.description
 import host.bisquit.foundation.content.equipmentAsset
+import host.bisquit.foundation.content.oxygenCapacity
 import host.bisquit.foundation.content.repairsArmor
 import host.bisquit.foundation.content.toolMaterial
 import host.bisquit.foundation.content.gs.exo.yellowFruitFood
@@ -155,9 +156,9 @@ object CoreItems : ContentModule("core_items") {
 
     val OXYGEN_MASK = item("oxygen_mask", properties(), Tab.GEAR)
     val OXYGEN_GEAR = item("oxygen_gear", properties(), Tab.GEAR)
-    val LIGHT_OXYGEN_TANK = item("light_oxygen_tank", Tab.GEAR) { OxygenTankItem(properties().durability(900)) }
-    val MEDIUM_OXYGEN_TANK = item("medium_oxygen_tank", Tab.GEAR) { OxygenTankItem(properties().durability(1800)) }
-    val HEAVY_OXYGEN_TANK = item("heavy_oxygen_tank", Tab.GEAR) { OxygenTankItem(properties().durability(2700)) }
+    val LIGHT_OXYGEN_TANK = item("light_oxygen_tank", Tab.GEAR) { OxygenTankItem(properties().oxygenCapacity(900)) }
+    val MEDIUM_OXYGEN_TANK = item("medium_oxygen_tank", Tab.GEAR) { OxygenTankItem(properties().oxygenCapacity(1800)) }
+    val HEAVY_OXYGEN_TANK = item("heavy_oxygen_tank", Tab.GEAR) { OxygenTankItem(properties().oxygenCapacity(2700)) }
     val INFINITE_OXYGEN = item("infinite_oxygen", Tab.GEAR) {
         object : Item(properties().durability(1001).setNoCombineRepair()
             .description("infinite", color = ChatFormatting.DARK_GREEN)

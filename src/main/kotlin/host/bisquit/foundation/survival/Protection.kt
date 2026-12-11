@@ -2,6 +2,7 @@ package host.bisquit.foundation.survival
 
 import com.mojang.serialization.Codec
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.content.oxygen
 import host.bisquit.foundation.player.GearInventory
 import host.bisquit.foundation.player.PlayerFeature
 import net.minecraft.core.registries.Registries
@@ -51,7 +52,7 @@ object Protection {
 
     fun thermalStrength(stack: ItemStack): Int = stack.item.builtInRegistryHolder().getData(THERMAL_PADDING) ?: 0
 
-    fun hasOxygen(tank: ItemStack) = !tank.isEmpty && (tank.`is`(INFINITE_OXYGEN) || tank.damageValue < tank.maxDamage)
+    fun hasOxygen(tank: ItemStack) = !tank.isEmpty && (tank.`is`(INFINITE_OXYGEN) || tank.oxygen > 0)
 
     private fun itemTag(name: String): TagKey<Item> = TagKey.create(Registries.ITEM, Foundation.id(name))
 }

@@ -1,21 +1,18 @@
 package host.bisquit.foundation.suit
 
-import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.content.toolMaterial
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Holder
 import net.minecraft.core.component.DataComponents
-import net.minecraft.core.registries.Registries
 import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.tags.BlockTags
-import net.minecraft.tags.TagKey
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
-import net.minecraft.world.item.ToolMaterial
 import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.item.component.TooltipDisplay
 import net.minecraft.world.item.component.Weapon
@@ -48,7 +45,7 @@ internal fun tickPlasma(stack: ItemStack, entity: Entity) {
     stack.damageValue = 0
 }
 
-private val PLASMA = ToolMaterial(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1500, 8f, 8f, 1, TagKey.create(Registries.ITEM, Foundation.id("plasma_tool_materials")))
+private val PLASMA = toolMaterial(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1500, 8f, 8f, 1)
 
 /**
  * A plasma tool: it heats with use and stops working at [maxHeat], wears instead of breaking, and refills its charge

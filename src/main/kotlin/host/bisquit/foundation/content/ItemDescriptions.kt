@@ -26,9 +26,22 @@ fun Item.Properties.burnTime(ticks: Int): Item.Properties = component(
     CookingFuel(ResolvableInt.Constant(ticks), ResolvableFloat.fromKey(ContextFloatProviders.COOKING_DEFAULT_SPEED_MULTIPLIER)),
 )
 
-/** Oxygen tanks use damage as their fill gauge and must never be repaired or enchanted. */
+/**
+ * Oxygen tanks use damage as their fill gauge and must never be repaired or enchanted. A stack whose damage reaches its
+ * max is invalid, so a tank's max damage is one more than its capacity and an empty tank sits one below the max.
+ */
 open class OxygenTankItem(properties: Properties) : Item(properties.setNoCombineRepair()) {
+    override fun setDamage(stack: ItemStack, damage: Int) = super.setDamage(stack, damage.coerceAtMost(getMaxDamage(stack) - 1))
+
     override fun appendHoverText(stack: ItemStack, context: TooltipContext, display: TooltipDisplay, tooltip: Consumer<Component>, flag: TooltipFlag) {
-        tooltip.accept(Component.translatable("tooltip.foundation.content.oxygen_remaining").append(": ${stack.maxDamage - stack.damageValue}"))
+        tooltip.accept(Component.translatable("tooltip.foundation.content.oxygen_remaining").append(": ${stack.oxygen}"))
     }
 }
+
+fun Item.Properties.oxygenCapacity(capacity: Int): Item.Properties = durability(capacity + 1)
+
+/** The oxygen an [OxygenTankItem] holds when full. */
+val ItemStack.oxygenCapacity get() = (maxDamage - 1).coerceAtLeast(0)
+
+/** The oxygen left in an [OxygenTankItem]. */
+val ItemStack.oxygen get() = (oxygenCapacity - damageValue).coerceAtLeast(0)
