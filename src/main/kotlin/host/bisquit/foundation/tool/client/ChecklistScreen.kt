@@ -50,7 +50,7 @@ internal class ChecklistScreen(initial: ChecklistState) : Screen(Component.trans
                 }
                 override fun extractContents(graphics: GuiGraphicsExtractor) {
                     val selected = row.key in checked
-                    graphics.blit(GuiPipeline.TEXTURED, texture, x, y - if (selected) 7 else 0, (194 + if (isHoveredOrFocused) 12 else 0).toFloat(),
+                    graphics.blit(GuiPipeline.TEXTURED, texture, x, y - if (selected) 7 else 0, (194 + if (isHighlighted) 12 else 0).toFloat(),
                         if (selected) 9f else 0f, if (selected) 12 else 9, if (selected) 16 else 9, 256, 256)
                     graphics.textWithWordWrap(font, message, x + 12, y, 100, 0xFF050505.toInt(), false)
                 }
@@ -70,7 +70,7 @@ internal class ChecklistScreen(initial: ChecklistState) : Screen(Component.trans
         Component.literal(if (forward) ">" else "<")) {
         override fun onPress(input: InputWithModifiers) = action()
         override fun extractContents(graphics: GuiGraphicsExtractor) {
-            graphics.blit(GuiPipeline.TEXTURED, texture, x, y, if (isHoveredOrFocused) 23f else 0f, if (forward) 192f else 205f, 23, 13, 256, 256)
+            graphics.blit(GuiPipeline.TEXTURED, texture, x, y, if (isHighlighted) 23f else 0f, if (forward) 192f else 205f, 23, 13, 256, 256)
         }
         override fun updateWidgetNarration(output: NarrationElementOutput) { defaultButtonNarrationText(output) }
     }

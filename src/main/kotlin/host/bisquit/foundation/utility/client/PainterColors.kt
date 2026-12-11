@@ -7,6 +7,7 @@ import host.bisquit.foundation.player.PlayerFeature
 import host.bisquit.foundation.utility.PainterBlockEntity
 import host.bisquit.foundation.utility.UtilityFeature
 import net.minecraft.client.Minecraft
+import net.minecraft.client.core.registries.ClientRegistries
 import net.minecraft.client.color.block.BlockTintSource
 import net.minecraft.client.color.item.ItemTintSource
 import net.minecraft.client.multiplayer.ClientLevel
@@ -18,6 +19,7 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent
+import net.neoforged.neoforge.registries.RegisterEvent
 
 /** The local player's paint: glass by kind from their palette, lighting panels in their panel color. */
 internal object PainterColors {
@@ -43,7 +45,7 @@ internal object PainterColors {
             val blocks = BuiltInRegistries.BLOCK.filter { it is SpaceGlassBlock || PainterBlockEntity.isLightingPanel(it) }
             event.register(listOf(Blocks), *blocks.toTypedArray())
         }
-        bus.addListener { event: RegisterColorHandlersEvent.ItemTintSources -> event.register(Foundation.id("painter"), Items.CODEC) }
+        bus.addListener { event: RegisterEvent -> event.register(ClientRegistries.ITEM_TINT_SOURCE_TYPE, Foundation.id("painter")) { Items.CODEC } }
     }
 
     fun tick(client: Minecraft) {

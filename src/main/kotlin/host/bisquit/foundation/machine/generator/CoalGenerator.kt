@@ -70,7 +70,7 @@ class CoalGeneratorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockE
         fun burnTime(stack: ItemStack) = when {
             stack.`is`(Items.COAL) -> 320
             stack.`is`(Items.CHARCOAL) -> 160
-            stack.`is`(Tags.Items.STORAGE_BLOCKS_COAL) -> 3200
+            stack.`is`(Tags.BlockItems.STORAGE_BLOCKS_COAL.item()) -> 3200
             stack.`is`(CHARCOAL_BLOCKS) -> 1600
             stack.`is`(COAL_DUSTS) -> 220
             stack.`is`(CHARCOAL_DUSTS) -> 120

@@ -19,7 +19,7 @@ import java.util.Collections
 import java.util.WeakHashMap
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderGetter
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.sounds.SoundSource
 import net.minecraft.util.RandomSource
@@ -30,6 +30,7 @@ import net.minecraft.core.component.DataComponents
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
+import net.minecraft.world.item.component.FireworkExplosion
 import net.minecraft.world.item.crafting.CraftingInput
 import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.item.crafting.RecipeType
@@ -150,7 +151,7 @@ class PainterBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(
         level?.sendBlockUpdated(worldPosition, blockState, blockState, Block.UPDATE_CLIENTS)
     }
 
-    private fun sample(stack: ItemStack): Int? = stack.get(DataComponents.DYE)?.fireworkColor
+    private fun sample(stack: ItemStack): Int? = stack.get(DataComponents.DYE)?.let(FireworkExplosion::defaultFireworkTint)
         ?: (stack.item as? BlockItem)?.let { item -> level?.let { item.block.defaultBlockState().getMapColor(it, worldPosition).col } }
 
     private fun paint(player: Player?) {
@@ -175,7 +176,7 @@ class PainterBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(
         level?.let { loaded.getOrPut(it) { mutableSetOf() }.add(this) }
     }
     override fun setRemoved() { level?.let { loaded[it]?.remove(this) }; super.setRemoved() }
-    override fun getUpdateTag(registries: HolderLookup.Provider) = super.getUpdateTag(registries).apply {
+    override fun getUpdateTag(registries: HolderGetter.Provider) = super.getUpdateTag(registries).apply {
         putInt("glass", glass)
         putInt("clearGlass", clearGlass)
         putInt("strongGlass", strongGlass)

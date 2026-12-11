@@ -3,7 +3,7 @@ package host.bisquit.foundation.utility
 import host.bisquit.foundation.content.core.blocks.PlatformCorner
 import host.bisquit.foundation.space.celestialBody
 import net.minecraft.core.BlockPos
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderGetter
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.BlockGetter
@@ -203,7 +203,7 @@ class PlatformBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity
     }
 
     override fun broken() = reset()
-    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
+    override fun getUpdateTag(registries: HolderGetter.Provider) = CompoundTag().apply {
         putBoolean("Moving", moving)
         putFloat("MovingY", movingY)
         putBoolean("Lit", lit)

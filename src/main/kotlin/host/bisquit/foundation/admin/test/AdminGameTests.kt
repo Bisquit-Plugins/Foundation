@@ -24,6 +24,7 @@ import host.bisquit.foundation.survival.SurvivalState
 import host.bisquit.foundation.world.spawning.meteorInterval
 import io.netty.channel.ChannelFutureListener
 import io.netty.channel.embedded.EmbeddedChannel
+import net.minecraft.commands.ParseContext
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import host.bisquit.foundation.core.test.GameTest
@@ -48,6 +49,7 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.storage.LevelData
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.common.NeoForge
+import net.neoforged.neoforge.common.command.CommandSourceSuggestionContext
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent
 import net.neoforged.neoforge.event.entity.player.PlayerEvent
 import java.util.UUID
@@ -85,9 +87,7 @@ object AdminGameTests {
         run(player, "emergencykit")
         helper.assertTrue(player.inventory.countItem(stack("emergency_kit").item) == 1, "Kit command must give an emergency kit")
         for (command in listOf("emergencykit", "gcinv clear admin-test", "dimensiontp sun", "astrominer reset", "houston admin-test")) {
-            val dispatcher = player.level().server.commands.dispatcher
-            val parsed = dispatcher.parse(command, player.createCommandSourceStack().withPermission(LevelBasedPermissionSet.ALL).withSuppressedOutput())
-            val denied = try { dispatcher.execute(parsed); false } catch (_: CommandSyntaxException) { true }
+            val denied = try { run(player, command, LevelBasedPermissionSet.ALL); false } catch (_: CommandSyntaxException) { true }
             helper.assertTrue(denied, "Non-operators must not run $command")
         }
         helper.assertTrue(player.inventory.countItem(stack("emergency_kit").item) == 1, "Denied kit command must not give an item")
@@ -100,9 +100,7 @@ object AdminGameTests {
         val before = player.position()
         val refused = try { run(player, "dimensiontp foundation:sun"); false } catch (_: CommandSyntaxException) { true }
         helper.assertTrue(refused && player.position() == before, "A body with no destination must be refused without moving")
-        val dispatcher = player.level().server.commands.dispatcher
-        val source = player.createCommandSourceStack().withPermission(LevelBasedPermissionSet.GAMEMASTER)
-        fun suggested(typed: String) = dispatcher.getCompletionSuggestions(dispatcher.parse("dimensiontp $typed", source)).join().list.map { it.text }
+        fun suggested(typed: String) = suggestions(player, "dimensiontp $typed")
         helper.assertTrue("foundation:overworld" in suggested("foundation:") && "overworld" in suggested(""),
             "Reachable bodies must be suggested, with the namespace only once it is typed")
         helper.assertTrue("foundation:sun" !in suggested("foundation:"), "A body with no loaded destination must not be suggested")
@@ -119,12 +117,11 @@ object AdminGameTests {
     fun teleportWithLanderArrivesFromTheSky(helper: GameTestHelper) = withPlayer(helper) { player ->
         helper.assertTrue(run(player, "dimensiontp overworld lander_enabled") == 1 && player.y == 250.0,
             "With the lander option the player must arrive from the sky as after a flight, got y ${player.y}")
-        val dispatcher = player.level().server.commands.dispatcher
         val source = player.createCommandSourceStack().withPermission(LevelBasedPermissionSet.GAMEMASTER)
-        val suggested = dispatcher.getCompletionSuggestions(dispatcher.parse("dimensiontp mars lander_enabled ", source)).join().list.map { it.text }
+        val suggested = suggestions(player, "dimensiontp mars lander_enabled ")
         helper.assertTrue((1..6).all { "t$it" in suggested }, "The Mars landers t1 to t6 must be suggested after the lander option, got $suggested")
         for (command in listOf("mars lander_enabled t6", "mars lander_enabled t2 admin-test", "mars admin-test lander_enabled t4")) {
-            val parsed = dispatcher.parse("dimensiontp $command", source)
+            val parsed = source.server.commands.parseBox().parse("dimensiontp $command", ParseContext.of(source)).parseResults
             helper.assertTrue(parsed.exceptions.isEmpty() && !parsed.reader.canRead() && parsed.context.command != null, "`dimensiontp $command` must parse")
         }
         helper.succeed()
@@ -228,8 +225,15 @@ object AdminGameTests {
         helper.succeed()
     }
 
-    private fun run(player: ServerPlayer, command: String, permission: PermissionSet = LevelBasedPermissionSet.GAMEMASTER): Int =
-        player.level().server.commands.dispatcher.execute(command, player.createCommandSourceStack().withPermission(permission).withSuppressedOutput())
+    private fun run(player: ServerPlayer, command: String, permission: PermissionSet = LevelBasedPermissionSet.GAMEMASTER): Int {
+        val source = player.createCommandSourceStack().withPermission(permission).withSuppressedOutput()
+        return source.server.commands.parseBox().parse(command, ParseContext.of(source)).unpack().executeAll(source) { _, _, _ -> }
+    }
+
+    private fun suggestions(player: ServerPlayer, command: String): List<String> {
+        val source = CommandSourceSuggestionContext(player.createCommandSourceStack().withPermission(LevelBasedPermissionSet.GAMEMASTER))
+        return player.level().server.commands.suggestionBox().parse(command, source).computeSuggestions().join().list.map { it.text }
+    }
 
     internal fun mockPlayer(helper: GameTestHelper): ServerPlayer {
         val level = helper.level

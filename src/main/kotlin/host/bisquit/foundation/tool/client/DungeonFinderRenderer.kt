@@ -3,18 +3,19 @@ package host.bisquit.foundation.tool.client
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.serialization.MapCodec
 import host.bisquit.foundation.Foundation
+import net.minecraft.client.core.registries.ClientRegistries
 import net.minecraft.client.renderer.SubmitNodeCollector
 import net.minecraft.client.renderer.rendertype.RenderType
 import net.minecraft.client.renderer.rendertype.RenderTypes
 import net.minecraft.client.renderer.special.SpecialModelRenderer
 import net.minecraft.world.item.ItemStack
-import net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent
+import net.neoforged.neoforge.registries.RegisterEvent
 import org.joml.Vector3f
 import org.joml.Vector3fc
 import java.util.function.Consumer
 
-internal fun finderRenderer(event: RegisterSpecialModelRendererEvent) {
-    event.register(Foundation.id("dungeon_finder"), DungeonFinderRenderer.Unbaked.CODEC)
+internal fun finderRenderer(event: RegisterEvent) {
+    event.register(ClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, Foundation.id("dungeon_finder")) { DungeonFinderRenderer.Unbaked.CODEC }
 }
 
 /** Draws the compass frame from the original strip; the item's base model keeps its display transforms. */

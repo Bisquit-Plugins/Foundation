@@ -281,7 +281,7 @@ internal object TourDriver {
             "scroll" -> checkNotNull(screen).mouseScrolled(args[0].toDouble(), args[1].toDouble(), 0.0, args[2].toDouble())
             "key" -> {
                 val key = InputConstants.getKey("key.keyboard.${args[0]}")
-                if (screen != null) screen.keyPressed(KeyEvent(key.value, 0, 0)) else KeyMapping.click(key)
+                if (screen != null) screen.keyPressed(KeyEvent(key.value, 0, 0, false)) else KeyMapping.click(key)
             }
             "type" -> rest.codePoints().forEach { checkNotNull(screen).charTyped(CharacterEvent(it)) }
             "jei" -> {

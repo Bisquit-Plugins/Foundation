@@ -1,7 +1,5 @@
 package host.bisquit.foundation.admin
 
-import com.mojang.brigadier.arguments.IntegerArgumentType
-import com.mojang.brigadier.arguments.StringArgumentType
 import com.mojang.brigadier.builder.ArgumentBuilder
 import com.mojang.brigadier.builder.LiteralArgumentBuilder
 import com.mojang.brigadier.context.CommandContext
@@ -23,11 +21,16 @@ import net.minecraft.commands.CommandSourceStack
 import net.minecraft.commands.Commands
 import net.minecraft.commands.Commands.argument
 import net.minecraft.commands.Commands.literal
-import net.minecraft.commands.SharedSuggestionProvider
+import net.minecraft.commands.CommandPermissionLevels
 import net.minecraft.commands.arguments.IdentifierArgument
+import net.minecraft.commands.arguments.IntegerArgument
+import net.minecraft.commands.arguments.StringArgument
+import net.minecraft.commands.suggestions.SuggestionContext
+import net.minecraft.commands.suggestions.SuggestionProviders
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
+import net.minecraft.server.MinecraftServer
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
@@ -47,9 +50,9 @@ internal object AdminCommands {
 
     fun register(event: RegisterCommandsEvent) {
         val dispatcher = event.dispatcher
-        dispatcher.register(literal("dimensiontp").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+        dispatcher.register(literal("dimensiontp").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
             .then(argument("body", IdentifierArgument.id())
-                .suggests { context, builder -> SharedSuggestionProvider.suggest(reachableBodies(context.source, ':' in builder.remaining), builder) }
+                .suggests(SuggestionProviders.serverOnly { server, _, builder -> SuggestionContext.suggest(reachableBodies(server, ':' in builder.remaining), builder) })
                 .executes { teleport(it, it.source.playerOrException) }
                 .then(landerOption({ context, tier -> teleport(context, context.source.playerOrException, lander = true, tier) }) { tier ->
                     playerArgument().executes { teleport(it, named(it), lander = true, tier) }
@@ -57,37 +60,37 @@ internal object AdminCommands {
                 .then(playerArgument().executes { teleport(it, named(it)) }
                     .then(landerOption({ context, tier -> teleport(context, named(context), lander = true, tier) })))))
 
-        dispatcher.register(literal("emergencykit").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+        dispatcher.register(literal("emergencykit").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
             .executes { kit(it.source, it.source.playerOrException) }
-            .then(playerArgument().executes { kit(it.source, target(it.source, StringArgumentType.getString(it, "player"))) }))
+            .then(playerArgument().executes { kit(it.source, target(it.source, StringArgument.getString(it, "player"))) }))
 
-        val inventory = literal("gcinv").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+        val inventory = literal("gcinv").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
         for (operation in listOf("save", "restore", "drop", "clear")) {
             inventory.then(literal(operation).then(playerArgument().executes {
-                inventory(it.source, operation, StringArgumentType.getString(it, "player"))
+                inventory(it.source, operation, StringArgument.getString(it, "player"))
             }))
         }
         dispatcher.register(inventory)
 
         dispatcher.register(literal("houston").executes { houston(it.source, it.source.playerOrException, confirm = true) }
-            .then(playerArgument().requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes {
-                houston(it.source, target(it.source, StringArgumentType.getString(it, "player")), confirm = false)
+            .then(playerArgument().requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS)).executes {
+                houston(it.source, target(it.source, StringArgument.getString(it, "player")), confirm = false)
             }))
 
-        val miner = literal("astrominer").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+        val miner = literal("astrominer").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
         for (operation in listOf("show", "reset")) {
             miner.then(literal(operation).executes { miner(it.source, it.source.playerOrException, if (operation == "reset") 0 else null) }
-                .then(playerArgument().executes { miner(it.source, target(it.source, StringArgumentType.getString(it, "player")),
+                .then(playerArgument().executes { miner(it.source, target(it.source, StringArgument.getString(it, "player")),
                     if (operation == "reset") 0 else null) }))
         }
-        miner.then(literal("set").then(argument("count", IntegerArgumentType.integer(1))
-            .executes { miner(it.source, it.source.playerOrException, IntegerArgumentType.getInteger(it, "count")) }
-            .then(playerArgument().executes { miner(it.source, target(it.source, StringArgumentType.getString(it, "player")),
-                IntegerArgumentType.getInteger(it, "count")) })))
-        miner.then(argument("operation", StringArgumentType.word())
-            .executes { miner(it.source, it.source.playerOrException, legacyCount(StringArgumentType.getString(it, "operation"))) }
-            .then(playerArgument().executes { miner(it.source, target(it.source, StringArgumentType.getString(it, "player")),
-                legacyCount(StringArgumentType.getString(it, "operation"))) }))
+        miner.then(literal("set").then(argument("count", IntegerArgument.integer(1))
+            .executes { miner(it.source, it.source.playerOrException, IntegerArgument.getInteger(it, "count")) }
+            .then(playerArgument().executes { miner(it.source, target(it.source, StringArgument.getString(it, "player")),
+                IntegerArgument.getInteger(it, "count")) })))
+        miner.then(argument("operation", StringArgument.word())
+            .executes { miner(it.source, it.source.playerOrException, legacyCount(StringArgument.getString(it, "operation"))) }
+            .then(playerArgument().executes { miner(it.source, target(it.source, StringArgument.getString(it, "player")),
+                legacyCount(StringArgument.getString(it, "operation"))) }))
         dispatcher.register(miner)
     }
 
@@ -107,19 +110,19 @@ internal object AdminCommands {
         return option
     }
 
-    private fun named(context: CommandContext<CommandSourceStack>) = target(context.source, StringArgumentType.getString(context, "player"))
+    private fun named(context: CommandContext<CommandSourceStack>) = target(context.source, StringArgument.getString(context, "player"))
 
-    private fun playerArgument() = argument("player", StringArgumentType.word()).suggests { context, builder ->
-        SharedSuggestionProvider.suggest(context.source.server.playerList.playerNamesArray, builder)
-    }
+    private fun playerArgument() = argument("player", StringArgument.word()).suggests(players)
+
+    private val players = SuggestionProviders.serverOnly { server, _, builder -> SuggestionContext.suggest(server.playerList.playerNamesArray, builder) }
 
     private fun target(source: CommandSourceStack, name: String): ServerPlayer =
         source.player?.takeIf { it.scoreboardName.equals(name, ignoreCase = true) }
             ?: source.server.playerList.getPlayerByName(name) ?: throw unknownPlayer.create(name)
 
     /** Ids of bodies with a loaded destination dimension, without the `foundation:` prefix unless [full]. */
-    private fun reachableBodies(source: CommandSourceStack, full: Boolean) = source.registryAccess().celestialBodies.entrySet()
-        .filter { (_, body) -> body.destination?.let { source.server.getLevel(it.dimension) } != null }
+    private fun reachableBodies(server: MinecraftServer, full: Boolean) = server.registryAccess().celestialBodies.entrySet()
+        .filter { (_, body) -> body.destination?.let { server.getLevel(it.dimension) } != null }
         .map { (key, _) -> key.identifier().let { if (!full && it.namespace == Foundation.ID) it.path else it.toString() } }
 
     /**
@@ -130,7 +133,7 @@ internal object AdminCommands {
     private fun teleport(context: CommandContext<CommandSourceStack>, player: ServerPlayer, lander: Boolean = false, tier: Int? = null): Int {
         val source = context.source
         val id = IdentifierArgument.getId(context, "body")
-        val bodies = source.registryAccess().celestialBodies
+        val bodies = source.server.registryAccess().celestialBodies
         val body = bodies.get(id).orElse(null)
             ?: if (id.namespace == Identifier.DEFAULT_NAMESPACE) bodies.get(Foundation.id(id.path)).orElse(null) else null
         val destination = body?.value()?.destination ?: throw unavailable.create(id)

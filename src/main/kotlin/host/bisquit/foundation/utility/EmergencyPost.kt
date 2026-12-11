@@ -9,7 +9,7 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderGetter
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerPlayer
@@ -157,7 +157,7 @@ class EmergencyPostBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockE
         sync()
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply { putInt("Open", open) }
+    override fun getUpdateTag(registries: HolderGetter.Provider) = CompoundTag().apply { putInt("Open", open) }
 
     override fun broken() { level?.let(lights::clear) }
     override fun saveAdditional(output: ValueOutput) {
