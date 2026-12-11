@@ -37,7 +37,7 @@ open class MachineBlock(properties: Properties, private val entity: Supplier<out
     override fun useWithoutItem(state: BlockState, level: Level, pos: BlockPos, player: Player, hit: BlockHitResult): InteractionResult {
         val machine = level.getBlockEntity(pos) as? MachineBlockEntity
         if (machine?.menuType == null) return InteractionResult.PASS
-        if (!level.isClientSide) player.openMenu(machine, pos)
+        if (!level.isClientSide) player.openMenu(machine)
         return InteractionResult.SUCCESS
     }
 

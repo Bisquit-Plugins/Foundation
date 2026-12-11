@@ -150,7 +150,7 @@ object GearGameTests {
                 helper.assertTrue(drops.all { helper.level.getEntity(it.uuid) == null }, "Death drops must stay in the event collection until it is accepted")
                 helper.assertTrue(player.captureDrops() == null, "Death handling must restore drop capture")
                 helper.assertTrue(gear.isEmpty == !keep, "Death must clear gear only when keepInventory is false")
-                val respawned = helper.makeMockPlayer(GameType.SURVIVAL)
+                val respawned = AdminGameTests.mockPlayer(helper)
                 NeoForge.EVENT_BUS.post(PlayerEvent.Clone(respawned, player, true))
                 helper.assertTrue(respawned.getData(PlayerFeature.gear).isEmpty == !keep, "Respawn gear disagrees with keepInventory=$keep")
                 if (keep) {
@@ -161,9 +161,9 @@ object GearGameTests {
                 }
             }
             rules.set(GameRules.KEEP_INVENTORY, false, helper.level.server)
-            val original = helper.makeMockPlayer(GameType.SURVIVAL)
+            val original = AdminGameTests.mockPlayer(helper)
             original.getData(PlayerFeature.gear)[GearSlot.MASK] = stack("oxygen_mask")
-            val returned = helper.makeMockPlayer(GameType.SURVIVAL)
+            val returned = AdminGameTests.mockPlayer(helper)
             NeoForge.EVENT_BUS.post(PlayerEvent.Clone(returned, original, false))
             helper.assertTrue(!returned.getData(PlayerFeature.gear)[GearSlot.MASK].isEmpty, "End return must preserve gear without keepInventory")
             returned.getData(PlayerFeature.gear).clearContent()

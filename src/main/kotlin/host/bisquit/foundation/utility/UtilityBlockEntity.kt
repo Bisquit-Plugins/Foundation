@@ -2,7 +2,7 @@ package host.bisquit.foundation.utility
 
 import host.bisquit.foundation.machine.renderUpdatePacket
 import net.minecraft.core.BlockPos
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderGetter
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
@@ -25,7 +25,7 @@ abstract class UtilityBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     }
 
     override fun preRemoveSideEffects(pos: BlockPos, state: BlockState) = broken()
-    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag()
+    override fun getUpdateTag(registries: HolderGetter.Provider) = CompoundTag()
     override fun getUpdatePacket() = renderUpdatePacket()
 }
 

@@ -11,10 +11,14 @@ import net.minecraft.client.gui.components.Tooltip
 import net.minecraft.client.gui.narration.NarrationElementOutput
 import net.minecraft.client.gui.screens.TitleScreen
 import net.minecraft.client.input.InputWithModifiers
-import net.minecraft.client.renderer.texture.CubeMapTexture
+import net.minecraft.client.renderer.texture.CubemapTextureProvider
+import net.minecraft.client.renderer.texture.TextureContents
+import net.minecraft.client.renderer.texture.TextureProvider
+import net.minecraft.client.renderer.texture.TextureResources
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.contents.TranslatableContents
 import net.minecraft.resources.Identifier
+import net.minecraft.server.packs.resources.ResourceManager
 import net.neoforged.fml.ModList
 import net.neoforged.neoforge.common.ModConfigSpec
 
@@ -47,7 +51,7 @@ internal class GalaxyMainMenu : TitleScreen() {
                 widget is PlainTextButton -> widget.y = height - (FOOTER + 8) / 2 - 1
                 widget.height != 20 -> {}
                 widget is Button && key != null && key in ORDER -> buttons[key] = widget
-                else -> widget.visible = false
+                else -> widget.isVisible = false
             }
         }
         buttons.values.forEach(::removeWidget)
@@ -79,10 +83,17 @@ internal class GalaxyMainMenu : TitleScreen() {
         showPanorama(VANILLA_PANORAMA)
     }
 
-    private fun showPanorama(source: Identifier) = minecraft.textureManager.registerAndLoad(VANILLA_PANORAMA, CubeMapTexture(source))
+    private fun showPanorama(source: Identifier) = minecraft.textureManager.registerProvider(VANILLA_PANORAMA, CubeMapFrom(source))
 
-    override fun extractPanorama(graphics: GuiGraphicsExtractor, a: Float) {
-        super.extractPanorama(graphics, a)
+    /** Loads the cube map registered under another id from the six faces of [source]. */
+    private class CubeMapFrom(private val source: Identifier, private val cubeMap: CubemapTextureProvider = CubemapTextureProvider()) :
+        TextureProvider<TextureContents, TextureResources> by cubeMap {
+        override fun prepareState(resourceManager: ResourceManager, identifier: Identifier): TextureContents =
+            cubeMap.prepareState(resourceManager, source)
+    }
+
+    override fun extractPanorama(graphics: GuiGraphicsExtractor) {
+        super.extractPanorama(graphics)
         with(dock) {
             graphics.fill(x, y, x + width, y + DOCK_HEIGHT, 0xDB06101E.toInt())
             graphics.outline(x, y, width, DOCK_HEIGHT, 0xB21FA8FF.toInt())
@@ -124,7 +135,7 @@ internal class GalaxyMainMenu : TitleScreen() {
         }
 
         override fun extractContents(graphics: GuiGraphicsExtractor) {
-            val lit = active && isHoveredOrFocused
+            val lit = active && isHighlighted
             val fill = when {
                 primary -> if (lit) 0xFF35A4F0 else 0xFF1F8FDB
                 lit -> 0x33FFFFFF

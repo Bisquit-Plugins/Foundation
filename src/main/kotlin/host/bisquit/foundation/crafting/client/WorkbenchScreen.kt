@@ -69,7 +69,7 @@ class WorkbenchScreen(menu: WorkbenchMenu, inventory: Inventory, title: Componen
         val mouseY = graphics.mouseY()
         unlockButton?.active = SchematicPages.forItem(menu.matrix.getItem(0))?.let { !UnlockedSchematics.of(menu.playerInventory.player).canOpen(it) } == true
         super.extractRenderState(graphics)
-        val hovered = hoveredSlot
+        val hovered = hoveredSlot?.slot()
         if (page == SchematicPages.add && hovered?.container === menu.matrix && !hovered.hasItem()) {
             graphics.setComponentTooltipForNextFrame(font, (0..3).map { gui("crafting.schematic_slot.$it") }, mouseX, mouseY)
         }

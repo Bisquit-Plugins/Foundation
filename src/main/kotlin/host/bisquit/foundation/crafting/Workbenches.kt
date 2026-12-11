@@ -8,11 +8,13 @@ import host.bisquit.foundation.machine.MachineFamily
 import host.bisquit.foundation.power.PowerMultiblock
 import host.bisquit.foundation.power.PowerPart
 import net.minecraft.core.BlockPos
+import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.SimpleMenuProvider
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
+import net.minecraft.world.inventory.AbstractContainerMenu
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
@@ -34,10 +36,12 @@ object Workbenches : MachineFamily() {
 
     fun open(player: Player, pos: BlockPos, page: SchematicPage = UnlockedSchematics.of(player).available.first()): Boolean {
         if (!UnlockedSchematics.of(player).canOpen(page)) return false
-        if (!player.level().isClientSide) player.openMenu(
-            SimpleMenuProvider({ id, inventory, _ -> menuFor(id, inventory, pos, page) }, page.title),
-            { buffer -> buffer.writeBlockPos(pos); buffer.writeIdentifier(page.id) },
-        )
+        if (!player.level().isClientSide) player.openMenu(object : SimpleMenuProvider({ id, inventory, _ -> menuFor(id, inventory, pos, page) }, page.title) {
+            override fun writeClientSideData(menu: AbstractContainerMenu, buffer: RegistryFriendlyByteBuf) {
+                buffer.writeBlockPos(pos)
+                buffer.writeIdentifier(page.id)
+            }
+        })
         return true
     }
 

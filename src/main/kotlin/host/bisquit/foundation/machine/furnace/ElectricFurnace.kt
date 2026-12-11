@@ -171,7 +171,7 @@ class ElectricFurnaceBlockEntity(pos: BlockPos, state: BlockState, val arc: Bool
 
     private fun doubles(input: ItemStack, result: ItemStack): Boolean {
         val name = BuiltInRegistries.ITEM.getKey(input.item).path
-        val fromOre = input.`is`(Tags.Items.ORES) || input.`is`(Tags.Items.RAW_MATERIALS) || listOf("ore", "raw", "shard").any { it in name }
+        val fromOre = input.`is`(Tags.BlockItems.ORES.item()) || input.`is`(Tags.Items.RAW_MATERIALS) || listOf("ore", "raw", "shard").any { it in name }
         return fromOre && (result.`is`(Tags.Items.INGOTS) || result.`is`(Items.QUARTZ))
     }
 

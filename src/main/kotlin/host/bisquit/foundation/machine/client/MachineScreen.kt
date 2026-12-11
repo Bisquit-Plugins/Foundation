@@ -146,7 +146,7 @@ abstract class MachineScreen<T : MachineBlockEntity>(
         val mouseY = graphics.mouseY()
         menuButtons.forEach { spec -> spec.button?.message = spec.label() }
         super.extractRenderState(graphics)
-        if (!menu.carried.isEmpty || hoveredSlot?.hasItem() == true) return
+        if (!menu.carried.isEmpty || hoveredSlot?.slot()?.hasItem() == true) return
         elements.firstNotNullOfOrNull { it.tooltip(mouseX - leftPos, mouseY - topPos) }
             ?.let { graphics.setComponentTooltipForNextFrame(font, it, mouseX, mouseY) }
     }

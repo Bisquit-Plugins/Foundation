@@ -23,10 +23,10 @@ internal open class GradientButton(
     override fun onPress(input: InputWithModifiers) = press()
     override fun updateWidgetNarration(output: NarrationElementOutput) = defaultButtonNarrationText(output)
     override fun extractContents(graphics: GuiGraphicsExtractor) {
-        val color = if (isHoveredOrFocused) 0x961e1e1e.toInt() else 0x960a0a0a.toInt()
+        val color = if (isHighlighted) 0x961e1e1e.toInt() else 0x960a0a0a.toInt()
         graphics.fillGradient(x, y, x + width, y + height, color, color)
         val font = Minecraft.getInstance().font
-        val foreground = if (!active) 0xffa0a0a0.toInt() else if (isHoveredOrFocused) 0xffffffa0.toInt() else 0xffe0e0e0.toInt()
+        val foreground = if (!active) 0xffa0a0a0.toInt() else if (isHighlighted) 0xffffffa0.toInt() else 0xffe0e0e0.toInt()
         lines.forEachIndexed { index, line ->
             graphics.centeredText(font, line, x + width / 2, y + (height - lines.size * 10) / 2 + index * 10, foreground)
         }
@@ -55,7 +55,7 @@ internal class RaceCheckbox(
     override fun extractContents(graphics: GuiGraphicsExtractor) {
         graphics.blit(GuiPipeline.TEXTURED, Foundation.id("textures/gui/gui.png"), x, y, if (selected()) 159f else 133f, iconY.toFloat(),
             13, 13, 26, 26, 256, 256)
-        if (isHoveredOrFocused) graphics.outline(x, y, width, height, -1)
+        if (isHighlighted) graphics.outline(x, y, width, height, -1)
     }
 }
 

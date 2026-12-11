@@ -1,6 +1,7 @@
 package host.bisquit.foundation.crafting.test
 
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.admin.test.AdminGameTests
 import host.bisquit.foundation.core.test.CoreGameTests
 import host.bisquit.foundation.crafting.CircuitFabricatorBlockEntity
 import host.bisquit.foundation.crafting.CircuitInput
@@ -211,10 +212,10 @@ object CraftingGameTests {
         val saved = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, registries).also(player::saveWithoutId).buildResult()
         helper.assertTrue(saved.getCompoundOrEmpty(AttachmentHolder.ATTACHMENTS_NBT_KEY).contains("foundation:unlocked_schematics"),
             "The earned schematic list must be saved on the player")
-        val loaded = helper.makeMockPlayer(GameType.SURVIVAL)
+        val loaded = AdminGameTests.mockPlayer(helper)
         loaded.load(TagValueInput.create(ProblemReporter.DISCARDING, registries, saved))
         helper.assertTrue(UnlockedSchematics.of(loaded).canOpen(tierTwo), "Loading the attachment must restore earned pages")
-        val respawned = helper.makeMockPlayer(GameType.SURVIVAL)
+        val respawned = AdminGameTests.mockPlayer(helper)
         NeoForge.EVENT_BUS.post(PlayerEvent.Clone(respawned, loaded, true))
         helper.assertTrue(UnlockedSchematics.of(respawned).canOpen(tierTwo), "Death must preserve schematics without keepInventory")
         respawned.setData(CraftingFeature.schematics, UnlockedSchematics())

@@ -1,6 +1,5 @@
 package host.bisquit.foundation.devtour
 
-import com.mojang.brigadier.arguments.StringArgumentType
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.crafting.SchematicPages
 import host.bisquit.foundation.crafting.UnlockedSchematics
@@ -13,7 +12,9 @@ import host.bisquit.foundation.weather.WeatherState
 import host.bisquit.foundation.world.station.ServerStations
 import host.bisquit.foundation.world.station.StationOrbit
 import host.bisquit.foundation.world.station.StationPlatform
+import net.minecraft.commands.CommandPermissionLevels
 import net.minecraft.commands.Commands
+import net.minecraft.commands.arguments.StringArgument
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
@@ -67,11 +68,11 @@ object TourServer {
     }
 
     fun register(event: RegisterCommandsEvent) {
-        event.dispatcher.register(Commands.literal("tour").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-            .then(Commands.argument("line", StringArgumentType.greedyString()).executes {
+        event.dispatcher.register(Commands.literal("tour").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+            .then(Commands.argument("line", StringArgument.greedyString()).executes {
                 val player = it.source.playerOrException
                 try {
-                    run(player, StringArgumentType.getString(it, "line"))
+                    run(player, StringArgument.getString(it, "line"))
                     1
                 } catch (e: RuntimeException) {
                     it.source.sendFailure(Component.literal("${e.message}. Usage: /tour $USAGE"))

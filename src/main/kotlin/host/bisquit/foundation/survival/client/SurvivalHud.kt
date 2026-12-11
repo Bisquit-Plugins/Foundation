@@ -30,8 +30,8 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.ClientTickEvent
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent
-import net.neoforged.neoforge.client.gui.GuiLayer
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent
+import net.neoforged.neoforge.client.gui.HudLayer
 import net.neoforged.neoforge.common.NeoForge
 import org.joml.Matrix3x2f
 import kotlin.math.abs
@@ -53,7 +53,7 @@ internal object SurvivalHud {
 
     fun register(modBus: IEventBus) {
         NeoForge.EVENT_BUS.addListener { _: ClientTickEvent.Post -> waterColumn = waterColumn() }
-        modBus.addListener { event: RegisterGuiLayersEvent ->
+        modBus.addListener { event: RegisterHudLayersEvent ->
             event.registerAboveAll(Foundation.id("oxygen_tanks"), layer { it.tanks() })
             event.registerAboveAll(Foundation.id("environment_detectors"), layer { it.detectors() })
             event.registerAboveAll(Foundation.id("oxygen_warning"), layer { it.oxygenWarning() })
@@ -70,13 +70,13 @@ internal object SurvivalHud {
     }
 
     /** A layer that draws only in space outside the Overworld, with the HUD shown and no screen but chat open. */
-    private fun layer(draw: (View) -> Unit) = GuiLayer { graphics, _ ->
+    private fun layer(draw: (View) -> Unit) = HudLayer { graphics ->
         val minecraft = Minecraft.getInstance()
-        val player = minecraft.player ?: return@GuiLayer
-        val environment = player.level().environment ?: return@GuiLayer
+        val player = minecraft.player ?: return@HudLayer
+        val environment = player.level().environment ?: return@HudLayer
         val screen = minecraft.gui.screen()
-        if (player.level().dimension() == Level.OVERWORLD || player.isSpectator || minecraft.gui.hud.isHidden) return@GuiLayer
-        if (minecraft.debugOverlay.showDebugScreen() || screen != null && screen !is ChatScreen) return@GuiLayer
+        if (player.level().dimension() == Level.OVERWORLD || player.isSpectator || minecraft.gui.hud.isHidden) return@HudLayer
+        if (minecraft.debugOverlay.showDebugScreen() || screen != null && screen !is ChatScreen) return@HudLayer
         draw(View(graphics, player, environment))
     }
 
@@ -236,6 +236,6 @@ internal object SurvivalHud {
     /** Draws the quads [draw] adds in the order added; text drawn afterwards lands on top. */
     private inline fun GuiGraphicsExtractor.quads(texture: Identifier, draw: Quads.() -> Unit) {
         val loaded = Minecraft.getInstance().textureManager.getTexture(texture)
-        Quads(this, TextureSetup.singleTexture(loaded.textureView, loaded.sampler)).draw()
+        Quads(this, TextureSetup.singleTexture(loaded.textureView(), loaded.sampler())).draw()
     }
 }

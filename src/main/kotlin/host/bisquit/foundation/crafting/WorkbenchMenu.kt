@@ -35,7 +35,7 @@ class WorkbenchMenu(id: Int, val playerInventory: Inventory, val pos: BlockPos, 
 
     init {
         resultIndex = page.result?.let { location ->
-            addSlot(object : Slot(result, 0, location.x, location.y) {
+            addSlot(object : Slot(result, 0, location.x, location.y, Slot.Section.RESULT) {
                 override fun mayPlace(stack: ItemStack) = false
                 override fun mayPickup(player: Player) = allowed(player) && (player.level().isClientSide || currentRecipe() != null)
                 override fun onTake(player: Player, stack: ItemStack) = consume(player, stack)
@@ -43,15 +43,13 @@ class WorkbenchMenu(id: Int, val playerInventory: Inventory, val pos: BlockPos, 
             0
         }
         page.slots.forEach { location ->
-            addSlot(object : Slot(matrix, location.index, location.x, location.y) {
+            addSlot(object : Slot(matrix, location.index, location.x, location.y, Slot.Section.INPUT) {
                 override fun mayPlace(stack: ItemStack) = accepts(location.index, stack)
             })
         }
         playerStart = slots.size
-        repeat(3) { row -> repeat(9) { column ->
-            addSlot(Slot(playerInventory, 9 + column + row * 9, page.inventoryX + column * 18, page.inventoryY + row * 18))
-        } }
-        repeat(9) { addSlot(Slot(playerInventory, it, page.inventoryX + it * 18, page.hotbarY)) }
+        addInventoryExtendedSlots(playerInventory, page.inventoryX, page.inventoryY)
+        addInventoryHotbarSlots(playerInventory, page.inventoryX, page.hotbarY)
         updateResult()
     }
 
