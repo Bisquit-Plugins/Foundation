@@ -18,7 +18,7 @@ class GcCheckbox(
 
     override fun updateWidgetNarration(output: NarrationElementOutput) = defaultButtonNarrationText(output)
 
-    override fun extractContents(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+    override fun extractContents(graphics: GuiGraphicsExtractor) {
         graphics.blitGui(TEXTURE, x, y, if (selected()) 33 else 20, if (isHovered && active) 37 else 24, 13, 13)
         graphics.text(Minecraft.getInstance().font, message, x + 16, y + 3, ARGB.opaque(color), false)
     }

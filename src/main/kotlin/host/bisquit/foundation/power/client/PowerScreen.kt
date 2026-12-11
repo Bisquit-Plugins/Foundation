@@ -5,12 +5,12 @@ import host.bisquit.foundation.machine.MachineMenu
 import host.bisquit.foundation.machine.client.Fill
 import host.bisquit.foundation.machine.client.MachineScreen
 import host.bisquit.foundation.machine.client.blitGui
-import net.minecraft.client.renderer.RenderPipelines
 import host.bisquit.foundation.machine.client.guiTexture
 import host.bisquit.foundation.power.PowerBlockEntity
 import host.bisquit.foundation.power.PowerKind
 import net.minecraft.ChatFormatting
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.player.Inventory
 import kotlin.math.roundToInt
@@ -65,22 +65,22 @@ internal class PowerScreen(menu: MachineMenu<PowerBlockEntity>, inventory: Inven
         inventoryLabelY = if (modern) 116 else imageHeight - 94
     }
 
-    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+    override fun extractBackground(graphics: GuiGraphicsExtractor) {
         if (panels) {
-            super.extractBackground(graphics, mouseX, mouseY, a)
+            super.extractBackground(graphics)
             val texture = texture(kind)
             graphics.blitGui(texture, leftPos, topPos + SPLIT, 0, 46, imageWidth, EXTRA)
             graphics.blitGui(texture, leftPos, topPos + SPLIT + EXTRA, 0, SPLIT, imageWidth, imageHeight - SPLIT - EXTRA)
             return
         }
         if (!modern) {
-            super.extractBackground(graphics, mouseX, mouseY, a)
+            super.extractBackground(graphics)
             return
         }
         val texture = texture(kind)
         fun piece(x: Int, y: Int, u: Int, v: Int, width: Int, height: Int, color: Int = -1) =
-            graphics.blit(RenderPipelines.GUI_TEXTURED, texture, leftPos + x, topPos + y, u.toFloat(), v.toFloat(), width, height, 256, 256, color)
-        fun stretch(y: Int, height: Int) = graphics.blit(RenderPipelines.GUI_TEXTURED, texture, leftPos, topPos + y, 0f, 12f, 176, height, 176, 12, 256, 256)
+            graphics.blit(GuiPipeline.TEXTURED, texture, leftPos + x, topPos + y, u.toFloat(), v.toFloat(), width, height, 256, 256, color)
+        fun stretch(y: Int, height: Int) = graphics.blit(GuiPipeline.TEXTURED, texture, leftPos, topPos + y, 0f, 12f, 176, height, 176, 12, 256, 256)
         piece(0, 0, 0, if (kind == PowerKind.MODERN_SOLAR) 149 else 0, 176, 12)
         stretch(12, 93)
         piece(0, 104, 0, 231, 176, 13)
@@ -106,7 +106,7 @@ internal class PowerScreen(menu: MachineMenu<PowerBlockEntity>, inventory: Inven
         }
     }
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
         graphics.text(title, titleLabelX, titleLabelY, color)
         graphics.text(playerInventoryTitle, inventoryLabelX, inventoryLabelY, color)
         val lines = listOf(46, 57, 68, 79)

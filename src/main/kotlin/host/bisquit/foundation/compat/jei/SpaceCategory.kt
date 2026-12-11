@@ -13,7 +13,7 @@ import mezz.jei.api.recipe.RecipeType
 import mezz.jei.api.recipe.category.IRecipeCategory
 import host.bisquit.foundation.machine.client.blitGui
 import net.minecraft.client.gui.GuiGraphicsExtractor
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
 import net.minecraft.world.item.crafting.RecipeHolder
@@ -62,7 +62,7 @@ internal fun modernBackground(height: Int = 92) = object : IDrawable {
     override fun draw(graphics: GuiGraphicsExtractor, x: Int, y: Int) {
         val atlas = texture("modern_gui")
         graphics.blitGui(atlas, x, y, 0, 0, 176, 12)
-        graphics.blit(RenderPipelines.GUI_TEXTURED, atlas, x, y + 12, 0f, 12f, 176, height - 25, 176, 12, 256, 256)
+        graphics.blit(GuiPipeline.TEXTURED, atlas, x, y + 12, 0f, 12f, 176, height - 25, 176, 12, 256, 256)
         graphics.blitGui(atlas, x, y + height - 13, 0, 48, 176, 13)
     }
 }

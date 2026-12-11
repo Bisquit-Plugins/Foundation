@@ -29,7 +29,7 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.ColoredFallingBlock
 import net.minecraft.world.level.block.DoorBlock
 import net.minecraft.world.level.block.RotatedPillarBlock
-import net.minecraft.world.level.block.SoundType
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.TrapDoorBlock
 import net.minecraft.world.level.block.grower.TreeGrower
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
@@ -59,10 +59,10 @@ object Barnards : ContentModule("gs_exo_barnards") {
     val STONE_BRICKS = block("barnarda_c_stone_bricks", rock()).pickaxe()
     val PLANKS = block("barnarda_c_oak_planks", blockItem = { block, properties -> BlockItem(block, properties.burnTime(180)) }) {
         Block(Properties.of().mapColor(MapColor.WOOD).strength(1.5f,
-            0f).sound(SoundType.WOOD).instrument(NoteBlockInstrument.BASS).requiresCorrectToolForDrops())
+            0f).sound(BlockSoundSets.WOOD).instrument(NoteBlockInstrument.BASS).requiresCorrectToolForDrops())
     }.axe().tag(BlockTags.PLANKS).itemTag(ItemTags.PLANKS)
     val SAND = block("barnarda_c_sand") { ColoredFallingBlock(ColorRGBA(0x71794a),
-        Properties.of().mapColor(MapColor.SAND).strength(0.5f).sound(SoundType.SAND)) }
+        Properties.of().mapColor(MapColor.SAND).strength(0.5f).sound(BlockSoundSets.SAND)) }
         .shovel(ToolLevel.STONE).tag(BlockTags.SAND).itemTag(ItemTags.SAND)
     val FARMLAND: BlockEntry<FarmlandBlock> = block("barnarda_c_farmland") { FarmlandBlock(DIRT.get(),
         Properties.ofFullCopy(Blocks.FARMLAND).strength(0.6f)) }.shovel(ToolLevel.STONE).dropsOther(DIRT)
@@ -81,7 +81,7 @@ object Barnards : ContentModule("gs_exo_barnards") {
         .dropsNothing()
     val LEAVES = block("barnarda_c_leaves") { ExoLeavesBlock(Properties.ofFullCopy(Blocks.OAK_LEAVES).strength(0.5f)) }
         .hoe().tag(BlockTags.LEAVES).itemTag(ItemTags.LEAVES).drops(leafDrops(SAPLING))
-    val CACTUS = block("barnarda_c_cactus") { ExoCactusBlock(Properties.ofFullCopy(Blocks.CACTUS).strength(0.4f).sound(SoundType.WOOL)) }
+    val CACTUS = block("barnarda_c_cactus") { ExoCactusBlock(Properties.ofFullCopy(Blocks.CACTUS).strength(0.4f).sound(BlockSoundSets.WOOL)) }
 
     val TALL_GRASS: BlockEntry<ExoPlantBlock> = plant("barnarda_c_tall_grass").drops(chanceDrop(Items.WHEAT_SEEDS, 0.1f))
     val HOPPER_FLOWER = plant("barnarda_c_hopper_flower").dropsNothing()
@@ -103,7 +103,7 @@ object Barnards : ContentModule("gs_exo_barnards") {
         plantProperties().randomTicks()) }
         .dropsOther(VIOLET_REEDS)
     val WATER_GRASS = block("barnarda_c_water_grass", Tab.BLOCKS, ::PlaceOnWaterBlockItem) {
-        WaterGrassBlock(Properties.of().mapColor(MapColor.PLANT).instabreak().sound(SoundType.GRASS).noCollision().noOcclusion()
+        WaterGrassBlock(Properties.of().mapColor(MapColor.PLANT).instabreak().sound(BlockSoundSets.GRASS).noCollision().noOcclusion()
             .pushReaction(PushReaction.POPPED))
     }.dropsNothing()
 
@@ -132,9 +132,9 @@ object Barnards : ContentModule("gs_exo_barnards") {
     val COBALT_ORE = ore("cobalt", ToolLevel.IRON).dropsRaw()
     val NICKEL_ORE = ore("nickel", ToolLevel.IRON).dropsRaw()
 
-    val C1_SNOWY_SURFACE = block("barnarda_c1_snowy_surface", groundProperties(1f, SoundType.SNOW)).shovel()
-    val C1_SNOWY_SUBSURFACE = block("barnarda_c1_snowy_subsurface", groundProperties(1f, SoundType.SNOW)).shovel()
-    val C1_ICY_SUBSURFACE = block("barnarda_c1_icy_subsurface", Properties.of().mapColor(MapColor.ICE).strength(1f, 0f).sound(SoundType.GLASS)).pickaxe()
+    val C1_SNOWY_SURFACE = block("barnarda_c1_snowy_surface", groundProperties(1f, BlockSoundSets.SNOW)).shovel()
+    val C1_SNOWY_SUBSURFACE = block("barnarda_c1_snowy_subsurface", groundProperties(1f, BlockSoundSets.SNOW)).shovel()
+    val C1_ICY_SUBSURFACE = block("barnarda_c1_icy_subsurface", Properties.of().mapColor(MapColor.ICE).strength(1f, 0f).sound(BlockSoundSets.GLASS)).pickaxe()
     val C1_STONE = block("barnarda_c1_stone", rock()).pickaxe()
     val C1_ONYX_ORE = block("barnarda_c1_onyx_ore", rock()).pickaxe(ToolLevel.IRON).dropsOre(ONYX)
     val C1_IRON_ORE = block("barnarda_c1_iron_ore", rock()).pickaxe(ToolLevel.IRON).dropsRaw()
@@ -143,11 +143,11 @@ object Barnards : ContentModule("gs_exo_barnards") {
     val C1_DRIPSTONES = listOf("base", "large", "medium", "small", "thin").map { size ->
         block("barnarda_c1_dripstone_$size") {
             IcicleBlock(soilOf(C1_ICY_SUBSURFACE),
-                Properties.of().mapColor(MapColor.STONE).instabreak().sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops())
+                Properties.of().mapColor(MapColor.STONE).instabreak().sound(BlockSoundSets.STONE).noOcclusion().requiresCorrectToolForDrops())
         }.pickaxe().dropsWithSilkTouch()
     }
 
-    private fun grass() = Properties.of().mapColor(MapColor.GRASS).strength(0.8f).sound(SoundType.GRASS).randomTicks()
+    private fun grass() = Properties.of().mapColor(MapColor.GRASS).strength(0.8f).sound(BlockSoundSets.GRASS).randomTicks()
 
     private fun plant(id: String, light: Int = 0) =
         block(id) { ExoPlantBlock(soil, plantProperties().replaceable().lightLevel { light }) }

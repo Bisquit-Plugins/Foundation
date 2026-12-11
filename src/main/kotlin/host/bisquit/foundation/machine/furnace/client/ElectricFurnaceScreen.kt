@@ -25,8 +25,8 @@ class ElectricFurnaceScreen(menu: MachineMenu<ElectricFurnaceBlockEntity>, inven
         titleLabelX = 45
     }
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
-        super.extractLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
+        super.extractLabels(graphics)
         val active = if (machine.progress > 0) gui("status.running").withStyle(ChatFormatting.GREEN)
         else gui("status.idle").withStyle(ChatFormatting.GOLD)
         graphics.text(gui("status").append(": "), 97, 52)

@@ -25,8 +25,8 @@ internal class CargoScreen(menu: MachineMenu<CargoMachine>, inventory: Inventory
         }
     }
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
-        super.extractLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
+        super.extractLabels(graphics)
         graphics.text(gui("status").append(": ").append(machine.statusText()), 11, 67)
     }
 }

@@ -23,7 +23,7 @@ import host.bisquit.foundation.power.PowerKind
 import host.bisquit.foundation.rocket.LandingPadBlock
 import host.bisquit.foundation.rocket.LandingPadFullBlock
 import host.bisquit.foundation.rocket.PadKind
-import net.minecraft.world.level.block.SoundType
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.material.MapColor
 import net.minecraft.world.level.storage.loot.LootPool
@@ -35,8 +35,8 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntPr
 
 /** GalaxySpace machines, generators, storage clusters, pads and the advanced landing pad. */
 object GsMachines : ContentModule("gs_machines") {
-    private fun machine() = Properties.of().mapColor(MapColor.METAL).strength(1f).sound(SoundType.METAL)
-    private fun metal() = Properties.of().mapColor(MapColor.METAL).sound(SoundType.METAL).requiresCorrectToolForDrops()
+    private fun machine() = Properties.of().mapColor(MapColor.METAL).strength(1f).sound(BlockSoundSets.METAL)
+    private fun metal() = Properties.of().mapColor(MapColor.METAL).sound(BlockSoundSets.METAL).requiresCorrectToolForDrops()
 
     internal val facingMachines = mutableListOf<BlockEntry<FacingBlock>>()
 
@@ -107,6 +107,6 @@ object GsMachines : ContentModule("gs_machines") {
     })
 
     val ADVANCED_LANDING_PAD_PART = block("advanced_landing_pad_part", tab = null, blockItem = null) {
-        LandingPadPartBlock(Properties.of().mapColor(MapColor.METAL).strength(1f, 1288490200f).sound(SoundType.METAL))
+        LandingPadPartBlock(Properties.of().mapColor(MapColor.METAL).strength(1f, 1288490200f).sound(BlockSoundSets.METAL))
     }.pickaxe().dropsNothing()
 }

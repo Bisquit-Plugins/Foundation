@@ -1,12 +1,12 @@
 package host.bisquit.foundation.map.client
 
 import com.mojang.blaze3d.vertex.VertexConsumer
-import com.mojang.renderpearl.api.pipeline.RenderPipeline
+import com.mojang.blaze3d.pipeline.RenderPipeline
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.client.gui.render.TextureSetup
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState
 import net.minecraft.resources.Identifier
 import net.minecraft.util.ARGB
@@ -31,7 +31,7 @@ internal class MapCanvas(val graphics: GuiGraphicsExtractor) {
         val vTop = (v + if (flipY) vh else 0f) / texH
         val vBottom = (v + if (flipY) 0f else vh) / texH
         val gpuTexture = Minecraft.getInstance().textureManager.getTexture(texture)
-        val quads = Quads(RenderPipelines.GUI_TEXTURED, TextureSetup.singleTexture(gpuTexture.textureView, gpuTexture.sampler))
+        val quads = Quads(GuiPipeline.TEXTURED, TextureSetup.singleTexture(gpuTexture.textureView, gpuTexture.sampler))
         quads.add(x, y + h, u0, vBottom, color)
         quads.add(x + w, y + h, u1, vBottom, color)
         quads.add(x + w, y, u1, vTop, color)
@@ -88,7 +88,7 @@ internal class MapCanvas(val graphics: GuiGraphicsExtractor) {
     }
 
     private inline fun colored(vertices: (Quads) -> Unit) {
-        val quads = Quads(RenderPipelines.GUI, TextureSetup.noTexture())
+        val quads = Quads(GuiPipeline.DEFAULT, TextureSetup.noTexture())
         vertices(quads)
         quads.submit()
     }
@@ -132,7 +132,7 @@ internal class MapCanvas(val graphics: GuiGraphicsExtractor) {
         private val bounds: ScreenRectangle,
     ) : GuiElementRenderState {
         override fun buildVertices(vertexConsumer: VertexConsumer) {
-            val textured = pipeline != RenderPipelines.GUI
+            val textured = pipeline != GuiPipeline.DEFAULT
             for (vertex in vertices) {
                 val consumer = vertexConsumer.addVertex(vertex.x, vertex.y, 0f)
                 if (textured) consumer.setUv(vertex.u, vertex.v)

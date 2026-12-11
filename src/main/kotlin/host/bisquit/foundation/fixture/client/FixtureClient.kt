@@ -1,5 +1,6 @@
 package host.bisquit.foundation.fixture.client
 
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.fixture.*
 import host.bisquit.foundation.machine.MachineMenu
@@ -20,10 +21,7 @@ import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent
 import net.neoforged.neoforge.client.event.ClientTickEvent
-import net.neoforged.neoforge.client.event.EntityRenderersEvent
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent
 import net.neoforged.neoforge.common.NeoForge
 
 object FixtureClient {
@@ -52,13 +50,13 @@ object FixtureClient {
 
     fun register(bus: IEventBus) {
         NeoForge.EVENT_BUS.addListener(::onTick)
-        bus.addListener { event: RegisterParticleProvidersEvent ->
+        ClientRegistration.particles(bus) { event ->
             event.registerSpecial(FixtureParticles.GAS.get(), ParticleProvider<GeyserParticle> { options, level, x, y, z, dx, dy, dz, _ ->
                 GeyserGasParticle(level, x, y, z, dx, dy, dz, options)
             })
         }
-        bus.addListener { event: RegisterMenuScreensEvent -> event.register(FixtureMachines.COMPRESSOR_MENU.get(), ::AdvancedCompressorScreen) }
-        bus.addListener { event: EntityRenderersEvent.RegisterRenderers ->
+        ClientRegistration.screens(bus) { event -> event.register(FixtureMachines.COMPRESSOR_MENU.get(), ::AdvancedCompressorScreen) }
+        ClientRegistration.renderers(bus) { event ->
             event.registerBlockEntityRenderer(FixtureEntities.PANEL.get(), ::PanelRenderer)
             event.registerBlockEntityRenderer(FixtureEntities.CRYSTAL.get()) { CrystalRenderer() }
             event.registerBlockEntityRenderer(FixtureMachines.DISH.get()) { DishRenderer() }

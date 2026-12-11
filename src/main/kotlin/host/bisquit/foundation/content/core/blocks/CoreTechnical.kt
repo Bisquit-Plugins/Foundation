@@ -16,7 +16,7 @@ import net.minecraft.core.Direction
 import net.minecraft.world.item.StandingAndWallBlockItem
 import net.minecraft.world.level.block.AirBlock
 import net.minecraft.world.level.block.Block
-import net.minecraft.world.level.block.SoundType
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.TorchBlock
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.material.MapColor
@@ -27,7 +27,7 @@ private fun gas(light: Int = 0): Properties =
     Properties.of().strength(0f, 600f).replaceable().noCollision().noLootTable().air().pushReaction(PushReaction.POPPED).lightLevel { light }
 
 private fun torch(light: Int): Properties =
-    Properties.of().noCollision().instabreak().sound(SoundType.WOOD).lightLevel { light }.pushReaction(PushReaction.POPPED)
+    Properties.of().noCollision().instabreak().sound(BlockSoundSets.WOOD).lightLevel { light }.pushReaction(PushReaction.POPPED)
 
 private fun unbreakable(): Properties = Properties.of().strength(-1f, 0f)
 
@@ -60,13 +60,13 @@ object CoreTechnical : GalacticraftBlocks("core_technical") {
     }.pickaxe().drops(Drops.Custom { fixedLoot(CoreMachines.BUGGY_FUELING_PAD, 9) })
 
     val MULTIBLOCK_PART = spaceBlock("multiblock_part", tab = null, blockItem = null) {
-        PowerPartBlock(Properties.of().mapColor(MapColor.METAL).strength(1f, 600000000000000f).sound(SoundType.METAL).noOcclusion())
+        PowerPartBlock(Properties.of().mapColor(MapColor.METAL).strength(1f, 600000000000000f).sound(BlockSoundSets.METAL).noOcclusion())
     }.dropsNothing()
     val SPACE_STATION_BASE = spaceBlock("space_station_base", tab = null,
         blockItem = null) { Block(unbreakable().mapColor(MapColor.STONE).noOcclusion()) }.dropsNothing()
     val BOSS_SPAWNER = spaceBlock("boss_spawner", tab = null, blockItem = null) { DungeonSpawnerBlock(DungeonTier.MOON) }.dropsNothing()
     val AIR_LOCK_SEAL = spaceBlock("air_lock_seal", tab = null, blockItem = null) {
-        AirLockSealBlock(Properties.of().mapColor(MapColor.METAL).strength(1000f, 1000f).sound(SoundType.METAL).noOcclusion())
+        AirLockSealBlock(Properties.of().mapColor(MapColor.METAL).strength(1000f, 1000f).sound(BlockSoundSets.METAL).noOcclusion())
     }.dropsNothing()
     val PULL_FLUID_PIPE = spaceBlock("pull_fluid_pipe", tab = null, blockItem = null) { FluidPipeBlock(fluidPipe(), pull = true) }
         .dropsOther(CoreMachines.FLUID_PIPE)

@@ -1,5 +1,6 @@
 package host.bisquit.foundation.mob.client
 
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.mob.*
 import net.minecraft.client.model.BabyModelTransform
@@ -36,7 +37,7 @@ object MobClient {
 
     fun register(bus: IEventBus) {
         bus.addListener(::layers)
-        bus.addListener(::renderers)
+        ClientRegistration.renderers(bus, ::renderers)
     }
 
     private fun layers(event: EntityRenderersEvent.RegisterLayerDefinitions) {
@@ -61,7 +62,7 @@ object MobClient {
         event.registerLayerDefinition(COLD_BLAZE, BlazeModel::createBodyLayer)
     }
 
-    private fun renderers(event: EntityRenderersEvent.RegisterRenderers) {
+    private fun renderers(event: ClientRegistration.Renderers) {
         event.registerEntityRenderer(MobEntities.EVOLVED_ZOMBIE.get(), ::EvolvedZombieRenderer)
         event.registerEntityRenderer(MobEntities.EVOLVED_SKELETON.get(), ::EvolvedSkeletonRenderer)
         event.registerEntityRenderer(MobEntities.EVOLVED_SPIDER.get(), ::EvolvedSpiderRenderer)

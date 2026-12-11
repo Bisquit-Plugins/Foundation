@@ -78,8 +78,8 @@ neoForge {
 dependencies {
     implementation("thedarkcolour:kotlinforforge-neoforge:${property("kff_version")}")
     // JEI is optional: the plugin compiles against its API, and it is present in development runs only.
-    compileOnly("mezz.jei:jei-26.3-neoforge-api:${property("jei_version")}")
-    runtimeOnly("mezz.jei:jei-26.3-neoforge:${property("jei_version")}")
+    compileOnly("mezz.jei:jei-${property("minecraft_version")}-neoforge-api:${property("jei_version")}")
+    runtimeOnly("mezz.jei:jei-${property("minecraft_version")}-neoforge:${property("jei_version")}")
 }
 
 // Language files are authored as fragments in src/main/lang/<module>/<locale>.json so that

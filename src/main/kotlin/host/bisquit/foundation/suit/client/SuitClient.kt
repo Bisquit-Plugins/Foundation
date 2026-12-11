@@ -10,7 +10,7 @@ import host.bisquit.foundation.suit.*
 import net.minecraft.client.KeyMapping
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.core.BlockPos
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.EquipmentSlot
@@ -109,7 +109,7 @@ internal object SuitClient {
         }
         if (rows.isNotEmpty() && AdminConfig.enableSpaceSuitHUD.get()) {
             val max = keys.maxOf { it.translatedKeyMessage.string.length }
-            graphics.blit(RenderPipelines.GUI_TEXTURED, panel, 0, y - 78, 0f, 43f, 50 + max * client.font.lineHeight, 86, 30, 65, 256, 256)
+            graphics.blit(GuiPipeline.TEXTURED, panel, 0, y - 78, 0f, 43f, 50 + max * client.font.lineHeight, 86, 30, 65, 256, 256)
             rows.forEachIndexed { row, (key, stack, module) ->
                 val top = y - row * 20 - 15
                 graphics.item(module.material(), 5, top)
@@ -134,7 +134,7 @@ internal object SuitClient {
         val player = Minecraft.getInstance().player ?: return
         val width = graphics.guiWidth()
         val height = graphics.guiHeight()
-        graphics.blit(RenderPipelines.GUI_TEXTURED, sensorHud, width / 2 - height, 0, 0f, 0f, height * 2, height, 256, 256, 256, 256)
+        graphics.blit(GuiPipeline.TEXTURED, sensorHud, width / 2 - height, 0, 0f, 0f, height * 2, height, 256, 256, 256, 256)
         for (pos in ores) {
             val delta = player.position().subtract(Vec3.atCenterOf(pos))
             val distance = sqrt(delta.x * delta.x + delta.z * delta.z) * 0.5
@@ -142,7 +142,7 @@ internal object SuitClient {
             val angle = atan2(delta.x, delta.z) + Math.toRadians(player.yRot.toDouble())
             val x = width / 2 + (sin(angle) * distance * 16).toInt() - 4
             val y = height / 2 - (cos(angle) * distance * 16).toInt() - 4
-            graphics.blit(RenderPipelines.GUI_TEXTURED, indicator, x, y, 0f, 0f, 8, 8, 8, 8)
+            graphics.blit(GuiPipeline.TEXTURED, indicator, x, y, 0f, 0f, 8, 8, 8, 8)
         }
     }
 }

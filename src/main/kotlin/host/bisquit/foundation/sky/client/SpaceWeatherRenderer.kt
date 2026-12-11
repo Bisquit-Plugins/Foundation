@@ -7,7 +7,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat
 import com.mojang.renderpearl.api.buffers.GpuBuffer
 import com.mojang.renderpearl.api.commands.RenderPass
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology
-import com.mojang.renderpearl.api.pipeline.RenderPipeline
+import com.mojang.blaze3d.pipeline.RenderPipeline
 import com.mojang.renderpearl.api.textures.FilterMode
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.sky.SkyData
@@ -15,7 +15,7 @@ import host.bisquit.foundation.sky.Weather
 import net.minecraft.client.Camera
 import net.minecraft.client.Minecraft
 import net.minecraft.client.multiplayer.ClientLevel
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.renderer.pipeline.RenderPipelines
 import net.minecraft.client.renderer.oit.OitStage
 import net.minecraft.client.renderer.state.level.LevelRenderState
 import net.minecraft.client.renderer.state.level.WeatherRenderState

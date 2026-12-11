@@ -11,9 +11,9 @@ import host.bisquit.foundation.machine.client.blitGui
 import host.bisquit.foundation.machine.client.guiTexture
 import net.minecraft.ChatFormatting
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.components.EditBox
 import net.minecraft.client.input.MouseButtonEvent
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
 import net.minecraft.world.entity.player.Inventory
@@ -26,11 +26,11 @@ internal const val WHITE = -1
 
 /** Draws the [width] x [height] part at ([u], [v]) of a 256 x 256 GUI [texture] stretched over [drawWidth] x [drawHeight]. */
 internal fun GuiGraphicsExtractor.stretchGui(texture: Identifier, x: Int, y: Int, drawWidth: Int, drawHeight: Int, u: Int, v: Int, width: Int, height: Int) =
-    blit(RenderPipelines.GUI_TEXTURED, texture, x, y, u.toFloat(), v.toFloat(), drawWidth, drawHeight, width, height, 256, 256)
+    blit(GuiPipeline.TEXTURED, texture, x, y, u.toFloat(), v.toFloat(), drawWidth, drawHeight, width, height, 256, 256)
 
 /** Draws the [width] x [height] part at ([u], [v]) of a 256 x 256 GUI [texture], multiplied by the ARGB [color]. */
 internal fun GuiGraphicsExtractor.tintedGui(texture: Identifier, x: Int, y: Int, u: Int, v: Int, width: Int, height: Int, color: Int) =
-    blit(RenderPipelines.GUI_TEXTURED, texture, x, y, u.toFloat(), v.toFloat(), width, height, 256, 256, color)
+    blit(GuiPipeline.TEXTURED, texture, x, y, u.toFloat(), v.toFloat(), width, height, 256, 256, color)
 
 /** GalaxySpace's shared modern GUI atlas, stretched in the same sections as GuiTileBase. */
 abstract class GsScreen<T : MachineBlockEntity>(menu: MachineMenu<T>, inventory: Inventory, title: Component,
@@ -86,7 +86,7 @@ abstract class GsScreen<T : MachineBlockEntity>(menu: MachineMenu<T>, inventory:
     protected fun running(running: Boolean): Component =
         if (running) gsText("gui.status.running.name").withStyle(ChatFormatting.GREEN) else gsText("gui.status.idle.name").withStyle(ChatFormatting.GOLD)
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
         graphics.text(font, title, titleLabelX, titleLabelY, WHITE, false)
         graphics.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, WHITE, false)
     }
@@ -179,7 +179,7 @@ class AssemblyScreen(menu: MachineMenu<AssemblyBlockEntity>, inventory: Inventor
         for (slot in menu.slots) graphics.blitGui(texture, left + slot.x - 1, top + slot.y - 1, if (slot.x == 178) 84 else 0, 62, 18, 18)
     }
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
         graphics.text(font, title, if (machine.rocket) 19 else 15, if (machine.rocket) 7 else 1, WHITE, false)
         graphics.text(font, playerInventoryTitle, if (machine.rocket) 32 else 15, if (machine.rocket) 165 else 114, WHITE, false)
         val state = if (machine.progress > 0) gsText("gui.status.running.name").withStyle(ChatFormatting.GREEN)
@@ -206,8 +206,8 @@ class RecyclerScreen(menu: MachineMenu<RecyclerBlockEntity>, inventory: Inventor
         info(44, 49, 41, 22) { listOf(gsText("gui.electric_compressor.desc.0").append(": ${machine.progress * 100 / machine.processTime}%")) }
     }
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
-        super.extractLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
+        super.extractLabels(graphics)
         graphics.status(running(machine.progress > 0), 105, 95, 80)
     }
 }
@@ -220,8 +220,8 @@ class ModernStorageScreen(menu: MachineMenu<ModernStorageBlockEntity>, inventory
         info(82, 46, 56, 9) { energyTooltip(machine.energy) }
     }
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
-        super.extractLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
+        super.extractLabels(graphics)
         graphics.centered(Component.literal(formatEnergy(machine.energy.stored)), 112, 25)
         graphics.centered(gsText("gui.message.of.name").append(" ${formatEnergy(machine.energy.capacity)}"), 112, 34)
         graphics.centered(gsText("gui.max_output.desc").append(": ${formatEnergy(machine.energy.maxExtract)}/t"), 116, 62)
@@ -264,8 +264,8 @@ class AreaScreen(menu: MachineMenu<AreaBlockEntity>, inventory: Inventory, title
         }
     }
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
-        super.extractLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
+        super.extractLabels(graphics)
         val red = { key: String -> gsText(key).withStyle(ChatFormatting.RED) }
         val state = when {
             machine.kind != AreaKind.GRAVITY && machine.redstoneOff -> red("gui.status.off.name")
@@ -299,8 +299,10 @@ class ModificationScreen(menu: MachineMenu<ModificationTableBlockEntity>, invent
         Triple(module, leftPos + 40 + 22 * (index / 4), topPos + 20 + 22 * (index % 4))
     }
 
-    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-        super.extractBackground(graphics, mouseX, mouseY, a)
+    override fun extractBackground(graphics: GuiGraphicsExtractor) {
+        val mouseX = graphics.mouseX()
+        val mouseY = graphics.mouseY()
+        super.extractBackground(graphics)
         val texture = guiTexture("modification_table")
         menu.slots.forEach { graphics.blitGui(texture, leftPos + it.x - 2, topPos + it.y - 2, 192, 26, 20, 21) }
         val installed = installedModules(machine.inventory[0])
@@ -324,7 +326,7 @@ class ModificationScreen(menu: MachineMenu<ModificationTableBlockEntity>, invent
         return super.mouseClicked(event, doubleClick)
     }
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
         graphics.text(font, title, 86 - font.width(title) / 2, 1, WHITE, false)
         graphics.text(font, playerInventoryTitle, 15, 116, WHITE, false)
         val suit = machine.inventory[0]

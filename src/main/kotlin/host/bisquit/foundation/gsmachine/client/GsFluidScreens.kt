@@ -30,8 +30,8 @@ class FluidGeneratorScreen(menu: MachineMenu<FluidGeneratorBlockEntity>, invento
         info(72, 22, 100, 58) { energyTooltip(machine.energy) }
     }
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
-        super.extractLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
+        super.extractLabels(graphics)
         val key = when {
             machine.fluidTank.isEmpty -> "gui.status.nofuelgenerator.name"
             machine.energy.space == 0 -> "gui.status.energy_storage_is_full.name"
@@ -52,8 +52,8 @@ class GasCollectorScreen(menu: MachineMenu<GasCollectorBlockEntity>, inventory: 
         info(5, 17, 18, 18) { listOf(fluidText("gui.atmospheric_value_work.desc")) }
     }
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
-        super.extractLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
+        super.extractLabels(graphics)
         graphics.status(running(machine.active), 128, 104)
     }
 }
@@ -67,8 +67,8 @@ class LiquidExtractorScreen(menu: MachineMenu<LiquidExtractorBlockEntity>, inven
         for (x in listOf(45, 105)) for (y in listOf(36, 56)) sprite(x, y, 221, 87, 22, 22) { true }
     }
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
-        super.extractLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
+        super.extractLabels(graphics)
         graphics.status(running(machine.progress > 0), 135, 84)
     }
 }
@@ -98,8 +98,8 @@ class LiquidSeparatorScreen(menu: MachineMenu<LiquidSeparatorBlockEntity>, inven
         }.bounds(leftPos + 110, topPos + 65, 20, 20).build())
     }
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
-        super.extractLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
+        super.extractLabels(graphics)
         reverseButton?.message = Component.literal(if (machine.reverse) "R-" else "R+")
         graphics.status(running(machine.progress > 0), 128, 95)
     }
@@ -109,8 +109,8 @@ class GasBurnerScreen(menu: MachineMenu<GasBurnerBlockEntity>, inventory: Invent
     GsFluidScreen<GasBurnerBlockEntity>(menu, inventory, title, 205) {
     init { fluid(68, 38); power(6, 95); batteryInfo(79, 91) }
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
-        super.extractLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
+        super.extractLabels(graphics)
         graphics.status(running(machine.active), 128, 95)
     }
 }

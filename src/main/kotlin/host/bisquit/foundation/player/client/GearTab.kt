@@ -3,13 +3,13 @@ package host.bisquit.foundation.player.client
 import host.bisquit.foundation.Foundation
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.components.AbstractButton
 import net.minecraft.client.gui.components.Tooltip
 import net.minecraft.client.gui.narration.NarrationElementOutput
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.client.gui.screens.inventory.InventoryScreen
 import net.minecraft.client.input.InputWithModifiers
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
@@ -31,10 +31,10 @@ internal class GearTab(private val screen: AbstractContainerScreen<*>, private v
         setTooltip(Tooltip.create(message))
     }
 
-    override fun extractContents(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+    override fun extractContents(graphics: GuiGraphicsExtractor) {
         x = screen.leftPos + if (gear) 28 else 0
         y = screen.topPos - 28
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y + if (selected) 0 else 3, 28, if (selected) 32 else 25)
+        graphics.blitSprite(GuiPipeline.TEXTURED, sprite, x, y + if (selected) 0 else 3, 28, if (selected) 32 else 25)
         graphics.item(icon, x + 6, y + 8)
     }
 

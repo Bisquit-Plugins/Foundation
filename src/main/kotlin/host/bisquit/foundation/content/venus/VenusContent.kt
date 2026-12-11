@@ -27,7 +27,7 @@ import net.minecraft.world.item.*
 import net.minecraft.world.item.BucketItem
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.DropExperienceBlock
-import net.minecraft.world.level.block.SoundType
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.material.MapColor
 import java.util.function.Supplier
@@ -69,19 +69,19 @@ internal object VenusContent : ContentModule("venus") {
     val VENUS_GLOWING_WEB_STRING = rareBlock("venus_glowing_web_string") { VenusWebBlock(Properties.of().mapColor(MapColor.NONE).noCollision()
         .instabreak().lightLevel { 15 }, true) }.drops(Drops.WithLookup { block, lookup -> VenusLoot(lookup).web(block) })
     val GEOTHERMAL_GENERATOR = rareBlock("geothermal_generator",
-        Tab.MACHINES) { PowerBlock(Properties.of().mapColor(MapColor.METAL).strength(2.5f).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+        Tab.MACHINES) { PowerBlock(Properties.of().mapColor(MapColor.METAL).strength(2.5f).sound(BlockSoundSets.METAL).requiresCorrectToolForDrops(),
         PowerKind.GEOTHERMAL) }.pickaxe()
     val VENUS_CRASHED_PROBE = rareBlock("venus_crashed_probe", Tab.MACHINES) { CrashedProbeBlock() }.pickaxe()
     val VENUS_SCORCHED_ROCK = rareBlock("venus_scorched_rock") { ScorchedRockBlock(Properties.of().mapColor(MapColor.STONE).strength(0.9f,
         0.5f).requiresCorrectToolForDrops()) }.pickaxe(ToolLevel.ANY)
     val SOLAR_ARRAY_MODULE = rareBlock("solar_array_module",
-        Tab.MACHINES) { PowerBlock(Properties.of().mapColor(MapColor.METAL).strength(2.5f).sound(SoundType.METAL).requiresCorrectToolForDrops()
+        Tab.MACHINES) { PowerBlock(Properties.of().mapColor(MapColor.METAL).strength(2.5f).sound(BlockSoundSets.METAL).requiresCorrectToolForDrops()
         .noOcclusion(), PowerKind.ARRAY_MODULE) }.pickaxe()
     val SOLAR_ARRAY_CONTROLLER = rareBlock("solar_array_controller",
-        Tab.MACHINES) { PowerBlock(Properties.of().mapColor(MapColor.METAL).strength(1f).sound(SoundType.METAL).requiresCorrectToolForDrops()
+        Tab.MACHINES) { PowerBlock(Properties.of().mapColor(MapColor.METAL).strength(1f).sound(BlockSoundSets.METAL).requiresCorrectToolForDrops()
         .noOcclusion(), PowerKind.ARRAY_CONTROLLER) }.pickaxe()
     val LASER_TURRET = rareBlock("laser_turret",
-        Tab.WIP) { BeamMachineBlock(Properties.of().mapColor(MapColor.METAL).strength(2.5f).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+        Tab.WIP) { BeamMachineBlock(Properties.of().mapColor(MapColor.METAL).strength(2.5f).sound(BlockSoundSets.METAL).requiresCorrectToolForDrops(),
         false) }.pickaxe()
     val SHIELD_CONTROLLER = item("shield_controller", Item.Properties().rarity(SpaceRarity.SPACE), Tab.ITEMS)
     val LEAD_INGOT = item("lead_ingot", Item.Properties().rarity(SpaceRarity.SPACE), Tab.ITEMS)

@@ -29,8 +29,8 @@ class DeconstructorScreen(menu: MachineMenu<DeconstructorBlockEntity>, inventory
         titleLabelX = 10
         inventoryLabelY = imageHeight - 93
     }
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
-        super.extractLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
+        super.extractLabels(graphics)
         val status = gui(if (machine.progress > 0) "status.running" else "status.idle")
             .withStyle(if (machine.progress > 0) ChatFormatting.GREEN else ChatFormatting.GOLD)
         graphics.centered(gui("status").append(": ").append(status), 120, 75)
@@ -50,8 +50,8 @@ class PainterScreen(menu: MachineMenu<PainterBlockEntity>, inventory: Inventory,
         button(1, 8, 45, "paint.mix")
         button(2, 8, 67, "paint.reset")
     }
-    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-        super.extractBackground(graphics, mouseX, mouseY, a)
+    override fun extractBackground(graphics: GuiGraphicsExtractor) {
+        super.extractBackground(graphics)
         graphics.fill(leftPos + 79, topPos + 24, leftPos + 97, topPos + 42, ARGB.opaque(machine.color))
     }
 }
@@ -59,13 +59,15 @@ class PainterScreen(menu: MachineMenu<PainterBlockEntity>, inventory: Inventory,
 class MagneticCraftingScreen(menu: MagneticCraftingMenu, inventory: Inventory, title: Component) :
     AbstractContainerScreen<MagneticCraftingMenu>(menu, inventory, title) {
     init { titleLabelX = 28; inventoryLabelY = imageHeight - 94 }
-    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-        super.extractBackground(graphics, mouseX, mouseY, a)
+    override fun extractBackground(graphics: GuiGraphicsExtractor) {
+        super.extractBackground(graphics)
         graphics.blitGui(TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight)
         graphics.item(menu.table.shownMemory, leftPos + 124, topPos + 59)
     }
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-        super.extractRenderState(graphics, mouseX, mouseY, a)
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+        val mouseX = graphics.mouseX()
+        val mouseY = graphics.mouseY()
+        super.extractRenderState(graphics)
         if (mouseX - leftPos in 123..140 && mouseY - topPos in 59..76) graphics.setTooltipForNextFrame(font,
             gui(if (menu.table.remembers) "crafting.memory" else "crafting.no_memory"), mouseX, mouseY)
     }

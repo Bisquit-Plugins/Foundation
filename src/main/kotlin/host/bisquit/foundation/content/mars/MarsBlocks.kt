@@ -10,7 +10,7 @@ import host.bisquit.foundation.machine.MachineBlock
 import host.bisquit.foundation.refining.ProcessingBlock
 import host.bisquit.foundation.refining.RefiningMachines
 import host.bisquit.foundation.utility.CryogenicBlock
-import net.minecraft.world.level.block.SoundType
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.material.MapColor
 
@@ -21,7 +21,7 @@ object MarsBlocks : MarsBlockModule("mars_blocks") {
         DungeonChestBlock(DungeonTier.MARS)
     }
 
-    private fun machine() = Properties.of().mapColor(MapColor.METAL).strength(1.8f).sound(SoundType.METAL)
+    private fun machine() = Properties.of().mapColor(MapColor.METAL).strength(1.8f).sound(BlockSoundSets.METAL)
     val TERRAFORMER = marsBlock("terraformer", Tab.MACHINES) { MachineBlock(machine().noOcclusion(), RefiningMachines.TERRAFORMER) }
     val CRYOGENIC_CHAMBER = marsBlock("cryogenic_chamber", Tab.MACHINES) { CryogenicBlock(machine().noOcclusion()) }
     val LAUNCH_CONTROLLER = marsBlock("launch_controller", Tab.MACHINES) { LaunchControllerBlock(machine().noOcclusion()) }

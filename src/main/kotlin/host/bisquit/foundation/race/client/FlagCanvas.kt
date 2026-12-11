@@ -89,7 +89,7 @@ internal class FlagCanvas(
     }
 
     override fun updateWidgetNarration(output: NarrationElementOutput) = defaultButtonNarrationText(output)
-    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
         drawFlag(graphics, editor.design, x, y, width, height)
         if (editor.grid) {
             for (px in 0..RaceTeam.FLAG_WIDTH) {

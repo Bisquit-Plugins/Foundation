@@ -8,7 +8,7 @@ import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.codec.RegistryCodecs
 import net.minecraft.server.level.WorldGenRegion
 import net.minecraft.world.level.LevelHeightAccessor
-import net.minecraft.world.level.NoiseColumn
+import net.minecraft.world.level.levelgen.NoiseColumn
 import net.minecraft.world.level.StructureManager
 import net.minecraft.world.level.biome.Biome
 import net.minecraft.world.level.biome.BiomeManager

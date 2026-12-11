@@ -25,7 +25,7 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper
 import net.minecraft.world.item.enchantment.Enchantments
 import net.minecraft.world.level.ClipContext
 import net.minecraft.world.level.Level
-import net.minecraft.world.level.block.SoundType
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.HitResult
 import net.neoforged.neoforge.common.Tags
@@ -54,8 +54,8 @@ class FlagItem(properties: Properties) : Item(properties) {
         flag.ownerName = player.gameProfile.name
         flag.design = FlagDesigns.designFor(player)
         if (!level.addFreshEntity(flag)) return InteractionResult.FAIL
-        level.playSound(null, pos, SoundType.METAL.breakSound, SoundSource.BLOCKS,
-            SoundType.METAL.volume, SoundType.METAL.pitch + 2f)
+        level.playSound(null, pos, BlockSoundSets.METAL.breakSound, SoundSource.BLOCKS,
+            BlockSoundSets.METAL.volume, BlockSoundSets.METAL.pitch + 2f)
         stack.consume(1, player)
         return InteractionResult.SUCCESS
     }

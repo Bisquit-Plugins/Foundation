@@ -6,8 +6,8 @@ import host.bisquit.foundation.space.celestialBody
 import net.minecraft.client.DeltaTracker
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.components.PlayerFaceExtractor
-import net.minecraft.client.renderer.RenderPipelines
 import kotlin.math.floor
 
 /**
@@ -24,7 +24,7 @@ internal object RocketHud {
         if (client.gui.hud.isHidden || client.options.cameraType.isFirstPerson || client.gui.screen() != null) return
         val height = graphics.guiHeight()
         val body = client.level?.celestialBody?.key()?.identifier()?.path?.takeIf { it in BARS } ?: "overworld"
-        graphics.blit(RenderPipelines.GUI_TEXTURED, Foundation.id("textures/gui/${body}_rocket_gui.png"), 0, height / 2 - 85, 0f, 0f, 13, 157,
+        graphics.blit(GuiPipeline.TEXTURED, Foundation.id("textures/gui/${body}_rocket_gui.png"), 0, height / 2 - 85, 0f, 0f, 13, 157,
             20, 242, 20, 242)
 
         val marker = height / 2 + 60 - floor(player.y / 10.5).toInt()

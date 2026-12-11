@@ -1,5 +1,6 @@
 package host.bisquit.foundation.player.client
 
+import host.bisquit.foundation.core.client.ClientRegistration
 import com.mojang.blaze3d.platform.InputConstants
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.player.OpenGearPayload
@@ -12,7 +13,6 @@ import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent
 import net.neoforged.neoforge.client.event.ClientTickEvent
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
 import net.neoforged.neoforge.client.event.ScreenEvent
 import net.neoforged.neoforge.client.network.ClientPacketDistributor
 import net.neoforged.neoforge.client.settings.KeyConflictContext
@@ -35,7 +35,7 @@ internal object GearClient {
             event.registerCategory(FoundationKeys.CATEGORY)
             event.register(openKey)
         }
-        modBus.addListener { event: RegisterMenuScreensEvent -> event.register(PlayerFeature.menu.get(), ::GearScreen) }
+        ClientRegistration.screens(modBus) { event -> event.register(PlayerFeature.menu.get(), ::GearScreen) }
         NeoForge.EVENT_BUS.addListener(::onInit)
         NeoForge.EVENT_BUS.addListener(::onTick)
         NeoForge.EVENT_BUS.addListener { _: ClientPlayerNetworkEvent.LoggingOut -> ClientGear.clear() }

@@ -17,8 +17,8 @@ class CoalGeneratorScreen(menu: MachineMenu<CoalGeneratorBlockEntity>, inventory
         titleLabelX = 55
     }
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
-        super.extractLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
+        super.extractLabels(graphics)
         val heat = machine.heat
         val warm = heat >= CoalGeneratorBlockEntity.MIN_HEAT
         graphics.centered(gui(if (warm) "status.generating" else "status.not_generating"), 122, 33)

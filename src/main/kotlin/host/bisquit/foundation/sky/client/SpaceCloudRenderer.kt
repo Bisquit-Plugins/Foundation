@@ -7,7 +7,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat
 import com.mojang.renderpearl.api.buffers.GpuBuffer
 import com.mojang.renderpearl.api.commands.RenderPass
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology
-import com.mojang.renderpearl.api.pipeline.RenderPipeline
+import com.mojang.blaze3d.pipeline.RenderPipeline
 import com.mojang.renderpearl.api.textures.FilterMode
 import com.mojang.renderpearl.api.textures.GpuTextureView
 import host.bisquit.foundation.sky.Clouds
@@ -16,7 +16,7 @@ import host.bisquit.foundation.sky.SkyData
 import host.bisquit.foundation.sky.SkyProfile
 import net.minecraft.client.CloudStatus
 import net.minecraft.client.Minecraft
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.renderer.pipeline.RenderPipelines
 import net.minecraft.client.renderer.oit.OitRenderPassProvider
 import net.minecraft.client.renderer.oit.OitStage
 import net.minecraft.client.renderer.state.level.LevelRenderState

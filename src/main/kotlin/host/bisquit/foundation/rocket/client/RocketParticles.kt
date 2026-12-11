@@ -1,5 +1,6 @@
 package host.bisquit.foundation.rocket.client
 
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.rocket.RocketFeature
 import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.client.particle.ParticleProvider
@@ -8,7 +9,6 @@ import net.minecraft.client.particle.SpriteSet
 import net.minecraft.core.particles.SimpleParticleType
 import net.minecraft.util.LightCoordsUtil
 import net.minecraft.util.Mth
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent
 
 /** Shared look of the launch particles: the generic smoke sheet run backwards, growing in over the first frames. */
 private abstract class LaunchParticle(level: ClientLevel, x: Double, y: Double, z: Double, protected val sprites: SpriteSet) :
@@ -139,7 +139,7 @@ private class SmokeParticle(
 }
 
 internal object RocketParticles {
-    fun register(event: RegisterParticleProvidersEvent) {
+    fun register(event: ClientRegistration.Particles) {
         flame(event, RocketFeature.launchFlame.get(), launched = true)
         flame(event, RocketFeature.launchFlameIdle.get(), launched = false)
         smoke(event, RocketFeature.launchSmoke.get(), 1f, true)
@@ -151,12 +151,12 @@ internal object RocketParticles {
         }
     }
 
-    private fun flame(event: RegisterParticleProvidersEvent, type: SimpleParticleType, launched: Boolean) =
+    private fun flame(event: ClientRegistration.Particles, type: SimpleParticleType, launched: Boolean) =
         event.registerSpriteSet(type) { sprites ->
             ParticleProvider { _, level, x, y, z, dx, dy, dz, _ -> FlameParticle(level, x, y, z, dx, dy, dz, launched, sprites) }
         }
 
-    private fun smoke(event: RegisterParticleProvidersEvent, type: SimpleParticleType, size: Float, launched: Boolean) =
+    private fun smoke(event: ClientRegistration.Particles, type: SimpleParticleType, size: Float, launched: Boolean) =
         event.registerSpriteSet(type) { sprites ->
             ParticleProvider { _, level, x, y, z, dx, dy, dz, _ -> SmokeParticle(level, x, y, z, dx, dy, dz, size, launched, sprites) }
         }

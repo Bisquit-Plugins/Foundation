@@ -9,7 +9,7 @@ import net.minecraft.world.item.BucketItem
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
-import net.minecraft.world.level.block.SoundType
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.state.BlockBehaviour
 import net.minecraft.world.level.material.Fluid
 import net.minecraft.world.level.material.MapColor
@@ -82,7 +82,7 @@ object SpaceFluids {
         }
         val block = if (hasBlock) blocks.registerBlock(id, { properties: BlockBehaviour.Properties ->
             SpaceLiquidBlock(source.get(), this, properties.mapColor(MapColor.WATER).replaceable().noCollision().strength(100f)
-                .pushReaction(PushReaction.POPPED).noLootTable().liquid().sound(SoundType.EMPTY).lightLevel { blockLight })
+                .pushReaction(PushReaction.POPPED).noLootTable().liquid().sound(BlockSoundSets.EMPTY).lightLevel { blockLight })
         }) else null
         val bucket = if (ownBucket) buckets.registerItem(requireNotNull(bucketId), { properties: Item.Properties ->
             BucketItem(source.get(), properties.stacksTo(1).craftRemainder(Items.BUCKET))

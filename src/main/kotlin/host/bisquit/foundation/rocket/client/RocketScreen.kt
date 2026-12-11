@@ -5,9 +5,9 @@ import host.bisquit.foundation.rocket.RocketEntity
 import host.bisquit.foundation.rocket.RocketMenu
 import net.minecraft.ChatFormatting
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.player.Inventory
 
@@ -30,8 +30,10 @@ internal class RocketScreen(menu: RocketMenu, inventory: Inventory, title: Compo
         if (menu.rocket.unmanned && menu.launchStatus == 3 && menu.launchDelay in 1..3) onClose()
     }
 
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick)
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+        val mouseX = graphics.mouseX()
+        val mouseY = graphics.mouseY()
+        super.extractRenderState(graphics)
         val x = mouseX - leftPos
         val y = mouseY - topPos
         if (x in gaugeX - 1 until gaugeX + 35 && y in 6 until 46) {
@@ -40,15 +42,15 @@ internal class RocketScreen(menu: RocketMenu, inventory: Inventory, title: Compo
         }
     }
 
-    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick)
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, leftPos, topPos, 0f, 0f, imageWidth, imageHeight.coerceAtMost(256), 256, 256)
+    override fun extractBackground(graphics: GuiGraphicsExtractor) {
+        super.extractBackground(graphics)
+        graphics.blit(GuiPipeline.TEXTURED, texture, leftPos, topPos, 0f, 0f, imageWidth, imageHeight.coerceAtMost(256), 256, 256)
         val rocket = menu.rocket
         val level = rocket.fuel * 38 / rocket.tier.fuelCapacity
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, leftPos + gaugeX, topPos + 45 - level, 176f, 38f - level, 42, level, 256, 256)
+        graphics.blit(GuiPipeline.TEXTURED, texture, leftPos + gaugeX, topPos + 45 - level, 176f, 38f - level, 42, level, 256, 256)
     }
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
         if (menu.rocket.unmanned) {
             val lines = when {
                 menu.launchDelay > 0 && menu.launchStatus == 1 -> listOf("gui.message.not_enough.name" to "Not Enough", "gui.foundation.fuel" to "Fuel")

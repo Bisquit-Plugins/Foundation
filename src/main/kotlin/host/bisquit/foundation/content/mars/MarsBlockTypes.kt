@@ -26,7 +26,7 @@ import net.minecraft.world.level.LevelReader
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.DropExperienceBlock
-import net.minecraft.world.level.block.SoundType
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.IntegerProperty
@@ -58,7 +58,7 @@ class MarsStoneBlock(properties: Properties) : Block(properties) {
         }
 }
 
-class CavernousVineBlock : Block(Properties.of().mapColor(MapColor.PLANT).strength(0.1f).sound(SoundType.GRASS).noCollision().noOcclusion().randomTicks()
+class CavernousVineBlock : Block(Properties.of().mapColor(MapColor.PLANT).strength(0.1f).sound(BlockSoundSets.GRASS).noCollision().noOcclusion().randomTicks()
     .lightLevel { 15 }) {
     init {
         registerDefaultState(stateDefinition.any().setValue(SEGMENT, 0))

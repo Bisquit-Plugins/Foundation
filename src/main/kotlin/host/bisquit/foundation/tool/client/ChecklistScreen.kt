@@ -6,11 +6,11 @@ import host.bisquit.foundation.tool.ChecklistState
 import host.bisquit.foundation.tool.checklistSections
 import host.bisquit.foundation.tool.toolText
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.components.AbstractButton
 import net.minecraft.client.gui.narration.NarrationElementOutput
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.input.InputWithModifiers
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.network.chat.Component
 import net.neoforged.neoforge.client.network.ClientPacketDistributor
 
@@ -48,9 +48,9 @@ internal class ChecklistScreen(initial: ChecklistState) : Screen(Component.trans
                     (listOf(row.key) + row.children).forEach { if (selected) checked.add(it) else checked.remove(it) }
                     ClientPacketDistributor.sendToServer(ChecklistPayload(ChecklistState(checked.toSet())))
                 }
-                override fun extractContents(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+                override fun extractContents(graphics: GuiGraphicsExtractor) {
                     val selected = row.key in checked
-                    graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y - if (selected) 7 else 0, (194 + if (isHoveredOrFocused) 12 else 0).toFloat(),
+                    graphics.blit(GuiPipeline.TEXTURED, texture, x, y - if (selected) 7 else 0, (194 + if (isHoveredOrFocused) 12 else 0).toFloat(),
                         if (selected) 9f else 0f, if (selected) 12 else 9, if (selected) 16 else 9, 256, 256)
                     graphics.textWithWordWrap(font, message, x + 12, y, 100, 0xFF050505.toInt(), false)
                 }
@@ -62,15 +62,15 @@ internal class ChecklistScreen(initial: ChecklistState) : Screen(Component.trans
         if (page < pages.lastIndex) addRenderableWidget(PageArrow(left + 120, true) { page++; rebuildWidgets() })
     }
 
-    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, (width - 192) / 2, 2, 0f, 0f, 192, 192, 256, 256)
+    override fun extractBackground(graphics: GuiGraphicsExtractor) {
+        graphics.blit(GuiPipeline.TEXTURED, texture, (width - 192) / 2, 2, 0f, 0f, 192, 192, 256, 256)
     }
 
     private inner class PageArrow(x: Int, private val forward: Boolean, private val action: () -> Unit) : AbstractButton(x, 156, 23, 13,
         Component.literal(if (forward) ">" else "<")) {
         override fun onPress(input: InputWithModifiers) = action()
-        override fun extractContents(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, if (isHoveredOrFocused) 23f else 0f, if (forward) 192f else 205f, 23, 13, 256, 256)
+        override fun extractContents(graphics: GuiGraphicsExtractor) {
+            graphics.blit(GuiPipeline.TEXTURED, texture, x, y, if (isHoveredOrFocused) 23f else 0f, if (forward) 192f else 205f, 23, 13, 256, 256)
         }
         override fun updateWidgetNarration(output: NarrationElementOutput) { defaultButtonNarrationText(output) }
     }

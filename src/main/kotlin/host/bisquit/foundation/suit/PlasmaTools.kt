@@ -21,7 +21,7 @@ import net.minecraft.world.item.component.TooltipDisplay
 import net.minecraft.world.item.component.Weapon
 import net.minecraft.world.item.enchantment.Enchantment
 import net.minecraft.world.level.Level
-import net.minecraft.world.level.block.SoundType
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.VegetationBlock
 import net.minecraft.world.level.block.VineBlock
 import net.minecraft.world.level.block.state.BlockState
@@ -106,7 +106,7 @@ class PlasmaAxeItem : PlasmaToolItem(Properties().axe(PLASMA, 0f, -3f).component
     }
 
     private companion object {
-        val woodSounds = listOf(SoundType.WOOD, SoundType.NETHER_WOOD, SoundType.CHERRY_WOOD, SoundType.BAMBOO_WOOD)
+        val woodSounds = listOf(BlockSoundSets.WOOD, BlockSoundSets.NETHER_WOOD, BlockSoundSets.CHERRY_WOOD, BlockSoundSets.BAMBOO_WOOD)
     }
 }
 

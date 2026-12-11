@@ -1,5 +1,6 @@
 package host.bisquit.foundation.display.client
 
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.display.DisplayBlockEntity
 import host.bisquit.foundation.display.DisplayFeature
@@ -11,7 +12,6 @@ import net.minecraft.client.renderer.texture.DynamicTexture
 import net.minecraft.resources.Identifier
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.ClientTickEvent
-import net.neoforged.neoforge.client.event.EntityRenderersEvent
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.client.network.ClientPacketDistributor
 
@@ -24,7 +24,7 @@ internal object DisplayClient {
     private var created = 0
 
     fun register(bus: IEventBus) {
-        bus.addListener { event: EntityRenderersEvent.RegisterRenderers ->
+        ClientRegistration.renderers(bus) { event ->
             event.registerBlockEntityRenderer(DisplayFeature.SCREEN.get()) { DisplayRenderer() }
         }
         NeoForge.EVENT_BUS.addListener { _: ClientTickEvent.Post ->

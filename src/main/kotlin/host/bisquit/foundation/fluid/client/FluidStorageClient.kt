@@ -1,5 +1,6 @@
 package host.bisquit.foundation.fluid.client
 
+import host.bisquit.foundation.core.client.ClientRegistration
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.VertexConsumer
 import host.bisquit.foundation.fluid.pipe.FluidPipeBlock
@@ -19,15 +20,14 @@ import net.minecraft.core.Direction
 import net.minecraft.world.level.block.PipeBlock
 import net.minecraft.world.phys.Vec3
 import net.neoforged.bus.api.IEventBus
-import net.neoforged.neoforge.client.event.EntityRenderersEvent
 import net.neoforged.neoforge.fluids.FluidStack
 
 object FluidStorageClient {
     fun register(bus: IEventBus) {
-        bus.addListener(::renderers)
+        ClientRegistration.renderers(bus, ::renderers)
     }
 
-    private fun renderers(event: EntityRenderersEvent.RegisterRenderers) {
+    private fun renderers(event: ClientRegistration.Renderers) {
         event.registerBlockEntityRenderer(FluidPipes.PIPE.get()) { PipeRenderer() }
         event.registerBlockEntityRenderer(FluidPipes.TANK.get()) { TankRenderer() }
     }

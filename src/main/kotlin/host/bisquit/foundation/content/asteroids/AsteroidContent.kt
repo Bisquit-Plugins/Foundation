@@ -39,7 +39,7 @@ import net.minecraft.world.item.Item
 import net.minecraft.world.item.equipment.ArmorType
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.DropExperienceBlock
-import net.minecraft.world.level.block.SoundType
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.material.MapColor
 
@@ -65,29 +65,29 @@ internal object AsteroidContent : ContentModule("asteroids") {
     val TITANIUM_BLOCK = rareBlock("titanium_block", Properties.of().mapColor(MapColor.STONE).strength(3f,
         0f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)
     val WALKWAY = rareBlock("walkway",
-        Tab.MACHINES) { WalkwayBlock(Properties.of().mapColor(MapColor.METAL).strength(1f).sound(SoundType.METAL).requiresCorrectToolForDrops()
+        Tab.MACHINES) { WalkwayBlock(Properties.of().mapColor(MapColor.METAL).strength(1f).sound(BlockSoundSets.METAL).requiresCorrectToolForDrops()
         .noOcclusion()) }.pickaxe()
     val HEAVY_ALUMINUM_WIRE_WALKWAY = rareBlock("heavy_aluminum_wire_walkway",
-        Tab.MACHINES) { WalkwayWireBlock(Properties.of().mapColor(MapColor.METAL).strength(1f).sound(SoundType.METAL).requiresCorrectToolForDrops()
+        Tab.MACHINES) { WalkwayWireBlock(Properties.of().mapColor(MapColor.METAL).strength(1f).sound(BlockSoundSets.METAL).requiresCorrectToolForDrops()
         .noOcclusion()) }.pickaxe()
     val FLUID_PIPE_WALKWAY = rareBlock("fluid_pipe_walkway",
-        Tab.MACHINES) { WalkwayPipeBlock(Properties.of().mapColor(MapColor.METAL).strength(1f).sound(SoundType.METAL).requiresCorrectToolForDrops()
+        Tab.MACHINES) { WalkwayPipeBlock(Properties.of().mapColor(MapColor.METAL).strength(1f).sound(BlockSoundSets.METAL).requiresCorrectToolForDrops()
         .noOcclusion()) }.pickaxe()
     val BEAM_REFLECTOR = rareBlock("beam_reflector", Tab.MACHINES) { BeamNodeBlock(Properties.of().mapColor(MapColor.METAL).strength(0f,
-        0f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion(), false) }.pickaxe()
+        0f).sound(BlockSoundSets.METAL).requiresCorrectToolForDrops().noOcclusion(), false) }.pickaxe()
     val BEAM_RECEIVER = rareBlock("beam_receiver", Tab.MACHINES) { BeamNodeBlock(Properties.of().mapColor(MapColor.METAL).strength(0f,
-        0f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion(), true) }.pickaxe()
+        0f).sound(BlockSoundSets.METAL).requiresCorrectToolForDrops().noOcclusion(), true) }.pickaxe()
     val SHORT_RANGE_TELEPAD = rareBlock("short_range_telepad", Tab.MACHINES) { BeamMachineBlock(Properties.of().mapColor(MapColor.METAL).strength(3f,
-        0f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion(), true) }.pickaxe()
-    val DENSE_ICE = rareBlock("dense_ice") { DenseIceBlock(Properties.of().mapColor(MapColor.ICE).strength(0.5f).friction(0.98f).sound(SoundType.GLASS)
+        0f).sound(BlockSoundSets.METAL).requiresCorrectToolForDrops().noOcclusion(), true) }.pickaxe()
+    val DENSE_ICE = rareBlock("dense_ice") { DenseIceBlock(Properties.of().mapColor(MapColor.ICE).strength(0.5f).friction(0.98f).sound(BlockSoundSets.GLASS)
         .noOcclusion()) }.pickaxe().dropsWithSilkTouch()
     val MINER_BASE = rareBlock("miner_base", Tab.MACHINES) { MinerBaseSingleBlock(Properties.of().mapColor(MapColor.STONE).strength(3f,
-        0f).sound(SoundType.METAL).requiresCorrectToolForDrops()) }.pickaxe(ToolLevel.ANY)
+        0f).sound(BlockSoundSets.METAL).requiresCorrectToolForDrops()) }.pickaxe(ToolLevel.ANY)
     val MINER_BASE_FULL = rareBlock("miner_base_full", null, null) { MinerBaseBlock(Properties.of().mapColor(MapColor.STONE).strength(3f,
-        21f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()) }.pickaxe().drops(Drops.Custom { AsteroidLoot.counted(MINER_BASE, 8) })
+        21f).sound(BlockSoundSets.METAL).requiresCorrectToolForDrops().noOcclusion()) }.pickaxe().drops(Drops.Custom { AsteroidLoot.counted(MINER_BASE, 8) })
     val SPACE_WART = rareBlock("space_wart", null,
         null) { SpaceWartBlock(Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak()
-        .sound(SoundType.NETHER_WART)) }.drops(Drops.WithLookup { block, context -> AsteroidLoot(context).wart(block) })
+        .sound(BlockSoundSets.NETHER_WART)) }.drops(Drops.WithLookup { block, context -> AsteroidLoot(context).wart(block) })
     val TITANIUM_INGOT = item("titanium_ingot", Item.Properties().rarity(SpaceRarity.SPACE), Tab.ITEMS)
     val TIER_3_ROCKET_ENGINE = item("tier_3_rocket_engine", Item.Properties().rarity(SpaceRarity.SPACE), Tab.ITEMS)
     val TIER_3_ROCKET_FINS = item("tier_3_rocket_fins", Item.Properties().rarity(SpaceRarity.SPACE), Tab.ITEMS)

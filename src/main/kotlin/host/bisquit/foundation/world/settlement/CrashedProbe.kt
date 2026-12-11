@@ -25,7 +25,7 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.EntityBlock
-import net.minecraft.world.level.block.SoundType
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.material.MapColor
@@ -34,7 +34,7 @@ import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.BlockHitResult
 
 class CrashedProbeBlock : FacingBlock(Properties.of().mapColor(MapColor.METAL).strength(4.5f, 0.5f)
-    .sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()), EntityBlock {
+    .sound(BlockSoundSets.METAL).requiresCorrectToolForDrops().noOcclusion()), EntityBlock {
     override fun newBlockEntity(pos: BlockPos, state: BlockState) = CrashedProbeBlockEntity(pos, state)
     override fun useWithoutItem(state: BlockState, level: Level, pos: BlockPos, player: Player, hit: BlockHitResult): InteractionResult {
         if (!level.isClientSide) (level.getBlockEntity(pos) as? CrashedProbeBlockEntity)?.let(player::openMenu)

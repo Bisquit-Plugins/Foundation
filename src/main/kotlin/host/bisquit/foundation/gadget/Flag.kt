@@ -14,7 +14,7 @@ import net.minecraft.world.entity.MoverType
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
-import net.minecraft.world.level.block.SoundType
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.storage.ValueInput
 import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.Vec3
@@ -73,7 +73,7 @@ class Flag(type: EntityType<out Flag>, level: Level) : Entity(type, level) {
         markHurt()
         val damage = entityData.get(DAMAGE) + amount * 10
         entityData.set(DAMAGE, damage)
-        playSound(SoundType.METAL.breakSound, SoundType.METAL.volume, SoundType.METAL.pitch + 1f)
+        playSound(BlockSoundSets.METAL.breakSound, BlockSoundSets.METAL.volume, BlockSoundSets.METAL.pitch + 1f)
         val creative = (source.entity as? Player)?.abilities?.instabuild == true
         if (creative || damage > 40f) {
             ejectPassengers()

@@ -1,5 +1,6 @@
 package host.bisquit.foundation.boss.client
 
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.boss.BlazeBoss
 import host.bisquit.foundation.boss.BossFeature
@@ -32,7 +33,7 @@ object BossClient {
             // Vanilla bakes the ghast's 4.5x scale into its layer; the boss renderer applies its own size.
             event.registerLayerDefinition(GHAST) { GhastModel.createBodyLayer().apply(MeshTransformer.scaling(1 / 4.5f)) }
         }
-        bus.addListener { event: EntityRenderersEvent.RegisterRenderers ->
+        ClientRegistration.renderers(bus) { event ->
             event.registerEntityRenderer(BossFeature.SKELETON.get(), ::SkeletonBossRenderer)
             event.registerEntityRenderer(BossFeature.CREEPER.get(), ::CreeperBossRenderer)
             event.registerEntityRenderer(BossFeature.QUEEN.get(), ::SpiderQueenRenderer)

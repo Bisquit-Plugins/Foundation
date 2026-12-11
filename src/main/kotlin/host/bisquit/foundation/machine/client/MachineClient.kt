@@ -1,5 +1,6 @@
 package host.bisquit.foundation.machine.client
 
+import host.bisquit.foundation.core.client.ClientRegistration
 import host.bisquit.foundation.content.core.blocks.CoreMachines
 import host.bisquit.foundation.machine.compressor.Compressors
 import host.bisquit.foundation.machine.compressor.client.CompressorScreen
@@ -12,7 +13,6 @@ import host.bisquit.foundation.machine.storage.EnergyStorageMachines
 import host.bisquit.foundation.machine.storage.client.EnergyStorageScreen
 import net.minecraft.client.color.block.BlockTintSource
 import net.neoforged.bus.api.IEventBus
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent
 
 internal object MachineClient {
@@ -23,7 +23,7 @@ internal object MachineClient {
         modBus.addListener { event: RegisterColorHandlersEvent.BlockTintSources ->
             event.register(listOf(BlockTintSource { ARC_FURNACE_TINT }), CoreMachines.ELECTRIC_ARC_FURNACE.get())
         }
-        modBus.addListener { event: RegisterMenuScreensEvent ->
+        ClientRegistration.screens(modBus) { event ->
             event.register(Generators.COAL_GENERATOR_MENU.get(), ::CoalGeneratorScreen)
             event.register(EnergyStorageMachines.MENU.get(), ::EnergyStorageScreen)
             event.register(Furnaces.ELECTRIC_FURNACE_MENU.get(), ::ElectricFurnaceScreen)

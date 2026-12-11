@@ -97,7 +97,7 @@ internal class LaunchControllerScreen(menu: MachineMenu<LaunchController>, inven
         enableButton?.active = owner
     }
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
         graphics.text(playerInventoryTitle, 8, 115)
         if (!advanced) {
             graphics.centered(title, imageWidth / 2, 5)

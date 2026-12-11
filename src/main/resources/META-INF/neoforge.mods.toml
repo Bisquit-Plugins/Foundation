@@ -15,20 +15,20 @@ config = "foundation.mixins.json"
 [[dependencies.${mod_id}]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.3,)"
+versionRange = "[26.4,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.${mod_id}]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.3]"
+versionRange = "[26.4]"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.${mod_id}]]
 modId = "jei"
 type = "optional"
-versionRange = "[31,)"
+versionRange = "[32,)"
 ordering = "NONE"
 side = "CLIENT"

@@ -20,8 +20,8 @@ class OxygenDetectorScreen(menu: OxygenDetectorMenu, inventory: Inventory, title
         })
     }
 
-    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-        super.extractBackground(graphics, mouseX, mouseY, a)
+    override fun extractBackground(graphics: GuiGraphicsExtractor) {
+        super.extractBackground(graphics)
         val right = leftPos + imageWidth
         val bottom = topPos + imageHeight
         graphics.fill(leftPos, topPos, right, bottom, 0xFF000000.toInt())
@@ -30,7 +30,7 @@ class OxygenDetectorScreen(menu: OxygenDetectorMenu, inventory: Inventory, title
         graphics.fill(leftPos + 3, topPos + 3, right - 3, bottom - 3, 0xFFC6C6C6.toInt())
     }
 
-    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+    override fun extractLabels(graphics: GuiGraphicsExtractor) {
         graphics.text(font, title, (imageWidth - font.width(title)) / 2, 6, MachineScreen.TEXT_COLOR, false)
         val reading = if (menu.active) gui("oxygen.detector.detected").withStyle(ChatFormatting.DARK_GREEN)
         else gui("oxygen.detector.none").withStyle(ChatFormatting.DARK_RED)

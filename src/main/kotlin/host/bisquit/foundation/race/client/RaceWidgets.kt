@@ -4,6 +4,7 @@ import host.bisquit.foundation.Foundation
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.components.AbstractButton
 import net.minecraft.client.gui.components.AbstractWidget
 import net.minecraft.client.gui.components.EditBox
@@ -12,7 +13,6 @@ import net.minecraft.client.gui.narration.NarrationElementOutput
 import net.minecraft.client.input.InputWithModifiers
 import net.minecraft.client.input.KeyEvent
 import net.minecraft.client.input.MouseButtonEvent
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.network.chat.Component
 import java.util.UUID
 
@@ -22,7 +22,7 @@ internal open class GradientButton(
 ) : AbstractButton(x, y, width, height, text) {
     override fun onPress(input: InputWithModifiers) = press()
     override fun updateWidgetNarration(output: NarrationElementOutput) = defaultButtonNarrationText(output)
-    override fun extractContents(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+    override fun extractContents(graphics: GuiGraphicsExtractor) {
         val color = if (isHoveredOrFocused) 0x961e1e1e.toInt() else 0x960a0a0a.toInt()
         graphics.fillGradient(x, y, x + width, y + height, color, color)
         val font = Minecraft.getInstance().font
@@ -39,9 +39,9 @@ internal class RaceTextBox(font: Font, x: Int, y: Int, width: Int, height: Int, 
         setTextColor(-1)
     }
 
-    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
         graphics.fillGradient(x - 2, y - 2, x + width + 2, y + height + 2, 0x961e1e1e.toInt(), 0x961e1e1e.toInt())
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, a)
+        super.extractWidgetRenderState(graphics)
     }
 }
 
@@ -52,8 +52,8 @@ internal class RaceCheckbox(
     init { setTooltip(Tooltip.create(text)) }
     override fun onPress(input: InputWithModifiers) = press()
     override fun updateWidgetNarration(output: NarrationElementOutput) = defaultButtonNarrationText(output)
-    override fun extractContents(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, Foundation.id("textures/gui/gui.png"), x, y, if (selected()) 159f else 133f, iconY.toFloat(),
+    override fun extractContents(graphics: GuiGraphicsExtractor) {
+        graphics.blit(GuiPipeline.TEXTURED, Foundation.id("textures/gui/gui.png"), x, y, if (selected()) 159f else 133f, iconY.toFloat(),
             13, 13, 26, 26, 256, 256)
         if (isHoveredOrFocused) graphics.outline(x, y, width, height, -1)
     }
@@ -83,7 +83,7 @@ internal class RaceSlider(
         return true
     }
     override fun updateWidgetNarration(output: NarrationElementOutput) = defaultButtonNarrationText(output)
-    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
         val end = channel?.let { (255 shl it) or 0xff000000.toInt() } ?: 0xff565656.toInt()
         graphics.fillGradient(x, y, x + width, y + height, if (vertical) 0xff000000.toInt() else end, end)
         if (vertical) {
@@ -132,7 +132,7 @@ internal class GradientList(x: Int, y: Int, width: Int, height: Int, text: Compo
         return true
     }
     override fun updateWidgetNarration(output: NarrationElementOutput) = defaultButtonNarrationText(output)
-    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
         graphics.fillGradient(x, y, x + width - 10, y + height, 0xff1e1e1e.toInt(), 0xff1e1e1e.toInt())
         graphics.enableScissor(x + 1, y + 1, x + width - 10, y + height - 1)
         entries.forEachIndexed { index, entry ->

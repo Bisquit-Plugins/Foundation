@@ -123,7 +123,7 @@ internal class GalaxyMainMenu : TitleScreen() {
             })
         }
 
-        override fun extractContents(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+        override fun extractContents(graphics: GuiGraphicsExtractor) {
             val lit = active && isHoveredOrFocused
             val fill = when {
                 primary -> if (lit) 0xFF35A4F0 else 0xFF1F8FDB

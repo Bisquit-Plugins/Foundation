@@ -17,10 +17,10 @@ import host.bisquit.foundation.survival.protectedFromPressure
 import host.bisquit.foundation.survival.thermalModifier
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.render.TextureSetup
 import net.minecraft.client.gui.screens.ChatScreen
 import net.minecraft.client.player.LocalPlayer
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.renderer.state.gui.BlitRenderState
 import net.minecraft.core.Direction
 import net.minecraft.network.chat.Component
@@ -228,7 +228,7 @@ internal object SurvivalHud {
     private class Quads(private val graphics: GuiGraphicsExtractor, private val texture: TextureSetup) {
         fun quad(x0: Float, y0: Float, x1: Float, y1: Float, u0: Float, v0: Float, u1: Float, v1: Float, color: Int = WHITE) {
             val pose = Matrix3x2f(graphics.pose()).translate(x0, y0).scale(x1 - x0, y1 - y0)
-            graphics.submitGuiElementRenderState(BlitRenderState(RenderPipelines.GUI_TEXTURED, texture, pose, 0, 0, 1, 1,
+            graphics.submitGuiElementRenderState(BlitRenderState(GuiPipeline.TEXTURED, texture, pose, 0, 0, 1, 1,
                 u0 / 256, u1 / 256, v0 / 256, v1 / 256, color, graphics.peekScissorStack()))
         }
     }

@@ -10,9 +10,9 @@ import host.bisquit.foundation.machine.MachineTank
 import host.bisquit.foundation.machine.gui
 import net.minecraft.ChatFormatting
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
 import net.minecraft.util.ARGB
@@ -22,7 +22,7 @@ fun guiTexture(name: String): Identifier = Foundation.id("textures/gui/$name.png
 
 /** Draws the [width] x [height] part at ([u], [v]) of a 256 x 256 GUI [texture] at ([x], [y]). */
 fun GuiGraphicsExtractor.blitGui(texture: Identifier, x: Int, y: Int, u: Int, v: Int, width: Int, height: Int) =
-    blit(RenderPipelines.GUI_TEXTURED, texture, x, y, u.toFloat(), v.toFloat(), width, height, 256, 256)
+    blit(GuiPipeline.TEXTURED, texture, x, y, u.toFloat(), v.toFloat(), width, height, 256, 256)
 
 /** Something on a machine screen, placed relative to the screen's top-left corner. */
 interface ScreenElement {
@@ -110,7 +110,7 @@ abstract class MachineScreen<T : MachineBlockEntity>(
                 val filledWidth = if (fill == Fill.RIGHT) (width * fraction).toInt() else width
                 val filledHeight = if (fill == Fill.UP) (height * fraction).toInt() else height
                 if (filledWidth == 0 || filledHeight == 0) return
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, left + x, top + y + height - filledHeight, filledWidth, filledHeight, tint)
+                graphics.blitSprite(GuiPipeline.TEXTURED, sprite, left + x, top + y + height - filledHeight, filledWidth, filledHeight, tint)
             }
 
             override fun tooltip(x: Int, y: Int): List<Component>? =
@@ -141,16 +141,18 @@ abstract class MachineScreen<T : MachineBlockEntity>(
         }
     }
 
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+        val mouseX = graphics.mouseX()
+        val mouseY = graphics.mouseY()
         menuButtons.forEach { spec -> spec.button?.message = spec.label() }
-        super.extractRenderState(graphics, mouseX, mouseY, a)
+        super.extractRenderState(graphics)
         if (!menu.carried.isEmpty || hoveredSlot?.hasItem() == true) return
         elements.firstNotNullOfOrNull { it.tooltip(mouseX - leftPos, mouseY - topPos) }
             ?.let { graphics.setComponentTooltipForNextFrame(font, it, mouseX, mouseY) }
     }
 
-    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-        super.extractBackground(graphics, mouseX, mouseY, a)
+    override fun extractBackground(graphics: GuiGraphicsExtractor) {
+        super.extractBackground(graphics)
         graphics.blitGui(texture, leftPos, topPos + textureY, 0, 0, imageWidth, imageHeight)
         elements.forEach { it.draw(graphics, texture, leftPos, topPos) }
     }
