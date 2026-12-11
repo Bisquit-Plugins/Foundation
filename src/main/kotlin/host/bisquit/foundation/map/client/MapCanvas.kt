@@ -1,7 +1,6 @@
 package host.bisquit.foundation.map.client
 
 import com.mojang.blaze3d.vertex.VertexConsumer
-import com.mojang.blaze3d.pipeline.RenderPipeline
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.GuiPipeline
@@ -31,7 +30,7 @@ internal class MapCanvas(val graphics: GuiGraphicsExtractor) {
         val vTop = (v + if (flipY) vh else 0f) / texH
         val vBottom = (v + if (flipY) 0f else vh) / texH
         val gpuTexture = Minecraft.getInstance().textureManager.getTexture(texture)
-        val quads = Quads(GuiPipeline.TEXTURED, TextureSetup.singleTexture(gpuTexture.textureView, gpuTexture.sampler))
+        val quads = Quads(GuiPipeline.TEXTURED, TextureSetup.singleTexture(gpuTexture.textureView(), gpuTexture.sampler()))
         quads.add(x, y + h, u0, vBottom, color)
         quads.add(x + w, y + h, u1, vBottom, color)
         quads.add(x + w, y, u1, vTop, color)
@@ -96,7 +95,7 @@ internal class MapCanvas(val graphics: GuiGraphicsExtractor) {
     private class Vertex(val x: Float, val y: Float, val u: Float, val v: Float, val color: Int)
 
     /** Vertices in screen space, four per quad; each quad is wound to face the screen, as the original drew without culling. */
-    private inner class Quads(private val pipeline: RenderPipeline, private val textureSetup: TextureSetup) {
+    private inner class Quads(private val pipeline: GuiPipeline, private val textureSetup: TextureSetup) {
         private val pose = graphics.pose()
         private val vertices = ArrayList<Vertex>()
 
@@ -125,7 +124,7 @@ internal class MapCanvas(val graphics: GuiGraphicsExtractor) {
     }
 
     private class Shape(
-        private val pipeline: RenderPipeline,
+        private val pipeline: GuiPipeline,
         private val textureSetup: TextureSetup,
         private val vertices: List<Vertex>,
         private val scissor: ScreenRectangle?,

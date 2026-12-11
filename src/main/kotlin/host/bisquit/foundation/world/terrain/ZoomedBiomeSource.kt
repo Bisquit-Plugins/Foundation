@@ -5,7 +5,7 @@ import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.core.Holder
 import net.minecraft.world.level.biome.Biome
-import net.minecraft.world.level.biome.BiomeResolver
+import net.minecraft.world.level.biome.NoiseBiomeResolver
 import net.minecraft.world.level.biome.BiomeSource
 import net.minecraft.world.level.biome.Climate
 import net.neoforged.neoforge.server.ServerLifecycleHooks
@@ -24,7 +24,7 @@ class ZoomedBiomeSource(val biomes: List<Holder<Biome>>, val zooms: Int) : Biome
 
     override fun collectPossibleBiomes() = biomes.stream()
 
-    override fun createResolver(sampler: Climate.Sampler) = BiomeResolver { x, _, z ->
+    override fun createResolver(sampler: Climate.Sampler) = NoiseBiomeResolver { x, _, z ->
         biomes[layers(ServerLifecycleHooks.getCurrentServer()?.worldGenSettings?.options()?.seed() ?: 0L).at(x, z)]
     }
 

@@ -3,6 +3,7 @@ package host.bisquit.foundation.world.asteroids
 import com.mojang.serialization.MapCodec
 import host.bisquit.foundation.world.terrain.GridCache
 import host.bisquit.foundation.world.terrain.fillChunkAsync
+import host.bisquit.foundation.world.terrain.noiseColumn
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Holder
 import net.minecraft.core.HolderLookup
@@ -11,17 +12,16 @@ import net.minecraft.world.level.LevelHeightAccessor
 import net.minecraft.world.level.levelgen.NoiseColumn
 import net.minecraft.world.level.StructureManager
 import net.minecraft.world.level.biome.Biome
-import net.minecraft.world.level.biome.BiomeManager
 import net.minecraft.world.level.biome.FixedBiomeSource
 import net.minecraft.world.level.chunk.ChunkAccess
 import net.minecraft.world.level.chunk.ChunkGenerator
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState
-import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.level.levelgen.RandomState
 import net.minecraft.world.level.levelgen.blending.Blender
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext
 import net.minecraft.world.level.levelgen.structure.StructureSet
 import java.util.concurrent.CompletableFuture
+import java.util.function.BiConsumer
 
 /**
  * Complete asteroids use world-coordinate skew samples and their own random stream before clipping.
@@ -48,7 +48,7 @@ class AsteroidFieldGenerator(val field: Holder<AsteroidField>) : ChunkGenerator(
         return super.createState(structureSets, randomState, seed)
     }
 
-    override fun buildTerrain(chunk: ChunkAccess, blender: Blender, randomState: RandomState, structures: StructureManager, biomeManager: BiomeManager,
+    override fun buildTerrain(chunk: ChunkAccess, blender: Blender, randomState: RandomState, structures: StructureManager,
         carverBiomeRegion: WorldGenRegion?, possibleBiomes: Set<Holder<Biome>>): CompletableFuture<ChunkAccess> =
         fillChunkAsync(chunk) {
             val volume = seeded.terrain.generate(chunk.pos.x, chunk.pos.z)
@@ -60,17 +60,11 @@ class AsteroidFieldGenerator(val field: Holder<AsteroidField>) : ChunkGenerator(
 
     override fun getBaseColumn(x: Int, z: Int, level: LevelHeightAccessor, randomState: RandomState): NoiseColumn {
         val volume = volume(x shr 4, z shr 4)
-        return NoiseColumn(level.minY, Array(level.height) { volume[x, level.minY + it, z] })
-    }
-
-    override fun getBaseHeight(x: Int, z: Int, type: Heightmap.Types, level: LevelHeightAccessor, randomState: RandomState): Int {
-        val volume = volume(x shr 4, z shr 4)
-        return (minOf(level.maxY, 255) downTo maxOf(level.minY, 0))
-            .firstOrNull { type.isOpaque().test(volume[x, it, z]) }?.plus(1) ?: level.minY
+        return noiseColumn(level.minY, level.height) { volume[x, it, z] }
     }
 
     override fun spawnOriginalMobs(region: WorldGenRegion) {}
-    override fun addDebugScreenInfo(info: MutableList<String>, randomState: RandomState, pos: BlockPos, samplerContext: SamplerContext) {}
+    override fun addDebugScreenInfo(addFact: BiConsumer<String, String>, randomState: RandomState, pos: BlockPos, samplerContext: SamplerContext) {}
     override fun getGenDepth() = 256
     override fun getSeaLevel() = 0
     override fun getMinY() = 0

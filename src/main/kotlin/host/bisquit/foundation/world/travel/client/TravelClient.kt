@@ -14,7 +14,6 @@ import host.bisquit.foundation.world.travel.Parachutes
 import host.bisquit.foundation.world.travel.Travel
 import net.minecraft.ChatFormatting
 import net.minecraft.client.CameraType
-import net.minecraft.client.DeltaTracker
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.GuiPipeline
@@ -29,7 +28,7 @@ import net.minecraft.world.entity.player.Inventory
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent
 import net.neoforged.neoforge.client.event.ClientTickEvent
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent
 import net.neoforged.neoforge.client.event.RenderLivingEvent
 import net.neoforged.neoforge.client.network.ClientPacketDistributor
 import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent
@@ -60,7 +59,7 @@ internal object TravelClient {
         bus.addListener(TravelModels::register)
         bus.addListener(TravelModels::registerStandalone)
         ClientRegistration.screens(bus) { event -> event.register(Travel.cargoMenu.get(), ::CargoScreen) }
-        bus.addListener { event: RegisterGuiLayersEvent -> event.registerAboveAll(Foundation.id("lander"), LanderHud::render) }
+        bus.addListener { event: RegisterHudLayersEvent -> event.registerAboveAll(Foundation.id("lander"), LanderHud::render) }
         bus.addListener { event: RegisterRenderStateModifiersEvent ->
             event.registerEntityModifier<LivingEntity, LivingEntityRenderState>(LivingEntityRenderer::class.java) { entity, state ->
                 state.setRenderData(inLander, entity.vehicle is Lander)
@@ -125,7 +124,7 @@ internal class CargoScreen(menu: CargoMenu, inventory: Inventory, title: Compone
  * 1.12's `OverlayLander`: the entry velocity, and a flashing warning to fire the engine when falling too fast to land.
  */
 internal object LanderHud {
-    fun render(graphics: GuiGraphicsExtractor, delta: DeltaTracker) {
+    fun render(graphics: GuiGraphicsExtractor) {
         val client = Minecraft.getInstance()
         val lander = client.player?.vehicle as? Lander ?: return
         if (client.gui.hud.isHidden) return

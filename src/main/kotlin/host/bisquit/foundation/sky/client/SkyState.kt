@@ -31,7 +31,8 @@ class SkyState(level: ClientLevel, val profile: SkyProfile, val partialTick: Flo
     val raining = level.isRaining
     val stormDimming = (1f - rain).coerceAtLeast(.3f)
     val moonPhase = Math.floorMod(dayTime / 24000L, 8L).toInt()
-    val horizonHeight = level.levelData.getHorizonHeight(level)
+    /** Vanilla's horizon: the bottom of a superflat world, sea level elsewhere; only flat worlds have a short void darkness range. */
+    val horizonHeight = if (level.levelData.voidDarknessOnsetRange() == 1f) level.minY.toDouble() else 63.0
 
     /** The texture of this body seen from above, drawn below the sky. */
     val icon: Identifier? = body?.icon

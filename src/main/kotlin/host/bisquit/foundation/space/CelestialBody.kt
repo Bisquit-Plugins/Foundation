@@ -235,7 +235,7 @@ private inline fun <reified E : Enum<E>> enumCodec(): Codec<E> = Codec.STRING.co
 )
 
 /** An optional field for a nullable property. Codecs cannot carry nulls, so the builder sees an [Optional]. */
-private fun <O, T : Any> Codec<T>.nullableField(name: String, getter: (O) -> T?): RecordCodecBuilder<O, Optional<T>> =
+private fun <O : Any, T : Any> Codec<T>.nullableField(name: String, getter: (O) -> T?): RecordCodecBuilder<O, Optional<T>> =
     optionalFieldOf(name).forGetter { Optional.ofNullable(getter(it)) }
 
 private val VEC2: Codec<Vec2> = Codec.FLOAT.listOf().comapFlatMap(
