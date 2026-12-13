@@ -45,20 +45,20 @@ internal object VenusContent : ContentModule("venus") {
         40f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)
     val VENUS_DUNGEON_BRICKS_2 = rareBlock("venus_dungeon_bricks_2", Properties.of().mapColor(MapColor.STONE).strength(4f,
         40f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)
-    val VENUS_ALUMINUM_ORE = rareBlock("venus_aluminum_ore", Properties.of().mapColor(MapColor.STONE).strength(5f,
+    val VENUS_ALUMINUM_ORE = rareBlock("venus_aluminum_ore", Properties.of().mapColor(MapColor.STONE).strength(3f,
         3f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY).dropsRaw()
-    val VENUS_COPPER_ORE = rareBlock("venus_copper_ore", Properties.of().mapColor(MapColor.STONE).strength(5f,
+    val VENUS_COPPER_ORE = rareBlock("venus_copper_ore", Properties.of().mapColor(MapColor.STONE).strength(3f,
         3f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY).dropsRaw()
-    val VENUS_GALENA_ORE = rareBlock("venus_galena_ore", Properties.of().mapColor(MapColor.STONE).strength(5f,
+    val VENUS_GALENA_ORE = rareBlock("venus_galena_ore", Properties.of().mapColor(MapColor.STONE).strength(3f,
         3f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY).dropsRaw()
-    val VENUS_QUARTZ_ORE = rareBlock("venus_quartz_ore") { DropExperienceBlock(UniformInt.of(2, 5), Properties.of().mapColor(MapColor.STONE).strength(5f,
+    val VENUS_QUARTZ_ORE = rareBlock("venus_quartz_ore") { DropExperienceBlock(UniformInt.of(2, 5), Properties.of().mapColor(MapColor.STONE).strength(3f,
         3f).requiresCorrectToolForDrops()) }.pickaxe(ToolLevel.ANY).drops(Drops.WithLookup { block, lookup -> VenusLoot(lookup).mineral(block, Items.QUARTZ) })
-    val VENUS_SILICON_ORE = rareBlock("venus_silicon_ore") { DropExperienceBlock(UniformInt.of(2, 5), Properties.of().mapColor(MapColor.STONE).strength(5f,
+    val VENUS_SILICON_ORE = rareBlock("venus_silicon_ore") { DropExperienceBlock(UniformInt.of(2, 5), Properties.of().mapColor(MapColor.STONE).strength(3f,
         3f).requiresCorrectToolForDrops()) }.pickaxe(ToolLevel.ANY).dropsOre(Supplier { BuiltInRegistries.ITEM.getValue(Foundation.id("raw_silicon")) })
-    val VENUS_TIN_ORE = rareBlock("venus_tin_ore", Properties.of().mapColor(MapColor.STONE).strength(5f,
+    val VENUS_TIN_ORE = rareBlock("venus_tin_ore", Properties.of().mapColor(MapColor.STONE).strength(3f,
         3f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY).dropsRaw()
     val LEAD_BLOCK = rareBlock("lead_block", Properties.of().mapColor(MapColor.STONE).strength(2.2f, 0.5f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)
-    val VENUS_SOLAR_ORE = rareBlock("venus_solar_ore", Properties.of().mapColor(MapColor.STONE).strength(5f,
+    val VENUS_SOLAR_ORE = rareBlock("venus_solar_ore", Properties.of().mapColor(MapColor.STONE).strength(3f,
         3f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY).drops(Drops.WithLookup { block, lookup -> VenusLoot(lookup).mineral(block, SOLAR_DUST) })
     val VENUS_VAPOR_SPOUT = rareBlock("venus_vapor_spout") { VaporSpoutBlock(Properties.of().mapColor(MapColor.STONE).strength(4.5f,
         0.5f).requiresCorrectToolForDrops()) }.pickaxe(ToolLevel.STONE).dropsOther(VENUS_SOFT_ROCK)
