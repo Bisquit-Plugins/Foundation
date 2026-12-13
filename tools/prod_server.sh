@@ -1,5 +1,5 @@
 #!/bin/sh
-# A production dedicated server: the official NeoForge 26.4.0.16-beta installer in build/prodserver, the mod jar and
+# A production dedicated server: the official NeoForge 26.4.0.5-beta installer in build/prodserver, the mod jar and
 # KotlinForForge in mods/, no JEI and no development classpath. Builds the jar (data generation included), boots a
 # fresh world, runs the given console commands over RCON, stops the server and prints errors from its log.
 #
@@ -15,7 +15,7 @@ ROOT=$(pwd)
 DIR=build/prodserver
 LOG=$DIR/logs/latest.log
 OUT=build/prodserver.log
-NEO=26.4.0.16-beta
+NEO=26.4.0.5-beta
 KFF_URL=https://cdn.modrinth.com/data/ordsPcFz/versions/sGsRJU5e/kotlinforforge-6.6.0-all.jar
 KFF_SHA512=dc8b47e5af590255
 JAVA="${JAVA_HOME_25:-/Library/Java/JavaVirtualMachines/zulu-25.jdk/Contents/Home}/bin/java"

@@ -83,10 +83,10 @@ class SpaceLiquidBlock(fluid: FlowingFluid, private val entry: SpaceFluids.Entry
     override fun isFlammable(state: BlockState, level: BlockGetter, pos: BlockPos, direction: Direction) =
         entry.effect == FluidEffect.OIL || entry.effect == FluidEffect.FUEL
 
-    override fun getBurnOdds(state: BlockState, level: BlockGetter, pos: BlockPos, direction: Direction) =
+    override fun getFlammability(state: BlockState, level: BlockGetter, pos: BlockPos, direction: Direction) =
         if (entry.effect == FluidEffect.FUEL) 100 else 0
 
-    override fun getIgniteOdds(state: BlockState, level: BlockGetter, pos: BlockPos, direction: Direction) =
+    override fun getFireSpreadSpeed(state: BlockState, level: BlockGetter, pos: BlockPos, direction: Direction) =
         if (entry.effect == FluidEffect.OIL || entry.effect == FluidEffect.FUEL) 30 else 0
 
     /** Fuel gives way to blasts, so one set off inside a pool of it reaches the blocks around instead of dying in the fuel. */

@@ -157,9 +157,9 @@ class ExoCactusBlock(properties: Properties) : CactusBlock(properties) {
 }
 
 class ExoLeavesBlock(properties: Properties) : LeavesBlock(Optional.empty(), properties) {
-    override fun getBurnOdds(state: BlockState, level: BlockGetter, pos: BlockPos, direction: Direction) = 60
+    override fun getFlammability(state: BlockState, level: BlockGetter, pos: BlockPos, direction: Direction) = 60
 
-    override fun getIgniteOdds(state: BlockState, level: BlockGetter, pos: BlockPos, direction: Direction) = 30
+    override fun getFireSpreadSpeed(state: BlockState, level: BlockGetter, pos: BlockPos, direction: Direction) = 30
 }
 
 class ExoSaplingBlock(grower: TreeGrower, private val soil: Soil, properties: Properties) : SaplingBlock(grower, properties) {

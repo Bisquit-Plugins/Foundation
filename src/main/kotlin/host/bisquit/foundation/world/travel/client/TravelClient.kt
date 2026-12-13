@@ -28,7 +28,7 @@ import net.minecraft.world.entity.player.Inventory
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent
 import net.neoforged.neoforge.client.event.ClientTickEvent
-import net.neoforged.neoforge.client.event.RegisterHudLayersEvent
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent
 import net.neoforged.neoforge.client.event.RenderLivingEvent
 import net.neoforged.neoforge.client.network.ClientPacketDistributor
 import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent
@@ -59,7 +59,7 @@ internal object TravelClient {
         bus.addListener(TravelModels::register)
         bus.addListener(TravelModels::registerStandalone)
         ClientRegistration.screens(bus) { event -> event.register(Travel.cargoMenu.get(), ::CargoScreen) }
-        bus.addListener { event: RegisterHudLayersEvent -> event.registerAboveAll(Foundation.id("lander"), LanderHud::render) }
+        bus.addListener { event: RegisterGuiLayersEvent -> event.registerAboveAll(Foundation.id("lander"), LanderHud::render) }
         bus.addListener { event: RegisterRenderStateModifiersEvent ->
             event.registerEntityModifier<LivingEntity, LivingEntityRenderState>(LivingEntityRenderer::class.java) { entity, state ->
                 state.setRenderData(inLander, entity.vehicle is Lander)
