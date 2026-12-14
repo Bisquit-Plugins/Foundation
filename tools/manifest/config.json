@@ -2589,12 +2589,12 @@
       "default_expression": "true",
       "description": "Enable/Disable Dungeons Generation on Planets/Moon (Global Config).",
       "language_key": "gc.configgui.enableDungeonsGeneration",
-      "decision": "ported",
+      "decision": "obsolete",
       "target": {
         "file": "src/main/kotlin/host/bisquit/foundation/world/structure/dungeon/BossDungeonStructure.kt",
         "symbol": "findGenerationPoint"
       },
-      "reason": "COMMON loads before generation. Disables GalaxySpace Ceres/Io dungeon entry points; Galacticraft Moon/Mars/Venus keep their legacy generation.",
+      "reason": "Dungeons were removed.",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/ceres/dimension/ChunkProviderCeres.java:85:\t\tif(GSConfigCore.enableDungeonsGeneration) this.dungeonGenerator.generate(this.worldObj, cX, cZ, primer);",

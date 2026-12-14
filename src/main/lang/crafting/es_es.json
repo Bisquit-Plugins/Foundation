@@ -14,10 +14,6 @@
   "gui.foundation.crafting.page.tier_2_rocket": "Cohete de Nivel 2",
   "gui.foundation.crafting.page.tier_2_rocket_gc": "Cohete nivel 2",
   "gui.foundation.crafting.page.tier_3_rocket_gc": "Cohete de Nivel 3",
-  "gui.foundation.crafting.schematic_slot.0": "Nueva ranura de planos.",
-  "gui.foundation.crafting.schematic_slot.1": "Puedes encontrar nuevos planos",
-  "gui.foundation.crafting.schematic_slot.2": "completando mazmorras",
-  "gui.foundation.crafting.schematic_slot.3": "en planetas y satélites",
   "gui.foundation.crafting.unlock": "Desbloquear plano",
   "gui.foundation.crafting.upgrades": "Vacío. Coloque un objeto en este espacio."
 }

@@ -99,13 +99,6 @@
       "drop": "raw_meteoric_iron"
     },
     {
-      "id": "ceres_bricks",
-      "source": "galaxyspace:dungeon_blocks",
-      "meta": 0,
-      "class": "DungeonBlocks",
-      "todo": []
-    },
-    {
       "id": "pluto_grunt_1",
       "source": "galaxyspace:plutoblocks",
       "meta": 0,
@@ -323,27 +316,6 @@
       "source": "galaxyspace:ioblocks",
       "meta": 7,
       "class": "IoBlocks",
-      "todo": []
-    },
-    {
-      "id": "io_top",
-      "source": "galaxyspace:ioblocks",
-      "meta": 8,
-      "class": "IoBlocks",
-      "todo": []
-    },
-    {
-      "id": "io_floor",
-      "source": "galaxyspace:ioblocks",
-      "meta": 9,
-      "class": "IoBlocks",
-      "todo": []
-    },
-    {
-      "id": "io_bricks",
-      "source": "galaxyspace:dungeon_blocks",
-      "meta": 1,
-      "class": "DungeonBlocks",
       "todo": []
     },
     {

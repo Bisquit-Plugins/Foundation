@@ -14,10 +14,6 @@
   "gui.foundation.crafting.page.tier_2_rocket": "Fusée niveau 2",
   "gui.foundation.crafting.page.tier_2_rocket_gc": "Fusée Niveau 2",
   "gui.foundation.crafting.page.tier_3_rocket_gc": "Fusée Niveau 3",
-  "gui.foundation.crafting.schematic_slot.0": "Emplacement de nouveau plan. Vous",
-  "gui.foundation.crafting.schematic_slot.1": "pouvez trouver des plans",
-  "gui.foundation.crafting.schematic_slot.2": "en explorant des donjons",
-  "gui.foundation.crafting.schematic_slot.3": "sur les autres planètes ou lunes",
   "gui.foundation.crafting.unlock": "Débloquez schéma",
   "gui.foundation.crafting.upgrades": "Emplacement vide. Placer l'objet dans le slot."
 }

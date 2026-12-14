@@ -9,8 +9,8 @@
   "gui.foundation.crafting.page.tier_2_rocket_gc": "Tier 2 Rocket",
   "gui.foundation.crafting.page.tier_3_rocket_gc": "Tier 3 Rocket",
   "gui.foundation.crafting.schematic_slot.0": "New schematic slot. You",
-  "gui.foundation.crafting.schematic_slot.1": "can find new schematics",
-  "gui.foundation.crafting.schematic_slot.2": "by completing dungeons",
-  "gui.foundation.crafting.schematic_slot.3": "on planets and moons",
+  "gui.foundation.crafting.schematic_slot.1": "can make new schematics",
+  "gui.foundation.crafting.schematic_slot.2": "from blank schematics",
+  "gui.foundation.crafting.schematic_slot.3": "in an Assembly Machine",
   "gui.foundation.crafting.unlock": "Unlock Schematic"
 }
