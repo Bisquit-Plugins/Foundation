@@ -48,6 +48,7 @@ val yellowFruitFood: FoodProperties = FoodProperties.Builder().nutrition(4).satu
 /** Barnard's Star system: the planet Barnarda C and its moon Barnarda C1 (Barnarda C2 has no blocks of its own). */
 object Barnards : ContentModule("gs_exo_barnards") {
     private fun rock() = rockProperties(1f)
+    private fun oreRock() = rockProperties(3f)
 
     val TREE_JUICE = item("barnarda_c_tree_juice").tag(Tags.Items.SLIME_BALLS)
     val ONYX = item("barnarda_c1_onyx")
@@ -143,10 +144,10 @@ object Barnards : ContentModule("gs_exo_barnards") {
     val C1_SNOWY_SUBSURFACE = block("barnarda_c1_snowy_subsurface", groundProperties(1f, SoundType.SNOW)).shovel()
     val C1_ICY_SUBSURFACE = block("barnarda_c1_icy_subsurface", Properties.of().mapColor(MapColor.ICE).strength(1f, 0f).sound(SoundType.GLASS)).pickaxe()
     val C1_STONE = block("barnarda_c1_stone", rock()).pickaxe()
-    val C1_ONYX_ORE = block("barnarda_c1_onyx_ore", rock()).pickaxe(ToolLevel.IRON).dropsOre(ONYX)
-    val C1_IRON_ORE = block("barnarda_c1_iron_ore", rock()).pickaxe(ToolLevel.IRON).dropsRaw()
-    val C1_COPPER_ORE = block("barnarda_c1_copper_ore", rock()).pickaxe(ToolLevel.IRON).dropsRaw()
-    val C1_TIN_ORE = block("barnarda_c1_tin_ore", rock()).pickaxe(ToolLevel.IRON).dropsRaw()
+    val C1_ONYX_ORE = block("barnarda_c1_onyx_ore", oreRock()).pickaxe(ToolLevel.IRON).dropsOre(ONYX)
+    val C1_IRON_ORE = block("barnarda_c1_iron_ore", oreRock()).pickaxe(ToolLevel.IRON).dropsRaw()
+    val C1_COPPER_ORE = block("barnarda_c1_copper_ore", oreRock()).pickaxe(ToolLevel.IRON).dropsRaw()
+    val C1_TIN_ORE = block("barnarda_c1_tin_ore", oreRock()).pickaxe(ToolLevel.IRON).dropsRaw()
     val C1_DRIPSTONES = listOf("base", "large", "medium", "small", "thin").map { size ->
         block("barnarda_c1_dripstone_$size") {
             IcicleBlock(soilOf(C1_ICY_SUBSURFACE),
@@ -159,7 +160,7 @@ object Barnards : ContentModule("gs_exo_barnards") {
     private fun plant(id: String, light: Int = 0) =
         block(id) { ExoPlantBlock(soil, plantProperties().replaceable().lightLevel { light }) }
 
-    private fun ore(name: String, level: ToolLevel) = block("barnarda_c_${name}_ore", rock()).pickaxe(level)
+    private fun ore(name: String, level: ToolLevel) = block("barnarda_c_${name}_ore", oreRock()).pickaxe(level)
 
     override fun blockStates(provider: BlockStateProvider) {
         val textures = "block/barnardssystem/barnarda_c"

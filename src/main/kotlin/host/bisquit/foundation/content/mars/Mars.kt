@@ -40,10 +40,11 @@ abstract class MarsBlockModule(name: String) : ContentModule(name) {
 
 object MarsTerrain : MarsBlockModule("mars_terrain") {
     private fun rock() = Properties.of().mapColor(MapColor.COLOR_RED).strength(2.2f).requiresCorrectToolForDrops()
-    val COPPER_ORE = marsBlock("mars_copper_ore", rock()).pickaxe(ToolLevel.STONE).dropsRaw()
-    val TIN_ORE = marsBlock("mars_tin_ore", rock()).pickaxe(ToolLevel.STONE).dropsRaw()
-    val DESH_ORE = marsBlock("mars_desh_ore") { DeshOreBlock(rock()) }.pickaxe(ToolLevel.DIAMOND).dropsOther(MarsItems.RAW_DESH)
-    val IRON_ORE = marsBlock("mars_iron_ore", rock()).pickaxe(ToolLevel.STONE).dropsRaw()
+    private fun oreRock() = Properties.of().mapColor(MapColor.COLOR_RED).strength(3f).requiresCorrectToolForDrops()
+    val COPPER_ORE = marsBlock("mars_copper_ore", oreRock()).pickaxe(ToolLevel.STONE).dropsRaw()
+    val TIN_ORE = marsBlock("mars_tin_ore", oreRock()).pickaxe(ToolLevel.STONE).dropsRaw()
+    val DESH_ORE = marsBlock("mars_desh_ore") { DeshOreBlock(oreRock()) }.pickaxe(ToolLevel.DIAMOND).dropsOther(MarsItems.RAW_DESH)
+    val IRON_ORE = marsBlock("mars_iron_ore", oreRock()).pickaxe(ToolLevel.STONE).dropsRaw()
     val COBBLESTONE = marsBlock("mars_cobblestone", rock()).pickaxe()
     val SURFACE = marsBlock("mars_fine_regolith", Properties.of().mapColor(MapColor.DIRT).strength(2.2f).requiresCorrectToolForDrops()).shovel()
     val MIDDLE = marsBlock("mars_regolith", Properties.of().mapColor(MapColor.COLOR_RED).strength(2.2f).requiresCorrectToolForDrops()).shovel()

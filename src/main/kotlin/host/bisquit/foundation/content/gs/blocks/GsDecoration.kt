@@ -52,7 +52,7 @@ object GsDecoration : ContentModule("gs_decoration") {
     private fun gsItem(id: String) = Supplier { BuiltInRegistries.ITEM.get(Foundation.id(id)) }
     private fun common(path: String) = ResourceLocation.fromNamespaceAndPath("c", path)
 
-    private fun ore(id: String, metal: String) = block(id, rock(2f)).pickaxe(ToolLevel.IRON)
+    private fun ore(id: String, metal: String) = block(id, rock(3f)).pickaxe(ToolLevel.IRON)
         .tag(Tags.Blocks.ORES, BlockTags.create(common("ores/$metal")))
         .itemTag(Tags.Items.ORES, ItemTags.create(common("ores/$metal")))
 
