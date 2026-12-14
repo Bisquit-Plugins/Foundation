@@ -668,15 +668,15 @@
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/moon_stairs_brick.json",
     "kind": "shaped",
     "result": "galacticraftcore:moon_stairs_brick:0",
-    "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/moon_dungeon_brick_stairs.json"
+    "status": "skipped",
+    "reason": "Dungeon bricks were removed"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/moon_stairs_brick_alt.json",
     "kind": "shaped",
     "result": "galacticraftcore:moon_stairs_brick:0",
-    "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/moon_dungeon_brick_stairs_2.json"
+    "status": "skipped",
+    "reason": "Dungeon bricks were removed"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/moon_stairs_stone.json",
@@ -1011,8 +1011,8 @@
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/slab_gc_half_3.json",
     "kind": "shaped",
     "result": "galacticraftcore:slab_gc_half:3",
-    "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/moon_dungeon_brick_slab.json"
+    "status": "skipped",
+    "reason": "Dungeon bricks were removed"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/slab_gc_half_4.json",
@@ -1025,8 +1025,8 @@
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/slab_gc_half_5.json",
     "kind": "shaped",
     "result": "galacticraftcore:slab_gc_half:5",
-    "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/mars_dungeon_brick_slab.json"
+    "status": "skipped",
+    "reason": "Dungeon bricks were removed"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/slime_ball.json",
@@ -1249,8 +1249,8 @@
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/wall_gc_3.json",
     "kind": "shaped",
     "result": "galacticraftcore:wall_gc:3",
-    "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/moon_dungeon_brick_wall.json"
+    "status": "skipped",
+    "reason": "Dungeon bricks were removed"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/wall_gc_4.json",
@@ -1263,8 +1263,8 @@
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/wall_gc_5.json",
     "kind": "shaped",
     "result": "galacticraftcore:wall_gc:5",
-    "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/mars_dungeon_brick_wall.json"
+    "status": "skipped",
+    "reason": "Dungeon bricks were removed"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftplanets/recipes/asteroids_block_7.json",
@@ -1578,15 +1578,15 @@
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftplanets/recipes/mars_stairs_brick.json",
     "kind": "shaped",
     "result": "galacticraftplanets:mars_stairs_brick:0",
-    "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/mars_dungeon_brick_stairs.json"
+    "status": "skipped",
+    "reason": "Dungeon bricks were removed"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftplanets/recipes/mars_stairs_brick_alt.json",
     "kind": "shaped",
     "result": "galacticraftplanets:mars_stairs_brick:0",
-    "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/mars_dungeon_brick_stairs_2.json"
+    "status": "skipped",
+    "reason": "Dungeon bricks were removed"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftplanets/recipes/mars_stairs_cobblestone.json",
@@ -2282,8 +2282,8 @@
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/moons/io/recipes/CraftingRecipesIo.java:18 (CraftingRecipesIo.addBlockRecipes)",
     "kind": "shaped",
     "result": "galaxyspace:dungeon_blocks:1",
-    "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/io_bricks.json"
+    "status": "skipped",
+    "reason": "Dungeon bricks were removed"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/moons/io/recipes/CraftingRecipesIo.java:23 (CraftingRecipesIo.addBlockSmelting)",

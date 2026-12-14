@@ -109,7 +109,6 @@ internal class SludgelingModel(root: ModelPart) : EntityModel<LivingEntityRender
 }
 
 internal class JuicerRenderState : LivingEntityRenderState() {
-    var hanging = false
     var aggressive = false
 }
 

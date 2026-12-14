@@ -131,22 +131,6 @@
       }
     ]
   },
-  "entity.bosslaugh": {
-    "sounds": [
-      {
-        "name": "foundation:entity/bosslaugh",
-        "stream": false
-      }
-    ]
-  },
-  "entity.bossdeath": {
-    "sounds": [
-      {
-        "name": "foundation:entity/bossdeath",
-        "stream": false
-      }
-    ]
-  },
   "entity.astrominer": {
     "sounds": [
       {

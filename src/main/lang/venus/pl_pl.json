@@ -4,12 +4,9 @@
   "block.foundation.lead_block": "Blok ołowiu",
   "block.foundation.solar_array_controller": "Kontroler szeregu słonecznego",
   "block.foundation.solar_array_module": "Moduł szeregu słonecznego",
-  "block.foundation.tier_3_treasure_chest": "Skrzynia skarbów poziomu 3",
   "block.foundation.venus_aluminum_ore": "Ruda aluminium",
   "block.foundation.venus_copper_ore": "Ruda miedzi",
   "block.foundation.venus_crashed_probe": "Rozbita sąda",
-  "block.foundation.venus_dungeon_bricks_1": "Cegły wenusowego Lochu I",
-  "block.foundation.venus_dungeon_bricks_2": "Cegły wenusowego Lochu II",
   "block.foundation.venus_galena_ore": "Ruda galeny",
   "block.foundation.venus_glowing_web_string": "Pajęczynowa sieć",
   "block.foundation.venus_hard_rock": "Twardy wenusowy kamień",
@@ -35,7 +32,6 @@
   "item.foundation.solar_module_2": "Panel szeregu słonecznego",
   "item.foundation.thermal_fabric": "Materiał izotermiczny",
   "item.foundation.thin_solar_wafer": "Płyta szeregu słonecznego",
-  "item.foundation.tier_3_dungeon_key": "Klucz Lochu poziomu 3",
   "item.foundation.volcanic_pickaxe": "Wulkaniczny kilof",
   "item.foundation.sulphuric_acid_bucket": "Wiadro kwasu siarkowego"
 }

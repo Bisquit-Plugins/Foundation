@@ -1,8 +1,0 @@
-{
-  "parent": "block/stairs",
-  "textures": {
-    "bottom": "foundation:block/brick_planets",
-    "top": "foundation:block/brick_planets",
-    "side": "foundation:block/brick_planets"
-  }
-}

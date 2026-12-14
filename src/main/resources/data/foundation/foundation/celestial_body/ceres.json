@@ -1,5 +1,4 @@
 {
-  "has_dungeons": true,
   "kind": "planet",
   "parent": "foundation:sun",
   "orbit": {

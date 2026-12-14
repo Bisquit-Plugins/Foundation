@@ -1,12 +1,10 @@
 {
   "block.foundation.mars_cavernous_vine": "Cavernous Vines",
   "block.foundation.mars_creeper_egg": "Creeper Egg",
-  "block.foundation.tier_2_treasure_chest": "Tier 2 Treasure Chest",
   "block.foundation.terraformer": "Terraformer",
   "block.foundation.cryogenic_chamber": "Cryogenic Chamber",
   "block.foundation.launch_controller": "Launch Controller",
   "block.foundation.gas_liquefier": "Gas Liquefier",
   "block.foundation.methane_synthesizer": "Methane Synthesizer",
-  "block.foundation.water_electrolyzer": "Water Electrolyzer",
-  "block.foundation.mars_boss_spawner": "Mars Boss Spawner"
+  "block.foundation.water_electrolyzer": "Water Electrolyzer"
 }

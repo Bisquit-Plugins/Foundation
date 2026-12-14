@@ -1,12 +1,9 @@
 {
   "block.foundation.geothermal_generator": "地熱發電機",
   "block.foundation.lead_block": "鉛磚",
-  "block.foundation.tier_3_treasure_chest": "三階寶箱",
   "block.foundation.venus_aluminum_ore": "鋁礦",
   "block.foundation.venus_copper_ore": "銅礦",
   "block.foundation.venus_crashed_probe": "墜毀的探測器",
-  "block.foundation.venus_dungeon_bricks_1": "金星地牢磚I",
-  "block.foundation.venus_dungeon_bricks_2": "金星地牢磚II",
   "block.foundation.venus_galena_ore": "方鉛礦",
   "block.foundation.venus_glowing_web_string": "蛛網線",
   "block.foundation.venus_hard_rock": "金星硬石頭",
@@ -28,7 +25,6 @@
   "item.foundation.radioisotope_core": "放射性同位素核心",
   "item.foundation.shield_controller": "護罩控制器",
   "item.foundation.thermal_fabric": "等溫布料",
-  "item.foundation.tier_3_dungeon_key": "三階地牢鑰匙",
   "item.foundation.volcanic_pickaxe": "火山鎬",
   "item.foundation.sulphuric_acid_bucket": "硫酸桶"
 }

@@ -7,8 +7,7 @@ import json
 from pathlib import Path
 
 DATA = Path("src/main/resources/data/foundation")
-STRUCTURES = {"abandoned_base": "asteroids", "ceres_dungeon": "ceres", "io_dungeon": "io", "mars_dungeon": "mars",
-              "moon_dungeon": "moon", "moon_village": "moon", "venus_dungeon": "venus"}
+STRUCTURES = {"moon_village": "moon"}
 
 
 def blocks():

@@ -1,6 +1,5 @@
 package host.bisquit.foundation.content
 
-import host.bisquit.foundation.boss.BossEggs
 import host.bisquit.foundation.content.asteroids.AsteroidGameTests
 import host.bisquit.foundation.content.asteroids.asteroidsModules
 import host.bisquit.foundation.content.core.blocks.CoreBlockTests
@@ -26,7 +25,7 @@ object Modules {
     val all: List<ContentModule> =
         coreBlockModules + coreItemModules + marsModules + asteroidsModules + venusModules +
             gsBlockModules + gsItemModules + gsSolarModules + gsExoModules +
-            mobModules + listOf(CreatureEggs, BossEggs)
+            mobModules + listOf(CreatureEggs)
 
     /** Game test classes of the content groups, registered with the features' tests. */
     val gameTests: List<Class<*>> = listOf(

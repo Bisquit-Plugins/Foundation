@@ -7,7 +7,6 @@
   "commands.houston.fail": "Команда /houston доступна только в космосе (или в Творческом режиме).",
   "commands.houston.noop": "Использование команды /houston на других игроках доступно только операторам.",
   "commands.houston.success": "Хорошо, оставайтесь на связи, %s, телепортируем вас в точку перевозрождения на Землю.",
-  "config.foundation.boss.healthMultiplier": "Модификатор здоровья босса",
   "config.foundation.display.disableRocketParticles": "Отключить частицы ракеты",
   "config.foundation.miner.maximumAstroMiners": "Максимальное количество астрошахтёров на игрока",
   "config.foundation.oxygen.suffocationCooldown": "Задержка урона от удушья",

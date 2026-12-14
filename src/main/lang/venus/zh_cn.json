@@ -4,12 +4,9 @@
   "block.foundation.lead_block": "铅块",
   "block.foundation.solar_array_controller": "太阳能阵列控制器",
   "block.foundation.solar_array_module": "阵列太阳能单体模块",
-  "block.foundation.tier_3_treasure_chest": "三阶珍宝箱",
   "block.foundation.venus_aluminum_ore": "铝矿石",
   "block.foundation.venus_copper_ore": "铜矿石",
   "block.foundation.venus_crashed_probe": "坠毁探测器",
-  "block.foundation.venus_dungeon_bricks_1": "红金星地牢砖",
-  "block.foundation.venus_dungeon_bricks_2": "橙金星地牢砖",
   "block.foundation.venus_galena_ore": "方铅矿石",
   "block.foundation.venus_glowing_web_string": "萤石蛛丝",
   "block.foundation.venus_hard_rock": "硬质金星岩",
@@ -35,7 +32,6 @@
   "item.foundation.solar_module_2": "阵列太阳能板",
   "item.foundation.thermal_fabric": "等温防护织物",
   "item.foundation.thin_solar_wafer": "阵列太阳能晶圆",
-  "item.foundation.tier_3_dungeon_key": "三阶地牢钥匙",
   "item.foundation.volcanic_pickaxe": "火山破坏镐",
   "item.foundation.sulphuric_acid_bucket": "硫酸桶"
 }

@@ -7,7 +7,6 @@
   "commands.houston.fail": "Komenda /houston jest tylko dostępna z przestrzeni kosmicznej (lub Trybu Kreatywnego).",
   "commands.houston.noop": "Używanie komendy /houston na innych graczach jest wyłącznie dostępne dla operatorów.",
   "commands.houston.success": "OK, trzymaj się, %s, teleportowanie do pozycji domu w Świecie.",
-  "config.foundation.boss.healthMultiplier": "Modyfikator życia Bossów",
   "config.foundation.display.disableRocketParticles": "Wyłącz cząsteczki rakiety",
   "config.foundation.miner.maximumAstroMiners": "Maksymalna liczba Astro Kopaczy na gracza",
   "config.foundation.oxygen.suffocationCooldown": "Odstęp czasu obrażeń od duszenia się",

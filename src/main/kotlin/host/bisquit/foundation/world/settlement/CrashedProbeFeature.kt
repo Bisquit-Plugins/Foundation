@@ -48,7 +48,7 @@ object CrashedProbeFeature : Feature {
         return true
     }
     private val venusRock by lazy { setOf("venus_soft_rock", "venus_hard_rock", "venus_volcanic_rock", "venus_pumice",
-        "venus_dungeon_bricks_1", "venus_dungeon_bricks_2", "venus_aluminum_ore", "venus_copper_ore", "venus_galena_ore",
+        "venus_aluminum_ore", "venus_copper_ore", "venus_galena_ore",
         "venus_quartz_ore", "venus_silicon_ore", "venus_tin_ore", "lead_block", "venus_solar_ore").mapTo(HashSet(), ::settlementBlock) }
 }
 

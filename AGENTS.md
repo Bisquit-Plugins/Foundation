@@ -28,7 +28,7 @@ In this repository:
 - `src/main/kotlin/host/bisquit/foundation/content/<group>` - content, one directory per group.
 - `src/main/kotlin/host/bisquit/foundation/<feature>` - systems (`space`, `energy`, `fluid`, `oxygen`, `player`, `machine`,
   `survival`,
-  `mob`, `boss`, `creature`, `rocket`, `world`), each a `Feature` object listed in `core/Features.kt`. See `core/Feature.kt`.
+  `mob`, `creature`, `rocket`, `world`), each a `Feature` object listed in `core/Features.kt`. See `core/Feature.kt`.
 - `src/main/java/host/bisquit/foundation/mixin` - mixins, the only Java in the project. Use one only when no
   NeoForge event or vanilla hook does the job; see the package's `package-info.java`.
 - `src/main/resources/assets/foundation` - assets. Textures, sounds and OBJ models from all three

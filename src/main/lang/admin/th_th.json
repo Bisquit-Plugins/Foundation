@@ -7,7 +7,6 @@
   "commands.houston.fail": "คำสั่ง /houston ใช้ได้ต่อเมื่ออยู่บนอวกาศ (หรือโหมดสร้างสรรค์)",
   "commands.houston.noop": "ใช้คำสั่ง /houston กับผู้เล่นคนอื่นใช้ได้เฉพาะโอเปอเรเตอร์เท่านั้น",
   "commands.houston.success": "โอเค สแตนบาย %s กำลังเทเลพอร์ตกลับไปยังโลก",
-  "config.foundation.boss.healthMultiplier": "พลังชีวิตของบอส",
   "config.foundation.display.disableRocketParticles": "ปิดใช้งานควันจรวด",
   "config.foundation.miner.maximumAstroMiners": "จำนวนสูงสุดของแอสโทรไมเนอร์ต่อผู้เล่น",
   "config.foundation.oxygen.suffocationCooldown": "ระยะถอยหลังจากการหายใจไม่ออก",

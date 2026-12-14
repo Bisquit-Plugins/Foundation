@@ -1,11 +1,8 @@
 {
   "block.foundation.geothermal_generator": "Générateur géothermique",
-  "block.foundation.tier_3_treasure_chest": "Coffre de niveau 3",
   "block.foundation.venus_aluminum_ore": "Minerai d'aluminium",
   "block.foundation.venus_copper_ore": "Minerai de cuivre",
   "block.foundation.venus_crashed_probe": "Sonde coupé",
-  "block.foundation.venus_dungeon_bricks_1": "Venus Dungeon Brick I",
-  "block.foundation.venus_dungeon_bricks_2": "Venus Dungeon Brick II",
   "block.foundation.venus_galena_ore": "Minerai de Galena",
   "block.foundation.venus_glowing_web_string": "Chaîne Web",
   "block.foundation.venus_hard_rock": "Roche Dure Vénus",
@@ -25,7 +22,6 @@
   "item.foundation.isothermal_leggings": "Bouclier thermique (pantalon)",
   "item.foundation.lead_ingot": "Lingot de plomb",
   "item.foundation.shield_controller": "Contrôleur de bouclier",
-  "item.foundation.tier_3_dungeon_key": "Clé de Donjon Niveau 3",
   "item.foundation.volcanic_pickaxe": "Pioche volcanique",
   "item.foundation.sulphuric_acid_bucket": "Seau à acide sulfurique"
 }

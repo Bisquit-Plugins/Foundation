@@ -520,13 +520,6 @@
       "todo": []
     },
     {
-      "id": "tier_1_dungeon_key",
-      "source": "galacticraftcore:key",
-      "meta": 0,
-      "class": "ItemKey",
-      "todo": []
-    },
-    {
       "id": "buggy_schematic",
       "source": "galacticraftcore:schematic",
       "meta": 0,
@@ -545,13 +538,6 @@
       "source": "galacticraftcore:prelaunch_checklist",
       "meta": 0,
       "class": "ItemPreLaunchChecklist",
-      "todo": []
-    },
-    {
-      "id": "dungeon_finder",
-      "source": "galacticraftcore:dungeonfinder",
-      "meta": 0,
-      "class": "ItemBase",
       "todo": []
     },
     {

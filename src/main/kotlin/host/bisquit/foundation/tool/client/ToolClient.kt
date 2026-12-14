@@ -10,11 +10,10 @@ import host.bisquit.foundation.player.GearSlot
 import host.bisquit.foundation.player.client.gearOf
 import host.bisquit.foundation.space.celestialBody
 import host.bisquit.foundation.tool.ChecklistPayload
-import host.bisquit.foundation.tool.DungeonTargetPayload
 import host.bisquit.foundation.tool.FootprintsPayload
 import host.bisquit.foundation.tool.SensorGlassesItem
 import host.bisquit.foundation.tool.ToolFeature
-import host.bisquit.foundation.tool.dungeonDirection
+import host.bisquit.foundation.tool.bearing
 import host.bisquit.foundation.tool.soundVolume
 import net.minecraft.client.KeyMapping
 import net.minecraft.client.Minecraft
@@ -53,10 +52,6 @@ import kotlin.math.sqrt
 
 internal object ToolClient {
     private val ores = mutableListOf<BlockPos>()
-    private var target: DungeonTargetPayload? = null
-    private var compassAngle = 0.0
-    private var compassVelocity = 0.0
-    internal val finderFrame get() = ((compassAngle / (Math.PI * 2) + 1.5) * 32).toInt().mod(32)
     private var tick = 0
     internal val prints = HashMap<Long, ChunkPrints>()
     private var dimension: Identifier? = null
@@ -76,7 +71,6 @@ internal object ToolClient {
             delta -> renderHud(graphics, delta.getGameTimeDeltaPartialTick(false)) } }
         modBus.addListener(::sensorLayers)
         modBus.addListener { event: RegisterKeyMappingsEvent -> event.register(sensorKey) }
-        modBus.addListener(::finderRenderer)
         NeoForge.EVENT_BUS.addListener(::selectMusic)
         NeoForge.EVENT_BUS.addListener(::playSound)
         NeoForge.EVENT_BUS.addListener(::onTick)
@@ -101,19 +95,14 @@ internal object ToolClient {
 
     private fun clear() {
         ores.clear()
-        target = null
         prints.clear()
         dimension = null
-        compassAngle = 0.0
-        compassVelocity = 0.0
         recipes = RecipeMap.EMPTY
     }
 
     fun checklist(payload: ChecklistPayload) {
         if (payload.open) Minecraft.getInstance().gui.setScreen(ChecklistScreen(payload.state))
     }
-
-    fun dungeon(payload: DungeonTargetPayload) { target = payload }
 
     fun footprints(payload: FootprintsPayload) {
         if (Minecraft.getInstance().level?.dimension()?.identifier() != payload.dimension) return
@@ -168,13 +157,6 @@ internal object ToolClient {
                 }
             }
         }
-        val destination = target?.takeIf { it.dimension == level.dimension().identifier() }?.target
-        val desired = if (destination != null) dungeonDirection(player.position(), destination, player.yRot) else Math.random() * Math.PI * 2.0
-        var difference = (desired - compassAngle) % (Math.PI * 2)
-        if (difference < -Math.PI) difference += Math.PI * 2
-        if (difference >= Math.PI) difference -= Math.PI * 2
-        compassVelocity = (compassVelocity + difference.coerceIn(-1.0, 1.0) * 0.1) * 0.8
-        compassAngle += compassVelocity
     }
 
     /** The visor swells at the original per-frame rate, taken as 60 frames a second. */
@@ -197,10 +179,10 @@ internal object ToolClient {
                 val delta = Vec3.atCenterOf(pos).subtract(player.position())
                 val distance = delta.length() * 0.5
                 if (distance >= 4.0) continue
-                val bearing = dungeonDirection(player.position(), pos, player.yRot)
+                val angle = bearing(player.position(), pos, player.yRot)
                 val radius = if (advancedSensor) distance * 16 else sqrt(delta.x * delta.x + delta.z * delta.z) * 8
-                val x = width / 2 + sin(bearing) * radius
-                val y = height / 2 - cos(bearing) * radius
+                val x = width / 2 + sin(angle) * radius
+                val y = height / 2 - cos(angle) * radius
                 val color = ARGB.colorFromFloat(((distance - 1) * 0.1).coerceIn(0.2, 1.0).toFloat(), 0f, 1f, 198f / 255f)
                 graphics.blit(RenderPipelines.GUI_TEXTURED, indicator, x.toInt() - 4, y.toInt() - 4, 0f, 0f, 8, 8, 8, 8, color)
             }

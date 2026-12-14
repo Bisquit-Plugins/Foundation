@@ -99,38 +99,10 @@
       "drop": "raw_meteoric_iron"
     },
     {
-      "id": "ceres_dungeon_top",
-      "source": "galaxyspace:ceresblocks",
-      "meta": 4,
-      "class": "CeresBlocks",
-      "todo": []
-    },
-    {
-      "id": "ceres_dungeon_floor",
-      "source": "galaxyspace:ceresblocks",
-      "meta": 5,
-      "class": "CeresBlocks",
-      "todo": []
-    },
-    {
       "id": "ceres_bricks",
       "source": "galaxyspace:dungeon_blocks",
       "meta": 0,
       "class": "DungeonBlocks",
-      "todo": []
-    },
-    {
-      "id": "ceres_treasure_chest",
-      "source": "galaxyspace:treasure_t4",
-      "meta": 0,
-      "class": "BlockTier4TreasureChest",
-      "todo": []
-    },
-    {
-      "id": "ceres_boss_spawner",
-      "source": "galaxyspace:boss_spawner_ceres",
-      "meta": 0,
-      "class": "BlockBossSpawnerCeres",
       "todo": []
     },
     {
@@ -368,31 +340,10 @@
       "todo": []
     },
     {
-      "id": "io_dungeon_bricks",
-      "source": "galaxyspace:ioblocks",
-      "meta": 10,
-      "class": "IoBlocks",
-      "todo": []
-    },
-    {
       "id": "io_bricks",
       "source": "galaxyspace:dungeon_blocks",
       "meta": 1,
       "class": "DungeonBlocks",
-      "todo": []
-    },
-    {
-      "id": "io_treasure_chest",
-      "source": "galaxyspace:treasure_t5",
-      "meta": 0,
-      "class": "BlockTier5TreasureChest",
-      "todo": []
-    },
-    {
-      "id": "io_boss_spawner",
-      "source": "galaxyspace:boss_spawner_io",
-      "meta": 0,
-      "class": "BlockBossSpawnerIo",
       "todo": []
     },
     {
