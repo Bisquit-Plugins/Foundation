@@ -31,8 +31,6 @@ internal object BodyInfo {
         )
         val environment = body.body.environment
         if (environment != null) {
-            lines += InfoLine(Component.empty().append(Component.translatableWithFallback("gui.message.hasdungeons",
-                "Dungeons:")).append(" ").append(yesNo(body.body.hasDungeons)), 29, 0, 30)
             lines += environmentLines(environment, body.key == CelestialBodies.OVERWORLD)
             val wind = solarWind(body, bodies)?.let { Component.literal("${(it * 1000).roundToInt() / 1000f}") } ?: mapText("unknown")
             lines += InfoLine(Component.empty().append(Component.translatableWithFallback("gui.message.windenergy",

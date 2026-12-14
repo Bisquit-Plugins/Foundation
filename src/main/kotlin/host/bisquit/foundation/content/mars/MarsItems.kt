@@ -48,7 +48,6 @@ object MarsItems : ContentModule("mars_items") {
             override fun getBurnTime(stack: ItemStack, recipeType: RecipeType<*>?) = 200
         }
     }
-    val DUNGEON_KEY = item("tier_2_dungeon_key", spaceItem().stacksTo(1))
     val SLUDGE_BUCKET = item("bacterial_sludge_bucket") {
         BucketItem(SpaceFluids.BACTERIAL_SLUDGE.source.get(), spaceItem().stacksTo(1).craftRemainder(Items.BUCKET))
     }

@@ -4,13 +4,9 @@
   "block.foundation.lead_block": "Lead Block",
   "block.foundation.solar_array_controller": "Solar Array Controller",
   "block.foundation.solar_array_module": "Solar Array Module",
-  "block.foundation.tier_3_treasure_chest": "Tier 3 Treasure Chest",
   "block.foundation.venus_aluminum_ore": "Aluminum Ore",
-  "block.foundation.venus_boss_spawner": "Venus Boss Spawner",
   "block.foundation.venus_copper_ore": "Copper Ore",
   "block.foundation.venus_crashed_probe": "Crashed Probe",
-  "block.foundation.venus_dungeon_bricks_1": "Venus Dungeon Brick I",
-  "block.foundation.venus_dungeon_bricks_2": "Venus Dungeon Brick II",
   "block.foundation.venus_galena_ore": "Galena Ore",
   "block.foundation.venus_glowing_web_string": "Web String",
   "block.foundation.venus_hard_rock": "Venus Hard Rock",
@@ -37,6 +33,5 @@
   "item.foundation.sulphuric_acid_bucket": "Sulfuric Acid Bucket",
   "item.foundation.thermal_fabric": "Isothermal Fabric",
   "item.foundation.thin_solar_wafer": "Solar Array Wafer",
-  "item.foundation.tier_3_dungeon_key": "Tier 3 Dungeon Key",
   "item.foundation.volcanic_pickaxe": "Volcanic Pickaxe"
 }

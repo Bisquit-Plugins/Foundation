@@ -7,7 +7,6 @@
   "commands.houston.fail": "Dieser Befehl ist nur im Weltraum (oder im Kreativmodus) verfügbar.",
   "commands.houston.noop": "Dieser Befehl kann nur von Operatoren auf andere Spieler angewendet werden.",
   "commands.houston.success": "Bitte warten, %s, du wirst zu deiner Heimatposition auf der Oberwelt teleportiert.",
-  "config.foundation.boss.healthMultiplier": "Dungeon-Boss - Gesundheits-Modifikator",
   "config.foundation.display.disableRocketParticles": "Raketen-Partikel deaktivieren",
   "config.foundation.miner.maximumAstroMiners": "Maximale Anzahl an Astrominern pro Spieler",
   "config.foundation.oxygen.suffocationCooldown": "Erstickungs-Abklingzeit",

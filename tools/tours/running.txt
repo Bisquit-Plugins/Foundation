@@ -70,12 +70,11 @@ wait 5
 server tp @s 8.5 151 1.5 0 15
 wait 5
 server summon foundation:lander 8.5 152 9.5 {NoGravity:1b}
-server summon foundation:spider_queen 16 151 12 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
 wait 20
-shot lander_queen
+shot lander
 server tp @s 12 153 4 30 25
 wait 10
-shot lander_queen2
+shot lander2
 server kill @e[type=!minecraft:player]
 wait 5
 server summon foundation:buggy 8.5 151 6.5 {Rotation:[180f,0f]}

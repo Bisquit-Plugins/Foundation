@@ -29,20 +29,6 @@
       "todo": []
     },
     {
-      "id": "venus_dungeon_bricks_1",
-      "source": "galacticraftplanets:venus",
-      "meta": 4,
-      "class": "BlockBasicVenus",
-      "todo": []
-    },
-    {
-      "id": "venus_dungeon_bricks_2",
-      "source": "galacticraftplanets:venus",
-      "meta": 5,
-      "class": "BlockBasicVenus",
-      "todo": []
-    },
-    {
       "id": "venus_aluminum_ore",
       "source": "galacticraftplanets:venus",
       "meta": 6,
@@ -103,20 +89,6 @@
       "source": "galacticraftplanets:spout",
       "meta": 0,
       "class": "BlockSpout",
-      "todo": []
-    },
-    {
-      "id": "venus_boss_spawner",
-      "source": "galacticraftplanets:boss_spawner_venus",
-      "meta": 0,
-      "class": "BlockBossSpawnerVenus",
-      "todo": []
-    },
-    {
-      "id": "tier_3_treasure_chest",
-      "source": "galacticraftplanets:treasure_t3",
-      "meta": 0,
-      "class": "BlockTier3TreasureChest",
       "todo": []
     },
     {
@@ -259,13 +231,6 @@
       "source": "galacticraftplanets:volcanic_pickaxe",
       "meta": 0,
       "class": "ItemVolcanicPickaxe",
-      "todo": []
-    },
-    {
-      "id": "tier_3_dungeon_key",
-      "source": "galacticraftplanets:key_t3",
-      "meta": 0,
-      "class": "ItemKeyVenus",
       "todo": []
     },
     {

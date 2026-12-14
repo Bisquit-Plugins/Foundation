@@ -50,13 +50,6 @@
       "todo": []
     },
     {
-      "id": "mars_dungeon_brick",
-      "source": "galacticraftplanets:mars",
-      "meta": 7,
-      "class": "BlockBasicMars",
-      "todo": []
-    },
-    {
       "id": "desh_block",
       "source": "galacticraftplanets:mars",
       "meta": 8,
@@ -78,13 +71,6 @@
       "todo": []
     },
     {
-      "id": "mars_dungeon_brick_stairs",
-      "source": "galacticraftplanets:mars_stairs_brick",
-      "meta": 0,
-      "class": "BlockStairsGC",
-      "todo": []
-    },
-    {
       "id": "mars_cavernous_vine",
       "source": "galacticraftplanets:cavern_vines",
       "meta": 0,
@@ -96,13 +82,6 @@
       "source": "galacticraftplanets:creeper_egg",
       "meta": 0,
       "class": "BlockCreeperEgg",
-      "todo": []
-    },
-    {
-      "id": "tier_2_treasure_chest",
-      "source": "galacticraftplanets:treasure_t2",
-      "meta": 0,
-      "class": "BlockTier2TreasureChest",
       "todo": []
     },
     {
@@ -145,13 +124,6 @@
       "source": "galacticraftplanets:mars_machine_t2",
       "meta": 8,
       "class": "BlockMachineMarsT2",
-      "todo": []
-    },
-    {
-      "id": "mars_boss_spawner",
-      "source": "galacticraftplanets:boss_spawner_mars",
-      "meta": 0,
-      "class": "BlockBossSpawnerMars",
       "todo": []
     },
     {
@@ -266,13 +238,6 @@
       "source": "galacticraftplanets:carbon_fragments",
       "meta": 0,
       "class": "ItemCarbonFragments",
-      "todo": []
-    },
-    {
-      "id": "tier_2_dungeon_key",
-      "source": "galacticraftplanets:key",
-      "meta": 0,
-      "class": "ItemKeyMars",
       "todo": []
     },
     {

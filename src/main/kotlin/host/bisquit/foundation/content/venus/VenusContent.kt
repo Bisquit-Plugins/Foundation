@@ -9,9 +9,6 @@ import host.bisquit.foundation.core.registry.Drops
 import host.bisquit.foundation.core.registry.SpaceRarity
 import host.bisquit.foundation.core.registry.Tab
 import host.bisquit.foundation.core.registry.ToolLevel
-import host.bisquit.foundation.dungeon.DungeonChestBlock
-import host.bisquit.foundation.dungeon.DungeonSpawnerBlock
-import host.bisquit.foundation.dungeon.DungeonTier
 import host.bisquit.foundation.fixture.ScorchedRockBlock
 import host.bisquit.foundation.fixture.VaporSpoutBlock
 import host.bisquit.foundation.fixture.VenusWebBlock
@@ -48,10 +45,6 @@ internal object VenusContent : ContentModule("venus") {
         0.5f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.STONE)
     val VENUS_PUMICE = rareBlock("venus_pumice", Properties.of().mapColor(MapColor.STONE).strength(2.2f,
         0.5f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.STONE)
-    val VENUS_DUNGEON_BRICKS_1 = rareBlock("venus_dungeon_bricks_1", Properties.of().mapColor(MapColor.STONE).strength(4f,
-        40f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)
-    val VENUS_DUNGEON_BRICKS_2 = rareBlock("venus_dungeon_bricks_2", Properties.of().mapColor(MapColor.STONE).strength(4f,
-        40f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)
     val VENUS_ALUMINUM_ORE = rareBlock("venus_aluminum_ore", Properties.of().mapColor(MapColor.STONE).strength(3f,
         3f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY).dropsRaw()
     val VENUS_COPPER_ORE = rareBlock("venus_copper_ore", Properties.of().mapColor(MapColor.STONE).strength(3f,
@@ -69,8 +62,6 @@ internal object VenusContent : ContentModule("venus") {
         3f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY).drops(Drops.WithLookup { block, lookup -> VenusLoot(lookup).mineral(block, SOLAR_DUST) })
     val VENUS_VAPOR_SPOUT = rareBlock("venus_vapor_spout") { VaporSpoutBlock(Properties.of().mapColor(MapColor.STONE).strength(4.5f,
         0.5f).requiresCorrectToolForDrops()) }.pickaxe(ToolLevel.STONE).dropsOther(VENUS_SOFT_ROCK)
-    val VENUS_BOSS_SPAWNER = rareBlock("venus_boss_spawner", null) { DungeonSpawnerBlock(DungeonTier.VENUS) }.dropsNothing()
-    val TIER_3_TREASURE_CHEST = rareBlock("tier_3_treasure_chest", Tab.BLOCKS) { DungeonChestBlock(DungeonTier.VENUS) }.pickaxe()
     val VENUS_WEB_STRING = rareBlock("venus_web_string") { VenusWebBlock(Properties.of().mapColor(MapColor.NONE).noCollission().instabreak()
         .lightLevel { 0 }, false) }.drops(Drops.WithLookup { block, lookup -> VenusLoot(lookup).web(block) })
     val VENUS_GLOWING_WEB_STRING = rareBlock("venus_glowing_web_string") { VenusWebBlock(Properties.of().mapColor(MapColor.NONE).noCollission()
@@ -103,7 +94,6 @@ internal object VenusContent : ContentModule("venus") {
     val ISOTHERMAL_BOOTS = item("isothermal_boots", Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1).description("tier2"), Tab.GEAR)
     val VOLCANIC_PICKAXE = item("volcanic_pickaxe", Tab.GEAR) { VolcanicPickaxeItem(VolcanicTier,
         Item.Properties().rarity(SpaceRarity.SPACE).attributes(DiggerItem.createAttributes(VolcanicTier, 1f, -2.8f))) }
-    val TIER_3_DUNGEON_KEY = item("tier_3_dungeon_key", Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1), Tab.ITEMS)
     val ATOMIC_BATTERY = item("atomic_battery", Tab.ITEMS) { AtomicBatteryItem(Item.Properties().rarity(SpaceRarity.SPACE)) }
     val SULPHURIC_ACID_BUCKET = item("sulphuric_acid_bucket", Tab.ITEMS) { BucketItem(SpaceFluids.SULPHURIC_ACID.source.get(),
         Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1).craftRemainder(Items.BUCKET)) }

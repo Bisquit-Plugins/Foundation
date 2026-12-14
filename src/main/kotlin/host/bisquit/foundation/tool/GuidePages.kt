@@ -16,7 +16,6 @@ internal data class GuidePage(
 internal val guidePages = listOf(
     GuidePage("about_addon", "general", picture = "about_addon"),
     GuidePage("actual_update", "general", textLines = legacyGuideChangelog),
-    GuidePage("bosses", "general"),
     GuidePage("new_gc_elements", "general"),
     GuidePage("craft_tweaker_compatability", "general"),
     GuidePage("solar_radiation", "mechanics", picture = "solar_radiation"),

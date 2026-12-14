@@ -48,14 +48,10 @@ object MarsTerrain : MarsBlockModule("mars_terrain") {
     val COBBLESTONE = marsBlock("mars_cobblestone", rock()).pickaxe()
     val SURFACE = marsBlock("mars_fine_regolith", Properties.of().mapColor(MapColor.DIRT).strength(2.2f).requiresCorrectToolForDrops()).shovel()
     val MIDDLE = marsBlock("mars_regolith", Properties.of().mapColor(MapColor.COLOR_RED).strength(2.2f).requiresCorrectToolForDrops()).shovel()
-    val DUNGEON_BRICK = marsBlock("mars_dungeon_brick", Properties.of().mapColor(MapColor.COLOR_GREEN).strength(4f,
-        40f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.DIAMOND)
     val DESH_BLOCK = marsBlock("desh_block", Properties.of().mapColor(MapColor.COLOR_RED).strength(2.2f, 60f).requiresCorrectToolForDrops()).pickaxe()
     val STONE = marsBlock("mars_stone") { MarsStoneBlock(rock()) }.pickaxe(ToolLevel.STONE).dropsOther(COBBLESTONE)
     val COBBLESTONE_STAIRS = marsBlock("mars_cobblestone_stairs") { StairBlock(COBBLESTONE.get().defaultBlockState(),
         Properties.of().mapColor(MapColor.COLOR_RED).strength(1.5f, 2.2f).requiresCorrectToolForDrops()) }.pickaxe().stairs()
-    val BRICK_STAIRS = marsBlock("mars_dungeon_brick_stairs") { StairBlock(DUNGEON_BRICK.get().defaultBlockState(),
-        Properties.of().mapColor(MapColor.COLOR_GREEN).strength(4f, 2.2f).requiresCorrectToolForDrops()) }.pickaxe().stairs()
 
     val DESH_DECORATION_BLOCKS = (1..2).map {
         marsBlock("desh_decoration_block_$it", Properties.of().mapColor(MapColor.COLOR_BLACK).strength(2.2f, 60f).requiresCorrectToolForDrops()).pickaxe()

@@ -21,12 +21,10 @@ CLIENT_MIXIN = "listed under \"client\" in foundation.mixins.json"
 # class -> (why its client references never load on a dedicated server, the client classes it may name)
 ALLOW = {
     "host/bisquit/foundation/beam/BeamFeature": (SETUP, {"BeamClient"}),
-    "host/bisquit/foundation/boss/BossFeature": (SETUP, {"BossClient"}),
     "host/bisquit/foundation/crafting/CraftingFeature": (SETUP, {"CraftingClient"}),
     "host/bisquit/foundation/cutscene/CutsceneFeature": (HANDLER, {"CutsceneClient"}),
     "host/bisquit/foundation/creature/CreatureFeature": (SETUP, {"CreatureClient"}),
     "host/bisquit/foundation/display/DisplayFeature": (SETUP, {"DisplayClient"}),
-    "host/bisquit/foundation/dungeon/DungeonFeature": (SETUP, {"DungeonClient"}),
     "host/bisquit/foundation/fixture/FixtureFeature": (SETUP, {"FixtureClient"}),
     "host/bisquit/foundation/fluid/FluidFeature": (SETUP, {"FluidClient", "FluidStorageClient"}),
     "host/bisquit/foundation/gadget/GadgetFeature": (SETUP, {"GadgetClient"}),

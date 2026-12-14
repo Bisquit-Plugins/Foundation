@@ -3,8 +3,5 @@
   "block.foundation.ceres_subgrunt": "Ceres Subsurface Grunt",
   "block.foundation.ceres_dolomite_ore": "Dolomite Ore",
   "block.foundation.ceres_meteoriciron_ore": "Meteoric Iron Ore",
-  "block.foundation.ceres_dungeon_top": "Ceres Dungeon Top",
-  "block.foundation.ceres_dungeon_floor": "Ceres Dungeon Floor",
-  "block.foundation.ceres_bricks": "Ceres Dungeon Brick",
-  "block.foundation.ceres_treasure_chest": "Treasure Chest Tier 4"
+  "block.foundation.ceres_bricks": "Ceres Dungeon Brick"
 }

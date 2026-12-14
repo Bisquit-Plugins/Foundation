@@ -12,8 +12,7 @@ import host.bisquit.foundation.tool.Footprint
 import host.bisquit.foundation.tool.Footprints
 import host.bisquit.foundation.tool.VolcanicPickaxeItem
 import host.bisquit.foundation.tool.checklistState
-import host.bisquit.foundation.tool.dungeonDirection
-import host.bisquit.foundation.tool.finderRegion
+import host.bisquit.foundation.tool.bearing
 import host.bisquit.foundation.tool.saveChecklist
 import host.bisquit.foundation.tool.soundVolume
 import net.minecraft.core.BlockPos
@@ -42,21 +41,6 @@ import kotlin.math.abs
 @GameTestHolder(Foundation.ID)
 @PrefixGameTestTemplate(false)
 object ToolGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
-    @JvmStatic
-    fun finderCacheFollowsStructureSpacing(helper: GameTestHelper) {
-        val spacing = 44
-        helper.assertTrue(finderRegion(BlockPos(0, 0, 0), spacing) == finderRegion(BlockPos(703, 200, 703), spacing),
-            "Crossing chunks inside a placement region must retain the same search candidates")
-        helper.assertTrue(finderRegion(BlockPos(703, 0, 0), spacing) != finderRegion(BlockPos(704, 0, 0), spacing),
-            "Crossing the structure spacing must invalidate the target")
-        helper.assertTrue(finderRegion(BlockPos(-704, 0, -704), spacing) == finderRegion(BlockPos(-1, 0, -1), spacing),
-            "Negative coordinates must use the placement's floor division")
-        helper.assertTrue(finderRegion(BlockPos(-705, 0, 0), spacing) != finderRegion(BlockPos(-704, 0, 0), spacing),
-            "Negative placement boundaries must invalidate the target")
-        helper.succeed()
-    }
-
     private fun stack(id: String) = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(id)))
     private fun player(helper: GameTestHelper) = FakePlayerFactory.get(helper.level, GameProfile(UUID.randomUUID(), "tool-test")).apply {
         setGameMode(GameType.SURVIVAL)
@@ -155,11 +139,11 @@ object ToolGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
-    fun dungeonDirectionTracksPositionAndYaw(helper: GameTestHelper) {
+    fun bearingTracksPositionAndYaw(helper: GameTestHelper) {
         val position = Vec3(8.5, 4.0, 8.5)
-        helper.assertTrue(abs(dungeonDirection(position, BlockPos(8, 4, 13), 0f)) < 0.0001, "A southern dungeon must be ahead when facing south")
-        helper.assertTrue(abs(dungeonDirection(position, BlockPos(13, 4, 8), -90f)) < 0.0001, "An eastern dungeon must be ahead when facing east")
-        helper.assertTrue(abs(dungeonDirection(position, BlockPos(13, 4, 8), 0f) + Math.PI / 2) < 0.0001, "Turning the player must change the heading")
+        helper.assertTrue(abs(bearing(position, BlockPos(8, 4, 13), 0f)) < 0.0001, "A southern block must be ahead when facing south")
+        helper.assertTrue(abs(bearing(position, BlockPos(13, 4, 8), -90f)) < 0.0001, "An eastern block must be ahead when facing east")
+        helper.assertTrue(abs(bearing(position, BlockPos(13, 4, 8), 0f) + Math.PI / 2) < 0.0001, "Turning the player must change the heading")
         helper.succeed()
     }
 

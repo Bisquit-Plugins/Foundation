@@ -41,7 +41,6 @@ object ProgressGameTests {
         )
         val triggers = listOf(
             "galacticraft/launch_rocket" to ProgressTriggers::rocketLaunched,
-            "galacticraft/moon_dungeon" to ProgressTriggers::moonBossFound,
             "galacticraft/create_space_station" to ProgressTriggers::spaceStationCreated,
         )
         try {

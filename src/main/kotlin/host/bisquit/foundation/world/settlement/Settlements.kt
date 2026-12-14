@@ -15,7 +15,7 @@ import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.registries.DeferredRegister
 
-/** Generated structures other than boss dungeons: Moon villages, abandoned asteroid bases, the Venus crashed probe. */
+/** Generated structures: Moon villages and the Venus crashed probe. */
 object Settlements : Feature {
     private val structures = DeferredRegister.create(Registries.STRUCTURE_TYPE, Foundation.ID)
     private val pieces = DeferredRegister.create(Registries.STRUCTURE_PIECE, Foundation.ID)
@@ -26,7 +26,6 @@ object Settlements : Feature {
     private val entities = DeferredRegister.create(Registries.ENTITY_TYPE, Foundation.ID)
     val PROBE_CHANCE = placements.register("crashed_probe_chance") { -> PlacementModifierType { CrashedProbeChance.CODEC } }
     internal val MOON_VILLAGE = structures.register("moon_village") { -> StructureType { MoonVillage.CODEC } }
-    internal val ABANDONED_BASE = structures.register("abandoned_base") { -> StructureType { AbandonedBase.CODEC } }
     val PROBE_FEATURE = features.register("venus_crashed_probe", ::CrashedProbeFeature)
     @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     val PROBE = blockEntities.register("crashed_probe") { ->
@@ -38,8 +37,6 @@ object Settlements : Feature {
         "moon_house" to ::VillageHouse, "moon_wood_hut" to ::VillageWoodHut,
         "moon_field" to ::VillageField, "moon_field_2" to ::VillageField2,
         "moon_torch" to ::VillageTorch, "moon_path" to ::VillagePath, "moon_road" to { VillageRoad(it) },
-        "base_start" to ::BaseStart, "base_deck" to { BaseDeck(it) }, "base_room" to ::BaseRoom,
-        "base_hangar" to ::BaseHangar, "base_plate" to ::BasePlate, "base_linking" to ::BaseLinking,
     ).mapValues { (id, factory) -> pieces.register(id) { -> StructurePieceType { _, tag -> factory(PieceData.load(tag)) } } }
 
     override fun register(modBus: IEventBus) {

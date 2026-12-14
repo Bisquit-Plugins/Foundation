@@ -4,12 +4,9 @@
   "block.foundation.lead_block": "납 블록",
   "block.foundation.solar_array_controller": "태양광 발전기",
   "block.foundation.solar_array_module": "태양광 모듈",
-  "block.foundation.tier_3_treasure_chest": "3티어 보물 상자",
   "block.foundation.venus_aluminum_ore": "알루미늄 광석",
   "block.foundation.venus_copper_ore": "구리 광석",
   "block.foundation.venus_crashed_probe": "부서진 탐사선",
-  "block.foundation.venus_dungeon_bricks_1": "금성 던전 블록 I",
-  "block.foundation.venus_dungeon_bricks_2": "금성 던전 블록 II",
   "block.foundation.venus_galena_ore": "방연석 광석",
   "block.foundation.venus_glowing_web_string": "거미줄",
   "block.foundation.venus_hard_rock": "단단한 금성석",
@@ -35,7 +32,6 @@
   "item.foundation.solar_module_2": "태양열 패널",
   "item.foundation.thermal_fabric": "등온천",
   "item.foundation.thin_solar_wafer": "태양열 웨이퍼",
-  "item.foundation.tier_3_dungeon_key": "3티어 던전 열쇠",
   "item.foundation.volcanic_pickaxe": "화산 곡괭이",
   "item.foundation.sulphuric_acid_bucket": "황산 양동이"
 }

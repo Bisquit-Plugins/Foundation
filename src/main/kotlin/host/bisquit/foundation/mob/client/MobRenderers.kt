@@ -1,7 +1,6 @@
 package host.bisquit.foundation.mob.client
 
 import com.mojang.blaze3d.vertex.PoseStack
-import com.mojang.math.Axis
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.mob.*
 import net.minecraft.client.model.EntityModel
@@ -111,7 +110,6 @@ internal class EvolvedWitchRenderer(context: EntityRendererProvider.Context) :
 internal class JuicerRenderer(context: EntityRendererProvider.Context) :
     ScaledMobRenderer<Juicer, JuicerModel>(context, JuicerModel(context.bakeLayer(MobClient.JUICER)), "juicer", 0.5f) {
     override fun scale(entity: Juicer, pose: PoseStack, partialTick: Float) {
-        if (entity.hanging) pose.mulPose(Axis.XP.rotationDegrees(180f))
-        pose.translate(0f, if (entity.hanging) 1.8f else 1.3f, 0f)
+        pose.translate(0f, 1.3f, 0f)
     }
 }

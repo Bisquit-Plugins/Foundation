@@ -10,7 +10,6 @@ import net.neoforged.neoforge.registries.DeferredRegister
 object ProgressTriggers {
     private val triggers = DeferredRegister.create(Registries.TRIGGER_TYPE, Foundation.ID)
     private val launchRocket = triggers.register("launch_rocket", ::PlayerTrigger)
-    private val bossMoon = triggers.register("boss_moon", ::PlayerTrigger)
     private val createSpaceStation = triggers.register("create_space_station", ::PlayerTrigger)
 
     internal fun register(modBus: IEventBus) {
@@ -20,11 +19,6 @@ object ProgressTriggers {
     /** Call for the first passenger of a rocket that has reached its launched phase. */
     fun rocketLaunched(player: ServerPlayer) {
         launchRocket.get().trigger(player)
-    }
-
-    /** Call when a nonspectating player is less than 20 blocks from an evolved skeleton boss. */
-    fun moonBossFound(player: ServerPlayer) {
-        bossMoon.get().trigger(player)
     }
 
     /** Call after the player successfully creates and owns a space station. */

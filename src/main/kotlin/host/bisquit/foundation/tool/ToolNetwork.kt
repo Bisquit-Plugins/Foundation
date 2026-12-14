@@ -31,22 +31,6 @@ internal data class ChecklistPayload(val state: ChecklistState, val open: Boolea
     }
 }
 
-internal data class DungeonTargetPayload(val dimension: ResourceLocation, val target: BlockPos?) : CustomPacketPayload {
-    override fun type() = TYPE
-    companion object {
-        val TYPE = CustomPacketPayload.Type<DungeonTargetPayload>(Foundation.id("dungeon_target"))
-        val CODEC = object : StreamCodec<RegistryFriendlyByteBuf, DungeonTargetPayload> {
-            override fun decode(buffer: RegistryFriendlyByteBuf) = DungeonTargetPayload(buffer.readResourceLocation(),
-                if (buffer.readBoolean()) buffer.readBlockPos() else null)
-            override fun encode(buffer: RegistryFriendlyByteBuf, value: DungeonTargetPayload) {
-                buffer.writeResourceLocation(value.dimension)
-                buffer.writeBoolean(value.target != null)
-                value.target?.let(buffer::writeBlockPos)
-            }
-        }
-    }
-}
-
 /** Prints to append to a chunk (or to replace its list when [replace]), and grounds whose prints were removed. */
 internal data class FootprintsPayload(
     val dimension: ResourceLocation,
@@ -105,9 +89,6 @@ internal fun registerToolPayloads(event: RegisterPayloadHandlersEvent) {
             val stack = if (player.mainHandItem.item is PrelaunchChecklistItem) player.mainHandItem else player.offhandItem
             saveChecklist(stack, ChecklistState(payload.state.checked.intersect(keys)))
         }
-    }
-    registrar.playToClient(DungeonTargetPayload.TYPE, DungeonTargetPayload.CODEC) { payload, _ ->
-        if (FMLEnvironment.dist.isClient) ToolClient.dungeon(payload)
     }
     registrar.playToClient(FootprintsPayload.TYPE, FootprintsPayload.CODEC) { payload, _ ->
         if (FMLEnvironment.dist.isClient) ToolClient.footprints(payload)

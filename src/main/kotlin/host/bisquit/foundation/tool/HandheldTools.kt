@@ -34,7 +34,9 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.properties.BlockStateProperties
 import net.minecraft.world.level.block.state.properties.ChestType
 import net.minecraft.world.level.block.state.properties.DirectionProperty
+import net.minecraft.world.phys.Vec3
 import java.util.UUID
+import kotlin.math.atan2
 
 class SensorGlassesItem(material: Holder<ArmorMaterial>, properties: Properties) : ArmorItem(material, Type.HELMET, properties) {
     override fun isEnchantable(stack: ItemStack) = false
@@ -44,6 +46,10 @@ class SensorGlassesItem(material: Holder<ArmorMaterial>, properties: Properties)
         val TEXTURE = Foundation.id("textures/model/armor/sensor_1.png")
     }
 }
+
+/** Heading of [target] in radians relative to the player's yaw, with zero pointing straight ahead. */
+fun bearing(position: Vec3, target: BlockPos, yaw: Float): Double =
+    atan2(-(target.x + 0.5 - position.x), target.z + 0.5 - position.z) - Math.toRadians(yaw.toDouble())
 
 class VolcanicPickaxeItem(tier: Tier, properties: Properties) : PickaxeItem(tier, properties) {
     private val harvesting = mutableSetOf<UUID>()

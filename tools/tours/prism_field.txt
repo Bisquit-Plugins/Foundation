@@ -110,7 +110,6 @@ server setblock 15 200 11 foundation:beam_receiver
 server setblock 17 200 11 foundation:beam_reflector
 server setblock 19 200 11 foundation:black_futuristic_glass
 server setblock 21 200 11 foundation:blue_futuristic_glass
-server setblock 25 200 11 foundation:boss_spawner
 server setblock 27 200 11 foundation:brown_futuristic_glass
 server setblock 29 200 11 foundation:buggy_fueling_pad
 server setblock 31 200 11 foundation:buggy_fueling_pad_full
@@ -119,15 +118,11 @@ server setblock 1 200 13 foundation:callisto_grunt
 server setblock 3 200 13 foundation:callisto_stone
 server setblock 5 200 13 foundation:cargo_loader
 server setblock 7 200 13 foundation:cargo_unloader
-server setblock 9 200 13 foundation:ceres_boss_spawner
 server setblock 11 200 13 foundation:ceres_bricks
 server setblock 13 200 13 foundation:ceres_dolomite_ore
-server setblock 15 200 13 foundation:ceres_dungeon_floor
-server setblock 17 200 13 foundation:ceres_dungeon_top
 server setblock 19 200 13 foundation:ceres_grunt
 server setblock 21 200 13 foundation:ceres_meteoriciron_ore
 server setblock 23 200 13 foundation:ceres_subgrunt
-server setblock 25 200 13 foundation:ceres_treasure_chest
 server setblock 27 200 13 foundation:cheese_block
 server setblock 29 200 13 foundation:chromatic_applicator
 server setblock 31 200 13 foundation:circuit_fabricator
@@ -214,11 +209,9 @@ server setblock 21 200 23 foundation:hydrogen_ice
 server setblock 23 200 23 foundation:hydroponic_base
 server setblock 25 200 23 foundation:hydroponic_farm
 server setblock 27 200 23 foundation:io_ash
-server setblock 29 200 23 foundation:io_boss_spawner
 server setblock 31 200 23 foundation:io_bricks
 log row 11 ends with io_bricks
 server setblock 1 200 25 foundation:io_copper_ore
-server setblock 3 200 25 foundation:io_dungeon_bricks
 server setblock 5 200 25 foundation:io_floor
 server setblock 7 200 25 foundation:io_grunt
 server setblock 9 200 25 foundation:io_lava_geyser
@@ -226,7 +219,6 @@ server setblock 11 200 25 foundation:io_stone
 server setblock 13 200 25 foundation:io_sulfur_geyser
 server setblock 15 200 25 foundation:io_sulfur_ore
 server setblock 17 200 25 foundation:io_top
-server setblock 19 200 25 foundation:io_treasure_chest
 server setblock 21 200 25 foundation:io_volcanic_ore
 server setblock 23 200 25 foundation:landing_pad
 server setblock 25 200 25 foundation:landing_pad_full
@@ -246,7 +238,6 @@ server setblock 17 200 27 foundation:magnesium_decoration_block_1
 server setblock 19 200 27 foundation:magnesium_decoration_block_2
 server setblock 21 200 27 foundation:magnetic_crafting_table
 server setblock 23 200 27 foundation:mars_aluminum_ore
-server setblock 25 200 27 foundation:mars_boss_spawner
 server setblock 27 200 27 foundation:mars_cavernous_vine
 server setblock 29 200 27 foundation:mars_coal_ore
 server setblock 31 200 27 foundation:mars_cobblestone
@@ -258,10 +249,6 @@ server setblock 7 200 29 foundation:mars_copper_ore
 server setblock 9 200 29 foundation:mars_creeper_egg
 server setblock 11 200 29 foundation:mars_desh_ore
 server setblock 13 200 29 foundation:mars_diamond_ore
-server setblock 15 200 29 foundation:mars_dungeon_brick
-server setblock 17 200 29 foundation:mars_dungeon_brick_slab
-server setblock 19 200 29 foundation:mars_dungeon_brick_stairs
-server setblock 21 200 29 foundation:mars_dungeon_brick_wall
 server setblock 23 200 29 foundation:mars_fine_regolith
 server setblock 25 200 29 foundation:mars_gold_ore
 server setblock 27 200 29 foundation:mars_iron_ore
@@ -308,10 +295,6 @@ server setblock 5 200 35 foundation:modification_table
 server setblock 7 200 35 foundation:moon_cheese_ore
 server setblock 9 200 35 foundation:moon_copper_ore
 server setblock 11 200 35 foundation:moon_dirt
-server setblock 13 200 35 foundation:moon_dungeon_brick
-server setblock 15 200 35 foundation:moon_dungeon_brick_slab
-server setblock 17 200 35 foundation:moon_dungeon_brick_stairs
-server setblock 19 200 35 foundation:moon_dungeon_brick_wall
 server setblock 21 200 35 foundation:moon_rock
 server setblock 23 200 35 foundation:moon_rock_slab
 server setblock 25 200 35 foundation:moon_rock_stairs
@@ -424,9 +407,6 @@ server setblock 5 200 49 foundation:tauceti_f_tube_coral
 server setblock 7 200 49 foundation:tauceti_f_tube_coral_fan
 server setblock 9 200 49 foundation:telemetry_unit
 server setblock 11 200 49 foundation:terraformer
-server setblock 13 200 49 foundation:tier_1_treasure_chest
-server setblock 15 200 49 foundation:tier_2_treasure_chest
-server setblock 17 200 49 foundation:tier_3_treasure_chest
 server setblock 19 200 49 foundation:tin_block
 server setblock 21 200 49 foundation:tin_clear_vacuum_glass
 server setblock 23 200 49 foundation:tin_decoration_block_1
@@ -465,12 +445,9 @@ server setblock 19 200 53 foundation:unlit_wall_torch_lit
 server setblock 21 200 53 foundation:uranium_ore
 server setblock 23 200 53 foundation:vacuum_glass
 server setblock 25 200 53 foundation:venus_aluminum_ore
-server setblock 27 200 53 foundation:venus_boss_spawner
 server setblock 29 200 53 foundation:venus_copper_ore
 server setblock 31 200 53 foundation:venus_crashed_probe
 log row 26 ends with venus_crashed_probe
-server setblock 1 200 55 foundation:venus_dungeon_bricks_1
-server setblock 3 200 55 foundation:venus_dungeon_bricks_2
 server setblock 5 200 55 foundation:venus_galena_ore
 server setblock 7 200 55 foundation:venus_glowing_web_string
 server setblock 9 200 55 foundation:venus_hard_rock

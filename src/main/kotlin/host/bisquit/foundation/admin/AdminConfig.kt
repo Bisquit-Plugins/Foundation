@@ -15,9 +15,6 @@ object AdminConfig {
     val suffocationDamage = server.comment("Change this value to modify the damage taken per suffocation tick")
         .translation("config.foundation.oxygen.suffocationDamage")
         .defineInRange("oxygen.suffocationDamage", 2, 0, 1000)
-    val bossHealthMultiplier = server.comment("Change this if you wish to balance the mod (if you have more powerful weapon mods).")
-        .translation("config.foundation.boss.healthMultiplier")
-        .defineInRange("boss.healthMultiplier", 1.0, 0.01, 1000.0)
     val rocketFuelFactor =
         server.comment(
         "The normal factor is 1.  Increase this to 2 - 5 if other mods with a lot of oil (e.g. BuildCraft) are installed to increase GC rocket fuel " +

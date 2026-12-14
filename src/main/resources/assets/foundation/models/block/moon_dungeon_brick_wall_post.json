@@ -1,8 +1,0 @@
-{
-  "parent": "foundation:block/gc/wall_post",
-  "textures": {
-    "wall": "foundation:block/brick",
-    "wall_bot": "foundation:block/brick",
-    "wall_top": "foundation:block/brick"
-  }
-}

@@ -1,6 +1,5 @@
 package host.bisquit.foundation.content
 
-import host.bisquit.foundation.boss.BossEggs
 import host.bisquit.foundation.content.asteroids.asteroidsModules
 import host.bisquit.foundation.content.core.blocks.coreBlockModules
 import host.bisquit.foundation.content.core.items.coreItemModules
@@ -19,5 +18,5 @@ object Modules {
     val all: List<ContentModule> =
         coreBlockModules + coreItemModules + marsModules + asteroidsModules + venusModules +
             gsBlockModules + gsItemModules + gsSolarModules + gsExoModules +
-            mobModules + listOf(CreatureEggs, BossEggs)
+            mobModules + listOf(CreatureEggs)
 }

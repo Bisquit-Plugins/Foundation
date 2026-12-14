@@ -1,7 +1,6 @@
 package host.bisquit.foundation.core.registry
 
 import host.bisquit.foundation.Foundation
-import host.bisquit.foundation.dungeon.DungeonChestBlock
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.item.ArmorItem
@@ -28,9 +27,9 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent
  */
 internal object TabOrder {
     private enum class Kind {
-        TERRAIN, ORE, STORAGE_BLOCK, BUILDING, SLAB, STAIRS, WALL, LADDER, GLASS, LIGHT, PLANT, SPECIAL_BLOCK, TREASURE_CHEST,
+        TERRAIN, ORE, STORAGE_BLOCK, BUILDING, SLAB, STAIRS, WALL, LADDER, GLASS, LIGHT, PLANT, SPECIAL_BLOCK,
         GENERATOR, ENERGY_STORAGE, CABLE, PROCESSING, OXYGEN, LAUNCH_PAD, LOGISTICS, OTHER_MACHINE,
-        RAW, INGOT, PLATE, CIRCUIT, PART, CANISTER, BUCKET, CELL, BATTERY, FOOD, CANNED_FOOD, SCHEMATIC, KEY, MUSIC_DISC, OTHER_ITEM, SPAWN_EGG,
+        RAW, INGOT, PLATE, CIRCUIT, PART, CANISTER, BUCKET, CELL, BATTERY, FOOD, CANNED_FOOD, SCHEMATIC, MUSIC_DISC, OTHER_ITEM, SPAWN_EGG,
         TOOL, ARMOR, OXYGEN_GEAR, ROCKET, VEHICLE, PARACHUTE, OTHER_GEAR,
     }
 
@@ -61,10 +60,8 @@ internal object TabOrder {
     private val leading = pads + listOf("blank_schematic", "module_base")
     private val trailing = listOf("license_t4", "license_t5", "license_t6", "schematic_box", "atomic_battery", "infinite_battery", "infinite_oxygen")
 
-    /** Order inside a kind where declaration order is wrong: chests by dungeon tier, then [leading] and [trailing]. */
+    /** Order inside a kind where declaration order is wrong: [leading] first, [trailing] last. */
     private fun rank(stack: ItemStack): Int {
-        val chest = ((stack.item as? BlockItem)?.block as? DungeonChestBlock)
-        if (chest != null) return chest.tier.ordinal
         val id = id(stack)
         return when (id) {
             in leading -> leading.indexOf(id)
@@ -155,7 +152,6 @@ internal object TabOrder {
             Tab.BLOCKS -> {
                 val block = (item as? BlockItem)?.block
                 when {
-                    block is DungeonChestBlock -> Kind.TREASURE_CHEST
                     block is SlabBlock -> Kind.SLAB
                     block is StairBlock -> Kind.STAIRS
                     block is WallBlock -> Kind.WALL
@@ -188,7 +184,6 @@ internal object TabOrder {
                 item is SpawnEggItem || id.endsWith("_spawn_egg") -> Kind.SPAWN_EGG
                 id.startsWith("music_disc_") -> Kind.MUSIC_DISC
                 id.has("schematic", "license_") -> Kind.SCHEMATIC
-                id.has("dungeon_key") -> Kind.KEY
                 id.has("battery") -> Kind.BATTERY
                 id.startsWith("module_") -> Kind.PART
                 id.has("canister") -> Kind.CANISTER

@@ -41,7 +41,6 @@ data class CelestialBody(
     /** Present when rockets can travel here. */
     val destination: Destination?,
     val surfaceClass: SurfaceClass? = null,
-    val hasDungeons: Boolean = false,
 ) {
     val reachable get() = destination != null
     val tier get() = destination?.tier
@@ -63,11 +62,10 @@ data class CelestialBody(
                 Star.CODEC.nullableField("star", CelestialBody::star),
                 Destination.CODEC.nullableField("destination", CelestialBody::destination),
                 enumCodec<SurfaceClass>().nullableField("surface_class", CelestialBody::surfaceClass),
-                Codec.BOOL.optionalFieldOf("has_dungeons", false).forGetter(CelestialBody::hasDungeons),
-            ).apply(i) { kind, parent, orbit, galaxyPosition, size, icon, ringColor, star, destination, surfaceClass, hasDungeons ->
+            ).apply(i) { kind, parent, orbit, galaxyPosition, size, icon, ringColor, star, destination, surfaceClass ->
                 CelestialBody(
                     kind, parent.getOrNull(), orbit.getOrNull(), galaxyPosition.getOrNull(), size, icon.getOrNull(), ringColor,
-                    star.getOrNull(), destination.getOrNull(), surfaceClass.getOrNull(), hasDungeons,
+                    star.getOrNull(), destination.getOrNull(), surfaceClass.getOrNull(),
                 )
             }
         }

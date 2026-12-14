@@ -1,5 +1,5 @@
-# Verification of later fixes: lander, spider queen, rover/flag/farm items, JEI tanks, Barnarda C1 sky and frozen storm,
-# sensor glasses and dungeon finder.
+# Verification of later fixes: lander, rover/flag/farm items, JEI tanks, Barnarda C1 sky and frozen storm,
+# sensor glasses.
 guiscale 4
 server gamemode creative
 server gamerule doDaylightCycle false
@@ -16,29 +16,21 @@ server execute in foundation:moon run tp @s 8.5 152 1.5 0 15
 settle
 wait 20
 server summon foundation:lander 6.5 152 9.5 {NoGravity:1b}
-server summon foundation:spider_queen 14 151 9 {NoAI:1b,PersistenceRequired:1b,Rotation:[200f,0f]}
 hud off
 wait 20
-shot lander_queen
-server tp @s 13 153 3 20 20
-wait 10
-shot queen_close
+shot lander
 hud on
 server kill @e[type=!minecraft:player]
 wait 5
 server item replace entity @s hotbar.0 with foundation:mars_rover
 server item replace entity @s hotbar.1 with foundation:flag
 server item replace entity @s hotbar.2 with foundation:hydroponic_farm
-server item replace entity @s hotbar.3 with foundation:dungeon_finder
 server item replace entity @s armor.head with foundation:sensor_glasses
 open inventory
 wait 10
 mouse 0 0
 shot inv_items
 close
-select 3
-wait 10
-shot dungeon_finder
 select 4
 wait 10
 shot sensor_glasses
