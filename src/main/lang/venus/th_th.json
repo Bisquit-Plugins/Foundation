@@ -1,12 +1,9 @@
 {
   "block.foundation.geothermal_generator": "เครื่องผลิตความร้อนใต้พิภพ",
   "block.foundation.lead_block": "บล็อกตะกั่ว",
-  "block.foundation.tier_3_treasure_chest": "กล่องสมบัติ เทียร์ 3",
   "block.foundation.venus_aluminum_ore": "แร่อลูมิเนียม",
   "block.foundation.venus_copper_ore": "แร่ทองแดง",
   "block.foundation.venus_crashed_probe": "โพรบที่พัง",
-  "block.foundation.venus_dungeon_bricks_1": "กำแพงอิฐดันเจี้ยนดาวศุกร์ I",
-  "block.foundation.venus_dungeon_bricks_2": "กำแพงอิฐดันเจี้ยนดาวศุกร์ II",
   "block.foundation.venus_galena_ore": "แร่กาลีนา",
   "block.foundation.venus_glowing_web_string": "เชือกใยแมงมุม",
   "block.foundation.venus_hard_rock": "หินแข็งดาวศุกร์",
@@ -28,7 +25,6 @@
   "item.foundation.radioisotope_core": "แกนเรดิโอไอโซโทป",
   "item.foundation.shield_controller": "เครื่องสร้างเกราะพลัง",
   "item.foundation.thermal_fabric": "เนื้อผ้ากันความร้อน",
-  "item.foundation.tier_3_dungeon_key": "กุญแจดันเจี้ยน เทียร์ 3",
   "item.foundation.volcanic_pickaxe": "อีเต้อภูเขาไฟ",
   "item.foundation.sulphuric_acid_bucket": "ถังกรดกำมะถัน"
 }

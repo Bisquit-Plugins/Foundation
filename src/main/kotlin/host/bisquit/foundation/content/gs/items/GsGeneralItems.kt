@@ -131,8 +131,6 @@ object GsGeneralItems : ContentModule("gs_general_items") {
     val SCHEMATIC_OXYGEN_TANK = item("schematic_oxygen_tank", Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1).description("schematic_oxygen_tank"))
     val SCHEMATIC_PORT_NUCLEAR_REACTOR = item("schematic_port_nuclear_reactor",
         Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1).description("schematic_port_nuclear_reactor"), Tab.WIP)
-    val DUNGEON_KEY_TIER_4 = item("dungeon_key_tier_4", Item.Properties().stacksTo(1).description("gs_tier4"))
-    val DUNGEON_KEY_TIER_5 = item("dungeon_key_tier_5", Item.Properties().stacksTo(1).description("gs_tier5"))
     val MODULE_EXPANDER = item("module_expander", Item.Properties().stacksTo(8))
     val MODULE_STABILISER = item("module_stabiliser", Item.Properties().stacksTo(8))
     val MODULE_SPEED = item("module_speed", Item.Properties().stacksTo(8))

@@ -1,7 +1,6 @@
 package host.bisquit.foundation.core.datagen.client
 
 import host.bisquit.foundation.Foundation
-import host.bisquit.foundation.boss.client.bossEggModels
 import host.bisquit.foundation.content.Modules
 import host.bisquit.foundation.content.asteroids.client.asteroidModels
 import host.bisquit.foundation.content.core.blocks.client.coreBlockModels
@@ -29,7 +28,7 @@ import java.util.stream.Stream
 /** Block states, models and client items that are simpler to generate than to hand-write. */
 private val contributors: List<(BlockModelGenerators, ItemModelGenerators) -> Unit> = listOf(
     ::coreBlockModels, ::coreItemModels, ::marsModels, ::asteroidModels, ::gsMachineModels, ::gsDecorationModels,
-    ::barnardsModels, ::mobEggModels, ::creatureEggModels, ::bossEggModels,
+    ::barnardsModels, ::mobEggModels, ::creatureEggModels,
 )
 
 /**

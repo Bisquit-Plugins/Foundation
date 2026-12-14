@@ -113,23 +113,9 @@
       "todo": []
     },
     {
-      "id": "moon_dungeon_brick_slab",
-      "source": "galacticraftcore:slab_gc_half",
-      "meta": 3,
-      "class": "BlockSlabGC",
-      "todo": []
-    },
-    {
       "id": "mars_cobblestone_slab",
       "source": "galacticraftcore:slab_gc_half",
       "meta": 4,
-      "class": "BlockSlabGC",
-      "todo": []
-    },
-    {
-      "id": "mars_dungeon_brick_slab",
-      "source": "galacticraftcore:slab_gc_half",
-      "meta": 5,
       "class": "BlockSlabGC",
       "todo": []
     },
@@ -162,13 +148,6 @@
       "todo": []
     },
     {
-      "id": "moon_dungeon_brick_stairs",
-      "source": "galacticraftcore:moon_stairs_brick",
-      "meta": 0,
-      "class": "BlockStairsGC",
-      "todo": []
-    },
-    {
       "id": "tin_decoration_wall_1",
       "source": "galacticraftcore:wall_gc",
       "meta": 0,
@@ -190,23 +169,9 @@
       "todo": []
     },
     {
-      "id": "moon_dungeon_brick_wall",
-      "source": "galacticraftcore:wall_gc",
-      "meta": 3,
-      "class": "BlockWallGC",
-      "todo": []
-    },
-    {
       "id": "mars_cobblestone_wall",
       "source": "galacticraftcore:wall_gc",
       "meta": 4,
-      "class": "BlockWallGC",
-      "todo": []
-    },
-    {
-      "id": "mars_dungeon_brick_wall",
-      "source": "galacticraftcore:wall_gc",
-      "meta": 5,
       "class": "BlockWallGC",
       "todo": []
     },
@@ -407,13 +372,6 @@
       "todo": []
     },
     {
-      "id": "moon_dungeon_brick",
-      "source": "galacticraftcore:basic_block_moon",
-      "meta": 14,
-      "class": "BlockBasicMoon",
-      "todo": []
-    },
-    {
       "id": "cheese_block",
       "source": "galacticraftcore:cheese",
       "meta": 0,
@@ -593,13 +551,6 @@
       "source": "galacticraftcore:parachest",
       "meta": 0,
       "class": "BlockParaChest",
-      "todo": []
-    },
-    {
-      "id": "tier_1_treasure_chest",
-      "source": "galacticraftcore:treasure_chest",
-      "meta": 0,
-      "class": "BlockTier1TreasureChest",
       "todo": []
     },
     {
@@ -817,13 +768,6 @@
       "source": "galacticraftcore:space_station_base",
       "meta": 0,
       "class": "BlockSpaceStationBase",
-      "todo": []
-    },
-    {
-      "id": "boss_spawner",
-      "source": "galacticraftcore:boss_spawner",
-      "meta": 0,
-      "class": "BlockBossSpawner",
       "todo": []
     },
     {

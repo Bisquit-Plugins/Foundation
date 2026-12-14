@@ -5,8 +5,6 @@ import host.bisquit.foundation.core.registry.Tab
 import host.bisquit.foundation.crafting.Fabricators
 import host.bisquit.foundation.crafting.WorkbenchBlock
 import host.bisquit.foundation.display.DisplayBlock
-import host.bisquit.foundation.dungeon.DungeonChestBlock
-import host.bisquit.foundation.dungeon.DungeonTier
 import host.bisquit.foundation.energy.wire.WireBlock
 import host.bisquit.foundation.energy.wire.WireTier
 import host.bisquit.foundation.fixture.DishBlock
@@ -92,10 +90,6 @@ object CoreMachines : GalacticraftBlocks("core_machines") {
 
     val PARACHEST = spaceBlock("parachest",
         Tab.MACHINES) { ParachestBlock(Properties.of().mapColor(MapColor.WOOD).strength(3f).sound(BlockSoundSets.WOOD).noOcclusion()) }.axe()
-    val TIER_1_TREASURE_CHEST = spaceBlock("tier_1_treasure_chest", Tab.BLOCKS) {
-        DungeonChestBlock(DungeonTier.MOON)
-    }.pickaxe()
-
     val OXYGEN_DETECTOR = spaceBlock("oxygen_detector", Tab.MACHINES) { OxygenDetectorBlock(metal(1f, 1f)) }.pickaxe()
     val COMMUNICATIONS_DISH = spaceBlock("communications_dish", Tab.MACHINES) { DishBlock(metal(1f, 1f).noOcclusion()) }.pickaxe()
     val TELEMETRY_UNIT = spaceBlock("telemetry_unit", Tab.MACHINES) { TelemetryBlock(metal(1f, 1f)) }.pickaxe()

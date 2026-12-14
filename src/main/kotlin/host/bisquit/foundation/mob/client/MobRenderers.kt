@@ -1,7 +1,6 @@
 package host.bisquit.foundation.mob.client
 
 import com.mojang.blaze3d.vertex.PoseStack
-import com.mojang.math.Axis
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.mob.*
 import net.minecraft.client.model.EntityModel
@@ -202,12 +201,10 @@ internal class JuicerRenderer(context: EntityRendererProvider.Context) :
         ::JuicerRenderState) {
     override fun extractRenderState(entity: Juicer, state: JuicerRenderState, partialTicks: Float) {
         super.extractRenderState(entity, state, partialTicks)
-        state.hanging = entity.hanging
         state.aggressive = entity.isAggressive
     }
 
     override fun scale(state: JuicerRenderState, pose: PoseStack) {
-        if (state.hanging) pose.rotateDegrees(Axis.XP, 180f)
-        pose.translate(0f, if (state.hanging) 1.8f else 1.3f, 0f)
+        pose.translate(0f, 1.3f, 0f)
     }
 }

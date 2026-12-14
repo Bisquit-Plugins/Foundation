@@ -1,7 +1,6 @@
 {
   "command.astrominer.count": "El contador de astro miner para el jugador %s es %s",
   "commands.dimensionteleport": "%s fue enviado a %s",
-  "config.foundation.boss.healthMultiplier": "Modificador de vida de jefe de mazmorra",
   "config.foundation.display.disableRocketParticles": "Desactivar partículas del cohete",
   "config.foundation.miner.maximumAstroMiners": "Número máximo de AstoMinadores por jugador",
   "config.foundation.oxygen.suffocationCooldown": "Enfriamiento de asfixia",

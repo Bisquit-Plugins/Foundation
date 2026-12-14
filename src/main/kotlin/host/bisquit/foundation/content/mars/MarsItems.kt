@@ -37,7 +37,6 @@ object MarsItems : ContentModule("mars_items") {
     val COMPRESSED_DESH = item("compressed_desh", spaceItem())
     val FLUID_MANIPULATOR = item("fluid_manipulator", spaceItem())
     val CARBON_FRAGMENTS = item("carbon_fragments", spaceItem().burnTime(200))
-    val DUNGEON_KEY = item("tier_2_dungeon_key", spaceItem().stacksTo(1))
     val SLUDGE_BUCKET = item("bacterial_sludge_bucket") {
         BucketItem(SpaceFluids.BACTERIAL_SLUDGE.source.get(), spaceItem().stacksTo(1).craftRemainder(Items.BUCKET))
     }

@@ -240,14 +240,6 @@
         "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockSlabGC."
       },
       {
-        "id": "mars_dungeon_brick_slab",
-        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockSlabGC."
-      },
-      {
-        "id": "mars_dungeon_brick_wall",
-        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockWallGC."
-      },
-      {
         "id": "mars_silicon_ore",
         "what": "Correct registration properties or legacy loot rule; see commit diff and source class MarsOresBlocks."
       },
@@ -266,10 +258,6 @@
       {
         "id": "modification_table",
         "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
-      },
-      {
-        "id": "moon_dungeon_brick_slab",
-        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockSlabGC."
       },
       {
         "id": "moon_rock_slab",

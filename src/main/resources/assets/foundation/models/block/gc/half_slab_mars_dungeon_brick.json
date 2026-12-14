@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "foundation:block/brick_planets",
-    "top": "foundation:block/brick_planets",
-    "side": "foundation:block/brick_planets"
-  }
-}

@@ -4,12 +4,9 @@
   "block.foundation.lead_block": "Свинцевий блок",
   "block.foundation.solar_array_controller": "ККонтролер сонячної батареї",
   "block.foundation.solar_array_module": "Модуль сонячної батареї",
-  "block.foundation.tier_3_treasure_chest": "Скриня зі скарбами 3-го рівня",
   "block.foundation.venus_aluminum_ore": "Алюмінієва руда",
   "block.foundation.venus_copper_ore": "Мідна руда",
   "block.foundation.venus_crashed_probe": "Розбився зонд",
-  "block.foundation.venus_dungeon_bricks_1": "Цегла скарбниці Венери I",
-  "block.foundation.venus_dungeon_bricks_2": "Цегла скарбниці Венери II",
   "block.foundation.venus_galena_ore": "Галенітова руда",
   "block.foundation.venus_glowing_web_string": "Звисаюча павутина",
   "block.foundation.venus_hard_rock": "Твердий Венеріанський камінь",
@@ -35,7 +32,6 @@
   "item.foundation.solar_module_2": "Панель сонячних батарей",
   "item.foundation.thermal_fabric": "Теплотривка тканЬ",
   "item.foundation.thin_solar_wafer": "Сонячна напівпровідникова пластина",
-  "item.foundation.tier_3_dungeon_key": "Ключ від підземелля 3-го рівня",
   "item.foundation.volcanic_pickaxe": "Вулканічна кирка",
   "item.foundation.sulphuric_acid_bucket": "Відро сірчаної кислоти"
 }

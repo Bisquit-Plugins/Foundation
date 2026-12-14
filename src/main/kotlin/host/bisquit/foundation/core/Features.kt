@@ -2,13 +2,11 @@ package host.bisquit.foundation.core
 
 import host.bisquit.foundation.admin.AdminFeature
 import host.bisquit.foundation.beam.BeamFeature
-import host.bisquit.foundation.boss.BossFeature
 import host.bisquit.foundation.crafting.CraftingFeature
 import host.bisquit.foundation.cutscene.CutsceneFeature
 import host.bisquit.foundation.creature.CreatureFeature
 import host.bisquit.foundation.devtour.DevTourFeature
 import host.bisquit.foundation.display.DisplayFeature
-import host.bisquit.foundation.dungeon.DungeonFeature
 import host.bisquit.foundation.energy.EnergyFeature
 import host.bisquit.foundation.fixture.FixtureFeature
 import host.bisquit.foundation.fluid.FluidFeature
@@ -39,9 +37,9 @@ import host.bisquit.foundation.world.WorldFeature
 
 object Features {
     val all: List<Feature> = listOf(
-        SpaceFeature, EnergyFeature, FluidFeature, OxygenFeature, PlayerFeature, SurvivalFeature, MachineFeature, MobFeature, BossFeature, CreatureFeature,
+        SpaceFeature, EnergyFeature, FluidFeature, OxygenFeature, PlayerFeature, SurvivalFeature, MachineFeature, MobFeature, CreatureFeature,
         RocketFeature, WorldFeature, RecipeFeature, MapFeature,
-        SkyFeature, VehicleFeature, DungeonFeature, ProgressFeature,
+        SkyFeature, VehicleFeature, ProgressFeature,
         CraftingFeature, PowerFeature, GsMachineFeature, RefiningFeature, LogisticsFeature,
         GadgetFeature, MinerFeature, UtilityFeature, BeamFeature,
         RaceFeature, DisplayFeature, AdminFeature, SuitFeature,

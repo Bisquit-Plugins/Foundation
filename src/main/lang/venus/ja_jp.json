@@ -4,12 +4,9 @@
   "block.foundation.lead_block": "鉛ブロック",
   "block.foundation.solar_array_controller": "ソーラーアレイコントローラ",
   "block.foundation.solar_array_module": "ソーラーアレイモジュール",
-  "block.foundation.tier_3_treasure_chest": "レベル3 宝箱",
   "block.foundation.venus_aluminum_ore": "アルミ鉱石",
   "block.foundation.venus_copper_ore": "銅鉱石",
   "block.foundation.venus_crashed_probe": "墜落した宇宙探査機",
-  "block.foundation.venus_dungeon_bricks_1": "金星ダンジョンのレンガI",
-  "block.foundation.venus_dungeon_bricks_2": "金星ダンジョンのレンガII",
   "block.foundation.venus_galena_ore": "方鉛鉱",
   "block.foundation.venus_glowing_web_string": "クモの糸",
   "block.foundation.venus_hard_rock": "金星の硬い岩",
@@ -35,7 +32,6 @@
   "item.foundation.solar_module_2": "ソーラーアレイパネル",
   "item.foundation.thermal_fabric": "恒温性の繊維",
   "item.foundation.thin_solar_wafer": "ソーラーアレイウェファー",
-  "item.foundation.tier_3_dungeon_key": "レベル3 ダンジョンの鍵",
   "item.foundation.volcanic_pickaxe": "火山のツルハシ",
   "item.foundation.sulphuric_acid_bucket": "硫酸入りバケツ"
 }

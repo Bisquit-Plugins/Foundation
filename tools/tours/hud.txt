@@ -1,5 +1,5 @@
-# HUD: sensor glasses near ores in both modes, dungeon finder, telemetry on a display screen, lander warning and
-# velocity; then the last round's fixes: lander and spider queen legs, rover and flag in hand, vacuum glass.
+# HUD: sensor glasses near ores in both modes, telemetry on a display screen, lander warning and
+# velocity; then the last round's fixes: lander legs, rover and flag in hand, vacuum glass.
 guiscale 4
 server gamemode creative
 server gamerule advance_time false
@@ -29,10 +29,6 @@ press key.foundation.sensor_toggle
 server item replace entity @s armor.head with minecraft:air
 server fill 0 150 0 31 150 31 minecraft:smooth_stone
 server fill 0 151 0 31 166 31 minecraft:air
-server item replace entity @s weapon.mainhand with foundation:dungeon_finder
-wait 20
-shot dungeon_finder
-server item replace entity @s weapon.mainhand with minecraft:air
 server summon foundation:evolved_zombie 14.5 151 12.5 {UUID:[I;11,22,33,44],NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],CustomName:'"Telemetry Test"'}
 server setblock 13 151 8 foundation:telemetry_unit{Entity:[I;11,22,33,44]}
 server setblock 8 151 8 foundation:display_screen[facing=north]{Channel:4}
@@ -43,14 +39,10 @@ shot telemetry_screen
 server fill 0 151 0 31 166 31 minecraft:air
 server kill @e[type=!minecraft:player]
 server summon foundation:lander 8.5 152 9.5 {NoGravity:1b}
-server summon foundation:spider_queen 16 151 12 {NoAI:1b,PersistenceRequired:1b,Rotation:[200f,0f]}
 server tp @s 8.5 151 1.5 0 15
 hud off
 wait 20
-shot lander_queen
-server tp @s 13 153 4 30 25
-wait 10
-shot queen_close
+shot lander
 hud on
 server kill @e[type=!minecraft:player]
 server item replace entity @s weapon.mainhand with foundation:mars_rover

@@ -2,8 +2,6 @@ package host.bisquit.foundation.content.core.blocks
 
 import host.bisquit.foundation.core.registry.BlockEntry
 import host.bisquit.foundation.core.registry.Drops
-import host.bisquit.foundation.dungeon.DungeonSpawnerBlock
-import host.bisquit.foundation.dungeon.DungeonTier
 import host.bisquit.foundation.fixture.OxygenTorchBlock
 import host.bisquit.foundation.fixture.OxygenWallTorchBlock
 import host.bisquit.foundation.fluid.pipe.FluidPipeBlock
@@ -64,7 +62,6 @@ object CoreTechnical : GalacticraftBlocks("core_technical") {
     }.dropsNothing()
     val SPACE_STATION_BASE = spaceBlock("space_station_base", tab = null,
         blockItem = null) { Block(unbreakable().mapColor(MapColor.STONE).noOcclusion()) }.dropsNothing()
-    val BOSS_SPAWNER = spaceBlock("boss_spawner", tab = null, blockItem = null) { DungeonSpawnerBlock(DungeonTier.MOON) }.dropsNothing()
     val AIR_LOCK_SEAL = spaceBlock("air_lock_seal", tab = null, blockItem = null) {
         AirLockSealBlock(Properties.of().mapColor(MapColor.METAL).strength(1000f, 1000f).sound(BlockSoundSets.METAL).noOcclusion())
     }.dropsNothing()

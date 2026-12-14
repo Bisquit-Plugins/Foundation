@@ -6,17 +6,10 @@ import host.bisquit.foundation.admin.GearSaves
 import host.bisquit.foundation.admin.MinerCounts
 import host.bisquit.foundation.admin.test.AdminGameTests
 import host.bisquit.foundation.beam.*
-import host.bisquit.foundation.boss.Boss
-import host.bisquit.foundation.boss.BossFeature
-import host.bisquit.foundation.boss.BlazeBoss
-import host.bisquit.foundation.boss.SkeletonBoss
-import host.bisquit.foundation.boss.TntProjectile
 import host.bisquit.foundation.creature.*
 import host.bisquit.foundation.crafting.CraftingFeature
 import host.bisquit.foundation.crafting.UnlockedSchematics
 import host.bisquit.foundation.display.DisplayBlockEntity
-import host.bisquit.foundation.dungeon.DungeonChestBlockEntity
-import host.bisquit.foundation.dungeon.DungeonSpawnerBlockEntity
 import host.bisquit.foundation.energy.EnergyFeature
 import host.bisquit.foundation.fixture.FixtureFeature
 import host.bisquit.foundation.fixture.LightingPanelEntity
@@ -42,7 +35,6 @@ import host.bisquit.foundation.oxygen.AirLockFrameBlock
 import host.bisquit.foundation.refining.Terraformer
 import host.bisquit.foundation.mob.EvolvedCreeper
 import host.bisquit.foundation.mob.EvolvedEnderman
-import host.bisquit.foundation.mob.Juicer
 import host.bisquit.foundation.mob.test.loadTag
 import host.bisquit.foundation.mob.test.savedTag
 import host.bisquit.foundation.player.*
@@ -65,7 +57,6 @@ import host.bisquit.foundation.world.station.StationOrbit
 import host.bisquit.foundation.world.travel.*
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.core.UUIDUtil
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
@@ -90,7 +81,6 @@ import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.saveddata.SavedData
 import net.minecraft.world.level.storage.TagValueOutput
 import net.minecraft.world.level.material.Fluids
-import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.FluidStackTemplate
@@ -223,8 +213,6 @@ object PersistenceGameTests : GameTestGenerator {
                 entity.nextTarget()
             }
             is PowerPartBlockEntity -> entity.main = entity.blockPos.below()
-            is DungeonSpawnerBlockEntity -> { entity.setRoom(AABB(entity.blockPos).inflate(2.0)); entity.linkChest(entity.blockPos.east()) }
-            is DungeonChestBlockEntity -> entity.prepareLoot(1234567)
             is ParachestBlockEntity -> seedHold(entity.hold)
             is LightingPanelEntity -> { entity.color = 0x125678; entity.copyBase(Blocks.OAK_LOG.defaultBlockState()) }
             is MeteorBlockEntity -> entity.setHeat(321)
@@ -264,11 +252,6 @@ object PersistenceGameTests : GameTestGenerator {
         if (entity is LivingEntity) entity.health = entity.maxHealth / 2
         if (entity is Mob) entity.setPersistenceRequired()
         if (entity is Projectile) entity.owner = AdminGameTests.mockPlayer(helper)
-        if (entity is SkeletonBoss) {
-            AdminGameTests.mockPlayer(helper).startRiding(entity, true, true)
-            entity.aiStep()
-        }
-        if (entity is BlazeBoss) entity.aiStep()
         when (entity) {
             is RocketEntity -> {
                 val item = BuiltInRegistries.ITEM.filterIsInstance<RocketItem>().first { it.cargoOnly }
@@ -311,8 +294,6 @@ object PersistenceGameTests : GameTestGenerator {
                 entity.gear.setItem(1, stack("wolf_thermal_suit"))
                 entity.gear.setItem(2, stack("heavy_oxygen_tank").apply { damageValue = 71 })
             }
-            is Boss -> entity.linkSpawner(helper.absolutePos(BlockPos(4, 2, 4)))
-            is Juicer -> entity.hanging = true
             is EvolvedCreeper -> entity.isBaby = true
             is EvolvedEnderman -> entity.target = null
             is Flag -> {
@@ -326,7 +307,6 @@ object PersistenceGameTests : GameTestGenerator {
             is Grapple -> { entity.string = ItemStack(Items.STRING, 3); entity.pickup = 1 }
             is SmallAsteroid -> { entity.spinPitch = 1.25f; entity.spinYaw = 2.5f; entity.tickCount = 731 }
             is Meteor -> { entity.meteorSize = 7; entity.blastDivisor = 2; entity.leavesBlock = false }
-            is TntProjectile -> entity.launch(Vec3(1.0, 2.0, 3.0))
         }
         if (entity is LandingBalloons) { entity.setOnGround(true); repeat(2) { entity.tick() } }
         if (entity is EntryPod && entity.venus) entity.tick()
@@ -413,70 +393,6 @@ object PersistenceGameTests : GameTestGenerator {
         helper.assertTrue(rocket.cargo.getItem(7).count == 13 && rocket.fuel > 0, "Waiting must preserve cargo and fuel")
         helper.assertFalse(helper.level.hasChunkAt(address), "Retrying arrival must not synchronously load the target")
         ControllerDirectory.of(helper.level).remove(address.east(2))
-        helper.succeed()
-    }
-
-    @GameTest
-    @JvmStatic
-    fun dungeonRewardsWaitAndSurviveAnotherSave(helper: GameTestHelper) {
-        val pos = BlockPos(4, 2, 4)
-        helper.setBlock(pos, block("boss_spawner"))
-        val spawner = helper.getBlockEntity(pos, DungeonSpawnerBlockEntity::class.java)
-        spawner.setRoom(AABB(helper.absoluteVec(Vec3(6.0, 4.0, 6.0)), helper.absoluteVec(Vec3(8.0, 6.0, 8.0))))
-        val unloaded = BlockPos(2000000, 80, 2000000)
-        spawner.linkChest(unloaded)
-        val boss = requireNotNull(BossFeature.SKELETON.get().create(helper.level, EntitySpawnReason.LOAD))
-        val registries = helper.level.registryAccess()
-        val active = spawner.saveWithoutMetadata(registries).apply { store("Boss", UUIDUtil.CODEC, boss.uuid) }
-        spawner.loadTag(active, registries)
-        spawner.bossDefeated(boss, ItemStack(Items.DIAMOND, 7))
-        val saved = spawner.saveWithoutMetadata(registries)
-        helper.assertTrue(saved.contains("PendingTreasure") && !helper.level.hasChunkAt(unloaded),
-            "Victory must save pending treasure without loading its chest chunk")
-        val restored = DungeonSpawnerBlockEntity(helper.absolutePos(pos.east(7)), spawner.blockState)
-        restored.loadTag(saved, registries)
-        restored.setLevel(helper.level)
-        helper.assertTrue(saved == restored.saveWithoutMetadata(registries), "Pending treasure must survive another save")
-        val chestPos = BlockPos(9, 2, 4)
-        helper.setBlock(chestPos, block("tier_1_treasure_chest"))
-        restored.linkChest(helper.absolutePos(chestPos))
-        restored.serverTick()
-        val chest = helper.getBlockEntity(chestPos, DungeonChestBlockEntity::class.java)
-        helper.assertTrue((0 until chest.containerSize).any { chest.getItem(it).`is`(Items.DIAMOND) && chest.getItem(it).count == 7 },
-            "The restored pending reward must reach the loaded chest")
-        helper.assertFalse(restored.saveWithoutMetadata(registries).contains("PendingTreasure"), "Delivered treasure must not be delivered twice")
-        helper.succeed()
-    }
-
-    @GameTest
-    @JvmStatic
-    fun queenDistinguishesUnloadedMinionsFromDefeatedMinions(helper: GameTestHelper) {
-        val pos = BlockPos(7, 2, 7)
-        helper.setBlock(pos, block("venus_boss_spawner"))
-        val spawner = helper.getBlockEntity(pos, DungeonSpawnerBlockEntity::class.java)
-        spawner.setRoom(AABB(helper.absoluteVec(Vec3(5.0, 2.0, 5.0)), helper.absoluteVec(Vec3(10.0, 8.0, 10.0))))
-        val queen = requireNotNull(BossFeature.QUEEN.get().create(helper.level, EntitySpawnReason.LOAD))
-        queen.snapTo(helper.absoluteVec(Vec3(7.5, 3.0, 7.5)))
-        queen.linkSpawner(spawner.blockPos)
-        queen.hurt(queen.damageSources().generic(), 51f)
-        val children = List(6) { UUID.randomUUID() }
-        val child = children.first()
-        val saved = queen.savedTag().apply {
-            store("Children", UUIDUtil.CODEC.listOf(), children)
-            put("ChildPositions", CompoundTag().apply {
-                children.forEach { putLong(it.toString(), helper.absolutePos(BlockPos(9, 3, 9)).asLong()) }
-                putLong(child.toString(), BlockPos(2000000, 80, 2000000).asLong())
-            })
-        }
-        queen.loadTag(saved)
-        queen.tick()
-        helper.assertTrue(queen.shouldEvade, "An unloaded minion must keep the queen's fight phase")
-        val reloaded = queen.savedTag().apply {
-            getCompoundOrEmpty("ChildPositions").putLong(child.toString(), helper.absolutePos(BlockPos(9, 3, 9)).asLong())
-        }
-        queen.loadTag(reloaded)
-        queen.tick()
-        helper.assertFalse(queen.shouldEvade, "Missing minions in fully loaded entity chunks must not leave the queen stuck after restart")
         helper.succeed()
     }
 

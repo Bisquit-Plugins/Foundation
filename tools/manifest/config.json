@@ -1508,17 +1508,8 @@
       "default_expression": "1.0",
       "description": "Change this if you wish to balance the mod (if you have more powerful weapon mods).",
       "language_key": "gc.configgui.dungeon_boss_health_mod",
-      "decision": "ported",
-      "config_type": "SERVER",
-      "config_path": "boss.healthMultiplier",
-      "property": "bossHealthMultiplier",
-      "min": 0.01,
-      "max": 1000,
-      "target": {
-        "file": "src/main/kotlin/host/bisquit/foundation/admin/AdminRules.kt",
-        "symbol": "onEntityJoin"
-      },
-      "reason": "Wired to the existing rule with the legacy default."
+      "decision": "obsolete",
+      "reason": "Bosses were removed."
     },
     {
       "source": "ConfigManagerCore",

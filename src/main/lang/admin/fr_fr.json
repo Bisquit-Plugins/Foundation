@@ -1,7 +1,6 @@
 {
   "command.astrominer.count": "The Astro Miner count for player %s is %s ##NEEDS TRANSLATE##",
   "commands.dimensionteleport": "%s a été envoyé vers %s",
-  "config.foundation.boss.healthMultiplier": "Modificateur de santé du boss de donjon",
   "config.foundation.display.disableRocketParticles": "Désactiver les particules des fusées",
   "config.foundation.miner.maximumAstroMiners": "Monbre maxi d'astro-mineur par joueur",
   "config.foundation.oxygen.suffocationCooldown": "Récupération de suffocation",

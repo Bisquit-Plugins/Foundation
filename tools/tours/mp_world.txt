@@ -1,5 +1,5 @@
 # Dedicated server: an oxygen sealer and distributor sealing a glass room on the Moon with the survival HUD inside and
-# outside; on Mars a dust storm, the buggy, the boss spawner starting the creeper boss fight, dying and respawning;
+# outside; on Mars a dust storm, the buggy, dying and respawning;
 # then leaving and joining again.
 guiscale 4
 server gamemode creative
@@ -76,18 +76,6 @@ camera first
 hold key.sneak 5
 wait 20
 server kill @e[type=foundation:buggy]
-server setblock 16 201 24 foundation:mars_boss_spawner
-server tp @s 16.5 201 4.5 0 10
-wait 20
-server gamemode survival
-server tp @s 16.5 201 18.5 0 10
-wait 60
-state
-shot boss_spawned
-wait 60
-shot boss_fight
-server gamemode creative
-server kill @e[type=foundation:evolved_creeper_boss]
 wait 10
 server gamemode survival
 server kill @s

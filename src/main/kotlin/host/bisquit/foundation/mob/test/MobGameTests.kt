@@ -18,7 +18,6 @@ import net.minecraft.world.item.Items
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.material.Fluids
 import net.minecraft.world.level.storage.loot.LootTable
-import net.minecraft.world.phys.Vec3
 
 object MobGameTests {
     @GameTest(timeoutTicks = 100)
@@ -34,26 +33,6 @@ object MobGameTests {
             zombie.discard()
             helper.succeed()
         }
-    }
-
-    @GameTest
-    @JvmStatic
-    fun juicerApproachesJumpTarget(helper: GameTestHelper) {
-        val juicer = helper.spawn(MobEntities.JUICER.get(), 4, 3, 4)
-        juicer.isNoAi = true
-        juicer.setNoGravity(true)
-        val destination = helper.absolutePos(BlockPos(4, 6, 4))
-        val tag = juicer.savedTag()
-        tag.putLong("JumpTarget", destination.asLong())
-        juicer.loadTag(tag)
-        helper.assertTrue(juicer.hanging && juicer.falling, "A saved jump must restore the shared hanging/falling flag")
-        juicer.setPos(destination.x + 0.3, destination.y - 2.0, destination.z + 0.3)
-        juicer.deltaMovement = Vec3.ZERO
-        juicer.tick()
-        helper.assertTrue(abs(juicer.deltaMovement.x - 0.1) < 0.0001 && abs(juicer.deltaMovement.z - 0.1) < 0.0001,
-            "Juicer horizontal approach must halve the remaining distance")
-        juicer.discard()
-        helper.succeed()
     }
 
     private fun checkMob(helper: GameTestHelper, type: EntityType<out Monster>, health: Double, attack: Double) {

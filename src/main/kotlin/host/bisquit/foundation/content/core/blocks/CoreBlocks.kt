@@ -96,7 +96,6 @@ object CoreBlocks : GalacticraftBlocks("core_blocks") {
     val TIN_DECORATION_SLAB_1 = spaceBlock("tin_decoration_slab_1") { SlabBlock(rock(2f, 0f)) }.pickaxe(ToolLevel.STONE).slab()
     val TIN_DECORATION_SLAB_2 = spaceBlock("tin_decoration_slab_2") { SlabBlock(rock(2f, 0f)) }.pickaxe(ToolLevel.STONE).slab()
     val MARS_COBBLESTONE_SLAB = spaceBlock("mars_cobblestone_slab") { SlabBlock(rock(2f, 0f)) }.pickaxe(ToolLevel.STONE).slab()
-    val MARS_DUNGEON_BRICK_SLAB = spaceBlock("mars_dungeon_brick_slab") { SlabBlock(rock(2f, 0f)) }.pickaxe(ToolLevel.DIAMOND).slab()
     val STEEL_DECORATION_SLAB = spaceBlock("steel_decoration_slab") { SlabBlock(rock(2f, 0f)) }.pickaxe(ToolLevel.STONE).slab()
 
     val TIN_DECORATION_STAIRS_1 = spaceBlock("tin_decoration_stairs_1") { StairBlock(TIN_DECORATION_BLOCK_1.get().defaultBlockState(), rock(2f, 2f)) }
@@ -108,7 +107,6 @@ object CoreBlocks : GalacticraftBlocks("core_blocks") {
     val TIN_DECORATION_WALL_2 = spaceBlock("tin_decoration_wall_2") { WallBlock(rock(1.5f, 1.5f)) }.pickaxe(ToolLevel.STONE).wall()
     val TIN_DECORATION_LADDER = spaceBlock("tin_decoration_ladder") { ladderOf(TIN_DECORATION_BLOCK_1) }.pickaxe(ToolLevel.STONE).ladder()
     val MARS_COBBLESTONE_WALL = spaceBlock("mars_cobblestone_wall") { WallBlock(rock(1.5f, 1.5f)) }.pickaxe().wall()
-    val MARS_DUNGEON_BRICK_WALL = spaceBlock("mars_dungeon_brick_wall") { WallBlock(rock(1.5f, 1.5f)) }.shovel().wall()
 
     val VACUUM_GLASS = spaceBlock("vacuum_glass") { VacuumGlassBlock(vacuumGlass(0.3f, 1.8f)) }
     val CLEAR_VACUUM_GLASS = spaceBlock("clear_vacuum_glass") { VacuumGlassBlock(vacuumGlass(0.3f, 1.8f)) }

@@ -25,8 +25,6 @@
   "commands.houston.fail": "Command /houston is only available from space (or Creative Mode).",
   "commands.houston.noop": "Using command /houston on other players is only available to operators.",
   "commands.houston.success": "OK, stand by, %s, teleporting to Overworld home position.",
-  "config.foundation.boss.healthMultiplier": "Dungeon Boss Health Modifier",
-  "config.foundation.boss.healthMultiplier.tooltip": "Change this if you wish to balance the mod (if you have more powerful weapon mods).",
   "config.foundation.client.enableSpaceSuitHUD": "enable Space Suit HUD",
   "config.foundation.client.enableSpaceSuitHUD.tooltip": "Enable/Disable space suit HUD.",
   "config.foundation.client.oxygenIndicatorBottom": "Move Oxygen Indicator Down",

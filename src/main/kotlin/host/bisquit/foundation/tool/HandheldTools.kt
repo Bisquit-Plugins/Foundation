@@ -26,10 +26,16 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.properties.BlockStateProperties
 import net.minecraft.world.level.block.state.properties.ChestType
 import net.minecraft.world.level.block.state.properties.Property
+import net.minecraft.world.phys.Vec3
 import java.util.UUID
+import kotlin.math.atan2
 
 /** Shows ores, footprints, oxygen leaks and hidden mobs while worn; the armor itself comes from its properties. */
 class SensorGlassesItem(properties: Properties) : Item(properties)
+
+/** Heading of [target] in radians relative to the player's yaw, with zero pointing straight ahead. */
+fun bearing(position: Vec3, target: BlockPos, yaw: Float): Double =
+    atan2(-(target.x + 0.5 - position.x), target.z + 0.5 - position.z) - Math.toRadians(yaw.toDouble())
 
 class VolcanicPickaxeItem(properties: Properties) : Item(properties) {
     private val harvesting = mutableSetOf<UUID>()

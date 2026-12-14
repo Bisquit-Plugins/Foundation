@@ -7,7 +7,6 @@
   "commands.houston.fail": "/houston コマンドは宇宙空間orクリエイティブモードでのみ利用可能",
   "commands.houston.noop": "他プレイヤーに /houston コマンドを使用できるのはオペレータ(権限)のみです",
   "commands.houston.success": "OK、スタンバイ、 %s、 オーバーワールドのホーム地点にテレポートします。",
-  "config.foundation.boss.healthMultiplier": "Dungeon Boss Health Modifier",
   "config.foundation.display.disableRocketParticles": "Disable Rocket Particles",
   "config.foundation.miner.maximumAstroMiners": "Maximum number of Astro Miners per player",
   "config.foundation.oxygen.suffocationCooldown": "Suffocation Cooldown",

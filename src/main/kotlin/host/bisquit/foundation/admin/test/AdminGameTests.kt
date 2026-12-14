@@ -4,10 +4,8 @@ import com.mojang.authlib.GameProfile
 import com.mojang.brigadier.exceptions.CommandSyntaxException
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.admin.AdminConfig
-import host.bisquit.foundation.admin.AdminRules
 import host.bisquit.foundation.admin.GearSaves
 import host.bisquit.foundation.admin.MinerCounts
-import host.bisquit.foundation.boss.BossFeature
 import host.bisquit.foundation.core.test.CoreGameTests
 import host.bisquit.foundation.map.CelestialMap
 import host.bisquit.foundation.miner.MinerOwners
@@ -41,7 +39,6 @@ import net.minecraft.server.network.ServerGamePacketListenerImpl
 import net.minecraft.server.permissions.LevelBasedPermissionSet
 import net.minecraft.server.permissions.PermissionSet
 import net.minecraft.world.entity.Entity
-import net.minecraft.world.entity.EntitySpawnReason
 import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.GameType
@@ -50,7 +47,6 @@ import net.minecraft.world.level.storage.LevelData
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.common.command.CommandSourceSuggestionContext
-import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent
 import net.neoforged.neoforge.event.entity.player.PlayerEvent
 import java.util.UUID
 
@@ -201,26 +197,6 @@ object AdminGameTests {
             AdminConfig.suffocationCooldown.set(cooldown)
             AdminConfig.meteorSpawnMultiplier.set(meteors)
             AdminConfig.rocketFuelFactor.set(fuel)
-        }
-        helper.succeed()
-    }
-
-    @GameTest
-    @JvmStatic
-    fun bossConfigScalesNewBossesOnce(helper: GameTestHelper) {
-        val previous = AdminConfig.bossHealthMultiplier.get()
-        val boss = requireNotNull(BossFeature.SKELETON.get().create(helper.level, EntitySpawnReason.TRIGGERED))
-        val original = boss.maxHealth
-        boss.snapTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5)))
-        try {
-            AdminConfig.bossHealthMultiplier.set(2.0)
-            helper.level.addFreshEntity(boss)
-            helper.assertTrue(boss.maxHealth == original * 2 && boss.health == boss.maxHealth, "Boss health must scale at spawn")
-            AdminRules.onEntityJoin(EntityJoinLevelEvent(boss, helper.level))
-            helper.assertTrue(boss.maxHealth == original * 2, "Rejoining must not scale a boss twice")
-        } finally {
-            boss.discard()
-            AdminConfig.bossHealthMultiplier.set(previous)
         }
         helper.succeed()
     }

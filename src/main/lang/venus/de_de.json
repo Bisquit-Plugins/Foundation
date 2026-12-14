@@ -1,12 +1,9 @@
 {
   "block.foundation.geothermal_generator": "Geothermal Generator",
   "block.foundation.lead_block": "Blei-Block",
-  "block.foundation.tier_3_treasure_chest": "Schatztruhe (Stufe 3)",
   "block.foundation.venus_aluminum_ore": "Aluminiumerz",
   "block.foundation.venus_copper_ore": "Kupfererz",
   "block.foundation.venus_crashed_probe": "Abgestürzte Probe",
-  "block.foundation.venus_dungeon_bricks_1": "Venus Dungeonziegel I",
-  "block.foundation.venus_dungeon_bricks_2": "Venus Dungeonziegel II",
   "block.foundation.venus_galena_ore": "Galena-Erz (Blei)",
   "block.foundation.venus_glowing_web_string": "Spinnweben-Faden",
   "block.foundation.venus_hard_rock": "Hartes Venusgestein",
@@ -28,7 +25,6 @@
   "item.foundation.radioisotope_core": "Radioisotopkern",
   "item.foundation.shield_controller": "Schild-Controller",
   "item.foundation.thermal_fabric": "Isothermes Gewebe",
-  "item.foundation.tier_3_dungeon_key": "Dungeonschlüssel (Stufe 3)",
   "item.foundation.volcanic_pickaxe": "Vulkanische Spitzhacke",
   "item.foundation.sulphuric_acid_bucket": "Schwefelsäureeimer"
 }

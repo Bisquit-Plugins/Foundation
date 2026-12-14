@@ -7,7 +7,6 @@
   "commands.houston.fail": "/houston指令只在太空或创造模式下生效。",
   "commands.houston.noop": "仅管理员有权对其他玩家使用/houston指令。",
   "commands.houston.success": "好的，%s同志，请不要移动，马上将你传送回地球的家中。",
-  "config.foundation.boss.healthMultiplier": "调整地牢BOSS生命值",
   "config.foundation.display.disableRocketParticles": "关闭火箭粒子效果",
   "config.foundation.miner.maximumAstroMiners": "玩家太空采矿机数量上限",
   "config.foundation.oxygen.suffocationCooldown": "窒息间隔",

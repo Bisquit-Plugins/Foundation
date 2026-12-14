@@ -25,16 +25,10 @@ object MoonBlocks : GalacticraftBlocks("moon_blocks") {
     val MOON_TURF = spaceBlock("moon_turf", moonSoil()).shovel()
     val MOON_SAPPHIRE_ORE = spaceBlock("moon_sapphire_ore") { DropExperienceBlock(UniformInt.of(3, 6), rock(3f, 3f)) }
         .pickaxe().drops(mineralDrop(foreignItem("lunar_sapphire")))
-    val MOON_DUNGEON_BRICK = spaceBlock("moon_dungeon_brick", rock(4f, 40f)).pickaxe(ToolLevel.DIAMOND)
 
     val MOON_ROCK_STAIRS = spaceBlock("moon_rock_stairs") { StairBlock(MOON_ROCK.get().defaultBlockState(), rock(1.5f, 1.5f)) }.pickaxe(ToolLevel.STONE).stairs()
-    val MOON_DUNGEON_BRICK_STAIRS = spaceBlock("moon_dungeon_brick_stairs") { StairBlock(MOON_DUNGEON_BRICK.get().defaultBlockState(), rock(4f, 4f)) }
-        .pickaxe(ToolLevel.DIAMOND).stairs()
     val MOON_ROCK_SLAB = spaceBlock("moon_rock_slab") { SlabBlock(rock(1.5f, 0f)) }.pickaxe(ToolLevel.STONE).slab()
-    val MOON_DUNGEON_BRICK_SLAB = spaceBlock("moon_dungeon_brick_slab") { SlabBlock(rock(1.5f, 0f)) }
-        .pickaxe(ToolLevel.DIAMOND).slab()
     val MOON_ROCK_WALL = spaceBlock("moon_rock_wall") { WallBlock(rock(1.5f, 1.5f)) }.pickaxe(ToolLevel.STONE).wall()
-    val MOON_DUNGEON_BRICK_WALL = spaceBlock("moon_dungeon_brick_wall") { WallBlock(rock(1.5f, 1.5f)) }.pickaxe(ToolLevel.DIAMOND).wall()
 
     val CHEESE_BLOCK = spaceBlock("cheese_block") {
         CheeseBlock(Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.5f).sound(BlockSoundSets.WOOL).pushReaction(PushReaction.POPPED))

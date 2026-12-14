@@ -1,5 +1,4 @@
 {
-  "has_dungeons": true,
   "kind": "moon",
   "parent": "foundation:overworld",
   "orbit": {
