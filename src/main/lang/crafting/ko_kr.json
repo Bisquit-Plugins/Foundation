@@ -8,9 +8,5 @@
   "gui.foundation.crafting.page.tier_2_rocket": "2티어 로켓",
   "gui.foundation.crafting.page.tier_2_rocket_gc": "2티어 로켓",
   "gui.foundation.crafting.page.tier_3_rocket_gc": "3티어 로켓",
-  "gui.foundation.crafting.schematic_slot.0": "새 설계도 슬롯.",
-  "gui.foundation.crafting.schematic_slot.1": "새 설계도는 행성이나",
-  "gui.foundation.crafting.schematic_slot.2": "달에 있는 던전을 클리어하면",
-  "gui.foundation.crafting.schematic_slot.3": "얻을 수 있습니다",
   "gui.foundation.crafting.unlock": "설계도 잠금해제"
 }

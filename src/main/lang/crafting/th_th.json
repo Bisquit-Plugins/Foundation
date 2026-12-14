@@ -8,9 +8,5 @@
   "gui.foundation.crafting.page.tier_2_rocket": "จรวด เทียร์ 2",
   "gui.foundation.crafting.page.tier_2_rocket_gc": "จรวด เทียร์ 2",
   "gui.foundation.crafting.page.tier_3_rocket_gc": "จรวด เทียร์ 3",
-  "gui.foundation.crafting.schematic_slot.0": "ช่องแผนผังใหม่",
-  "gui.foundation.crafting.schematic_slot.1": "คุณสามารถหาแผนผังใหม่",
-  "gui.foundation.crafting.schematic_slot.2": "จากการสู้บอสในดันเจี้ยน",
-  "gui.foundation.crafting.schematic_slot.3": "บนดาวเคราะห์หรือดวงจันทร์",
   "gui.foundation.crafting.unlock": "ปลดล็อคแผนผัง"
 }
