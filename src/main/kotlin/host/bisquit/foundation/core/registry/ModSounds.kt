@@ -25,8 +25,6 @@ object ModSounds {
     val PLAYER_CLOSEAIRLOCK: DeferredHolder<SoundEvent, SoundEvent> = sound("player.closeairlock")
     val ENTITY_OOH: DeferredHolder<SoundEvent, SoundEvent> = sound("entity.ooh")
     val ENTITY_OUCH: DeferredHolder<SoundEvent, SoundEvent> = sound("entity.ouch")
-    val ENTITY_BOSSLAUGH: DeferredHolder<SoundEvent, SoundEvent> = sound("entity.bosslaugh")
-    val ENTITY_BOSSDEATH: DeferredHolder<SoundEvent, SoundEvent> = sound("entity.bossdeath")
     val ENTITY_ASTROMINER: DeferredHolder<SoundEvent, SoundEvent> = sound("entity.astrominer")
     val AMBIENCE_SINGLEDRIP: DeferredHolder<SoundEvent, SoundEvent> = sound("ambience.singledrip")
     val AMBIENCE_SCARYSCAPE: DeferredHolder<SoundEvent, SoundEvent> = sound("ambience.scaryscape")
