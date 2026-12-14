@@ -80,7 +80,6 @@ class CargoMachine(pos: BlockPos, state: BlockState, val unloading: Boolean) :
         return if (target.cargo.isEmpty) CargoState.TARGET_EMPTY else CargoState.ACTIVE
     }
 
-    /** Also usable by abandoned-base generation to fill the cargo slots. */
     fun addCargo(stack: ItemStack, simulate: Boolean = false) = inventory.output(1..14, stack, simulate)
 
     fun statusText() = status(gui("status.active"), when (state) {

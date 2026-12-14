@@ -14,10 +14,6 @@
   "gui.foundation.crafting.page.tier_2_rocket": "レベル2 ロケット",
   "gui.foundation.crafting.page.tier_2_rocket_gc": "レベル2 ロケット",
   "gui.foundation.crafting.page.tier_3_rocket_gc": "レベル3 ロケット",
-  "gui.foundation.crafting.schematic_slot.0": "新しい設計図スロット。",
-  "gui.foundation.crafting.schematic_slot.1": "新しい設計図は惑星と",
-  "gui.foundation.crafting.schematic_slot.2": "衛星のダンジョンを攻略",
-  "gui.foundation.crafting.schematic_slot.3": "すれば見つかる",
   "gui.foundation.crafting.unlock": "設計図をアンロック",
   "gui.foundation.crafting.upgrades": "スロットが空です. アイテムを置いてください."
 }

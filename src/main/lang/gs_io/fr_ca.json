@@ -6,8 +6,5 @@
   "block.foundation.io_sulfur_ore": "Sulfur Ore",
   "block.foundation.io_volcanic_ore": "Volcanic Ore",
   "block.foundation.io_lava_geyser": "Io Lava Geyser",
-  "block.foundation.io_sulfur_geyser": "Io Sulfur Geyser",
-  "block.foundation.io_top": "Io Dungeon Top",
-  "block.foundation.io_floor": "Io Dungeon Floor",
-  "block.foundation.io_bricks": "Io Dungeon Brick"
+  "block.foundation.io_sulfur_geyser": "Io Sulfur Geyser"
 }

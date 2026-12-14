@@ -16,6 +16,4 @@ object CeresContent : ContentModule("gs_ceres") {
     val CERES_METEORICIRON_ORE = block("ceres_meteoriciron_ore") { SolarDropBlock(Properties.of().mapColor(MapColor.STONE).strength(3f,
         3f).sound(BlockSoundSets.STONE).requiresCorrectToolForDrops(), "foundation:raw_meteoric_iron", bonus = 1,
         fortune = true) }.drops(solarDrops).pickaxe(ToolLevel.IRON)
-    val CERES_BRICKS = block("ceres_bricks", Properties.of().mapColor(MapColor.STONE).strength(1f,
-        1f).sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.DIAMOND)
 }

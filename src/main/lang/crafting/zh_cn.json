@@ -14,10 +14,6 @@
   "gui.foundation.crafting.page.tier_2_rocket": "二阶火箭",
   "gui.foundation.crafting.page.tier_2_rocket_gc": "二阶火箭",
   "gui.foundation.crafting.page.tier_3_rocket_gc": "三阶火箭",
-  "gui.foundation.crafting.schematic_slot.0": "新工程设计图槽。你",
-  "gui.foundation.crafting.schematic_slot.1": "可以通过",
-  "gui.foundation.crafting.schematic_slot.2": "探索行星和卫星上的地牢",
-  "gui.foundation.crafting.schematic_slot.3": "来获取新的工程设计图",
   "gui.foundation.crafting.unlock": "解锁设计图",
   "gui.foundation.crafting.upgrades": "放入要安装模块的物品。"
 }

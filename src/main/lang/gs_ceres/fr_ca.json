@@ -2,6 +2,5 @@
   "block.foundation.ceres_grunt": "Ceres Surface Grunt",
   "block.foundation.ceres_subgrunt": "Ceres Subsurface Grunt",
   "block.foundation.ceres_dolomite_ore": "Dolomite Ore",
-  "block.foundation.ceres_meteoriciron_ore": "Meteoric Iron Ore",
-  "block.foundation.ceres_bricks": "Ceres Dungeon Brick"
+  "block.foundation.ceres_meteoriciron_ore": "Meteoric Iron Ore"
 }

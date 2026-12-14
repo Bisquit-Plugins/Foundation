@@ -198,9 +198,6 @@ object AdminConfig {
             "drops and spawning.  4 = more trees in hollow asteroids.  8 = start stranded in Asteroids.")
             .translation("config.foundation.difficulty.challengeFlags")
         .defineInRange("difficulty.challengeFlags", 15, 0, 15)
-    val enableDungeonsGeneration = common.comment("Enable/Disable Dungeons Generation on Planets/Moon (Global Config).")
-        .translation("config.foundation.worldgen.enableDungeonsGeneration")
-        .define("worldgen.enableDungeonsGeneration", true)
     val COMMON_SPEC: ModConfigSpec = common.build()
 
     fun challenge(flag: Int) = challengeMode.get() && challengeFlags.get() and flag != 0

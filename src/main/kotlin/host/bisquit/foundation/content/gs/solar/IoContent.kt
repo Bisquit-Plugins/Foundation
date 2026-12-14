@@ -26,10 +26,4 @@ object IoContent : ContentModule("gs_io") {
         3f).sound(BlockSoundSets.STONE).requiresCorrectToolForDrops(), GeyserKind.IO_LAVA) }.pickaxe(ToolLevel.IRON)
     val IO_SULFUR_GEYSER = block("io_sulfur_geyser") { GeyserBlock(Properties.of().mapColor(MapColor.STONE).strength(3f,
         3f).sound(BlockSoundSets.STONE).requiresCorrectToolForDrops(), GeyserKind.IO_SULFUR) }.pickaxe(ToolLevel.IRON)
-    val IO_TOP = block("io_top", Properties.of().mapColor(MapColor.STONE).strength(3f,
-        3f).sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
-    val IO_FLOOR = block("io_floor", Properties.of().mapColor(MapColor.STONE).strength(3f,
-        3f).sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
-    val IO_BRICKS = block("io_bricks", Properties.of().mapColor(MapColor.STONE).strength(1f,
-        1f).sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.DIAMOND)
 }

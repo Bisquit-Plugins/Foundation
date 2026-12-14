@@ -14,10 +14,6 @@
   "gui.foundation.crafting.page.tier_2_rocket": "Ракета 2-го рівня",
   "gui.foundation.crafting.page.tier_2_rocket_gc": "Ракета 2-го рівня",
   "gui.foundation.crafting.page.tier_3_rocket_gc": "Ракета 3-го рівня",
-  "gui.foundation.crafting.schematic_slot.0": "Слот для нової схеми. ви",
-  "gui.foundation.crafting.schematic_slot.1": "можете знайти нові схеми",
-  "gui.foundation.crafting.schematic_slot.2": "в підземеллях",
-  "gui.foundation.crafting.schematic_slot.3": "на планетах і місяцях",
   "gui.foundation.crafting.unlock": "Розблокувати схему",
   "gui.foundation.crafting.upgrades": "Порожній слот. Покладіть предмет в слот."
 }

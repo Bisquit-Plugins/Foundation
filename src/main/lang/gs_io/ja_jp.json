@@ -6,8 +6,5 @@
   "block.foundation.io_sulfur_ore": "硫黄鉱石",
   "block.foundation.io_volcanic_ore": "火山鉱石",
   "block.foundation.io_lava_geyser": "イオの溶岩間欠泉",
-  "block.foundation.io_sulfur_geyser": "イオの硫黄間欠泉",
-  "block.foundation.io_top": "イオダンジョンの天井",
-  "block.foundation.io_floor": "イオダンジョンの床",
-  "block.foundation.io_bricks": "イオダンジョンのレンガ"
+  "block.foundation.io_sulfur_geyser": "イオの硫黄間欠泉"
 }
