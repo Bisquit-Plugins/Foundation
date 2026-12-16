@@ -13,7 +13,7 @@ internal object BeamDamage {
     val LASER = ResourceKey.create(Registries.DAMAGE_TYPE, Foundation.id("laser_turret"))
 
     fun generate(event: GatherDataEvent.Client) {
-        event.createProvider(::LaserDamageType)
+        event.addProvider(::LaserDamageType)
     }
 
     /** Unscaled damage with the exhaustion of ordinary contact damage. */

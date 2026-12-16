@@ -57,10 +57,11 @@ object DataGen {
 
     private fun gather(event: GatherDataEvent.Client) {
         existing = event.getResourceManager(PackType.CLIENT_RESOURCES)
-        event.createBlockAndItemTags(::BlockTags) { output, lookup, _ -> ItemTags(output, lookup) }
-        event.createProvider(::EntityTags)
-        event.createProvider(::Models)
-        event.createProvider(::ContentReport)
+        event.addProvider(::BlockTags)
+        event.addProvider(::ItemTags)
+        event.addProvider(::EntityTags)
+        event.addProvider(::Models)
+        event.addProvider(::ContentReport)
     }
 
     /** Lists every registered block and item per module in src/generated/content-report.json, for tools/validate_assets.py. */
@@ -88,7 +89,7 @@ object DataGen {
     }
 
     private class BlockTags(output: PackOutput, lookup: CompletableFuture<HolderLookup.Provider>) :
-        BlockTagsProvider(output, lookup, Foundation.ID) {
+        BlockTagsProvider(output, lookup) {
         override fun addTags(provider: HolderLookup.Provider) {
             Modules.all.flatMap { it.blocks }.forEach { entry -> entry.tags.forEach { tag(it).add(ResourceKey.create(Registries.BLOCK, entry.id)) } }
             ExtraTags.blocks.forEach { (key, ids) -> ids.forEach { tag(key).add(ResourceKey.create(Registries.BLOCK, it)) } }
@@ -96,7 +97,7 @@ object DataGen {
     }
 
     private class ItemTags(output: PackOutput, lookup: CompletableFuture<HolderLookup.Provider>) :
-        ItemTagsProvider(output, lookup, Foundation.ID) {
+        ItemTagsProvider(output, lookup) {
         override fun addTags(provider: HolderLookup.Provider) {
             Modules.all.forEach { module ->
                 module.blocks.forEach { entry -> if (entry.item != null) entry.itemTags.forEach { tag(it).add(ResourceKey.create(Registries.ITEM, entry.id)) } }
@@ -107,7 +108,7 @@ object DataGen {
     }
 
     private class EntityTags(output: PackOutput, lookup: CompletableFuture<HolderLookup.Provider>) :
-        EntityTypeTagsProvider(output, lookup, Foundation.ID) {
+        EntityTypeTagsProvider(output, lookup) {
         override fun addTags(provider: HolderLookup.Provider) {
             ExtraTags.entities.forEach { (key, ids) -> ids.forEach { tag(key).add(ResourceKey.create(Registries.ENTITY_TYPE, it)) } }
         }

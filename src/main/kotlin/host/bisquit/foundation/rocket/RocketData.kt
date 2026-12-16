@@ -12,7 +12,7 @@ import java.util.concurrent.CompletableFuture
 /** Launch particle definitions and the crash damage type. */
 object RocketData {
     fun gather(event: GatherDataEvent.Client) {
-        event.createProvider { output ->
+        event.addProvider { output ->
             Provider("Rocket particles") { cache ->
                 val particles = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "particles")
                 RocketFeature.particleNames.map { name ->
@@ -21,7 +21,7 @@ object RocketData {
                 }
             }
         }
-        event.createProvider { output ->
+        event.addProvider { output ->
             Provider("Rocket crash damage type") { cache ->
                 val types = output.createPathProvider(PackOutput.Target.DATA_PACK, "damage_type")
                 listOf(DataProvider.saveStable(cache, JsonObject().apply {

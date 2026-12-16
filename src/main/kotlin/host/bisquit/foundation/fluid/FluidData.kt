@@ -22,9 +22,9 @@ object FluidData {
     }
 
     fun gather(event: GatherDataEvent.Client) {
-        event.createProvider(::BucketModels)
-        event.createProvider(::FluidAtlas)
-        event.createProvider(::AcidDamageType)
+        event.addProvider(::BucketModels)
+        event.addProvider(::FluidAtlas)
+        event.addProvider(::AcidDamageType)
     }
 
     /** The client items of the buckets registered here: NeoForge's fluid container model, a bucket showing its fluid. */

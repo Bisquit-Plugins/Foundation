@@ -35,7 +35,7 @@ private val contributors: List<(BlockModelGenerators, ItemModelGenerators) -> Un
  * Runs the [contributors]. Every item they do not describe, and that has no hand-written `items/<id>.json`, gets a
  * client item showing the model `item/<id>`.
  */
-class Models(output: PackOutput) : ModelProvider(output, Foundation.ID) {
+class Models(output: PackOutput) : ModelProvider(output) {
 
     override fun registerModels(blockModels: BlockModelGenerators, itemModels: ItemModelGenerators) {
         val described = mutableSetOf<Item>()
