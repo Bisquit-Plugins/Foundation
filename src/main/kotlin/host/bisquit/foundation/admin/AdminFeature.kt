@@ -1,7 +1,5 @@
 package host.bisquit.foundation.admin
 
-import host.bisquit.foundation.admin.test.AdminGameTests
-import host.bisquit.foundation.admin.test.ConfigGameTests
 import host.bisquit.foundation.core.Feature
 import net.neoforged.bus.api.EventPriority
 import net.neoforged.bus.api.IEventBus
@@ -28,6 +26,4 @@ object AdminFeature : Feature {
         NeoForge.EVENT_BUS.addListener(AdminRules::onSpawns)
         NeoForge.EVENT_BUS.addListener(ChallengeStart::onLogin)
     }
-
-    override val gameTests = listOf(AdminGameTests::class.java, ConfigGameTests::class.java)
 }

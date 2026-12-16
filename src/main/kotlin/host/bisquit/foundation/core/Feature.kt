@@ -12,6 +12,4 @@ import net.neoforged.bus.api.IEventBus
  */
 interface Feature {
     fun register(modBus: IEventBus)
-
-    val gameTests: List<Class<*>> get() = emptyList()
 }

@@ -6,7 +6,6 @@ import host.bisquit.foundation.machine.compressor.Compressors
 import host.bisquit.foundation.machine.furnace.Furnaces
 import host.bisquit.foundation.machine.generator.Generators
 import host.bisquit.foundation.machine.storage.EnergyStorageMachines
-import host.bisquit.foundation.machine.test.MachineGameTests
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
@@ -24,6 +23,4 @@ object MachineFeature : Feature {
         modBus.addListener { event: RegisterCapabilitiesEvent -> families.forEach { it.registerCapabilities(event) } }
         if (FMLEnvironment.getDist().isClient) MachineClient.register(modBus)
     }
-
-    override val gameTests = listOf(MachineGameTests::class.java)
 }

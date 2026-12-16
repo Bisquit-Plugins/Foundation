@@ -6,16 +6,12 @@ import host.bisquit.foundation.core.datagen.ExtraTags
 import host.bisquit.foundation.fluid.client.FluidClient
 import host.bisquit.foundation.fluid.client.FluidStorageClient
 import host.bisquit.foundation.fluid.pipe.FluidPipes
-import host.bisquit.foundation.fluid.test.FluidGameTests
-import host.bisquit.foundation.fluid.test.FluidPipeGameTests
 import net.minecraft.tags.BlockTags
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent
 
 object FluidFeature : Feature {
-    override val gameTests = listOf(FluidGameTests::class.java, FluidPipeGameTests::class.java)
-
     override fun register(modBus: IEventBus) {
         SpaceFluids.register(modBus)
         FluidPipes.register(modBus)

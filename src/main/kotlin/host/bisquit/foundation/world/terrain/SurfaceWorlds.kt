@@ -2,8 +2,6 @@ package host.bisquit.foundation.world.terrain
 
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.Feature
-import host.bisquit.foundation.world.terrain.test.SurfaceTerrainTests
-import host.bisquit.foundation.world.test.WorldgenParityTests
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceKey
@@ -37,6 +35,4 @@ object SurfaceWorlds : Feature {
         listOf(generators, biomeSources, features).forEach { it.register(modBus) }
         modBus.addListener { event: NewDatapackRegistryEvent -> event.worldRegistry(TERRAIN, Terrain.CODEC) }
     }
-
-    override val gameTests = listOf(SurfaceTerrainTests::class.java, WorldgenParityTests::class.java)
 }

@@ -4,7 +4,6 @@ import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.content.core.blocks.CoreMachines
 import host.bisquit.foundation.core.Feature
 import host.bisquit.foundation.vehicle.client.VehicleClient
-import host.bisquit.foundation.vehicle.test.VehicleGameTests
 import net.minecraft.core.registries.Registries
 import net.minecraft.world.entity.MobCategory
 import net.minecraft.world.level.block.entity.BlockEntityType
@@ -52,6 +51,4 @@ object VehicleFeature : Feature {
         }
         if (FMLEnvironment.getDist().isClient) VehicleClient.register(modBus)
     }
-
-    override val gameTests = listOf(VehicleGameTests::class.java)
 }

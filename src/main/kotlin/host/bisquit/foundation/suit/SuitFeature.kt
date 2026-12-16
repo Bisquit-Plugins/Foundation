@@ -11,7 +11,6 @@ import host.bisquit.foundation.oxygen.environment
 import host.bisquit.foundation.player.GearSlot
 import host.bisquit.foundation.player.PlayerFeature
 import host.bisquit.foundation.suit.client.SuitClient
-import host.bisquit.foundation.suit.test.SuitGameTests
 import com.mojang.serialization.Codec
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
@@ -135,6 +134,4 @@ object SuitFeature : Feature {
         val protected = suitSlots.map(player::getItemBySlot).count { it.item is SpaceSuitItem && energy(it) > gj(5) && SuitModule.PROTECTION in modules(it) }
         event.newDamage *= 1f - protected * 0.1f
     }
-
-    override val gameTests = listOf(SuitGameTests::class.java)
 }

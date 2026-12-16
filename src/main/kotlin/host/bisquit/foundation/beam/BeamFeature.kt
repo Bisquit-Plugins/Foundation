@@ -2,7 +2,6 @@ package host.bisquit.foundation.beam
 
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.beam.client.BeamClient
-import host.bisquit.foundation.beam.test.BeamGameTests
 import host.bisquit.foundation.core.Feature
 import host.bisquit.foundation.power.PowerPartBlockEntity
 import net.minecraft.core.Direction
@@ -27,6 +26,4 @@ object BeamFeature : Feature {
         modBus.addListener(BeamDamage::generate)
         if (FMLEnvironment.getDist().isClient) BeamClient.register(modBus)
     }
-
-    override val gameTests = listOf(BeamGameTests::class.java)
 }

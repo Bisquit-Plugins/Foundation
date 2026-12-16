@@ -4,7 +4,6 @@ import host.bisquit.foundation.admin.AdminConfig
 import host.bisquit.foundation.core.Feature
 import host.bisquit.foundation.map.CelestialMap
 import host.bisquit.foundation.world.station.client.StationClient
-import host.bisquit.foundation.world.station.test.StationGameTests
 import host.bisquit.foundation.world.travel.Journeys
 import net.minecraft.ChatFormatting
 import net.minecraft.network.chat.Component
@@ -38,6 +37,4 @@ object Stations : Feature {
         NeoForge.EVENT_BUS.addListener { event: PlayerEvent.PlayerLoggedOutEvent -> StationBounds.forget(event) }
         if (FMLEnvironment.getDist().isClient) StationClient.register(modBus)
     }
-
-    override val gameTests = listOf(StationGameTests::class.java)
 }

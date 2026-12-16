@@ -1,6 +1,7 @@
 package host.bisquit.foundation.core.test
 
 import host.bisquit.foundation.Foundation
+import java.lang.annotation.ElementType
 import java.lang.reflect.InvocationTargetException
 import java.util.function.Consumer
 import net.minecraft.core.Holder
@@ -14,9 +15,10 @@ import net.minecraft.resources.ResourceKey
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Rotation
 import net.neoforged.bus.api.IEventBus
+import net.neoforged.fml.ModList
 import net.neoforged.neoforge.event.RegisterGameTestsEvent
-import net.neoforged.neoforge.gametest.GameTestHooks
 import net.neoforged.neoforge.registries.DeferredRegister
+import org.objectweb.asm.Type
 
 /**
  * Marks a `@JvmStatic` function `(GameTestHelper) -> Unit` of a registered test class as a game test, run in the
@@ -35,21 +37,21 @@ interface GameTestGenerator {
 }
 
 /**
- * Registers the [GameTest] functions and generated tests of the selected classes (see [GameTestSelection]) when game
- * tests are enabled. Every test runs through one test function that looks the test up by its instance id.
+ * Registers the [GameTest] functions and generated tests of the mod's test classes selected by [GameTestSelection].
+ * Test classes are found in the mod's scan data, so no other code refers to them and the jar can leave them out.
+ * Every test runs through one test function that looks the test up by its instance id.
  */
 object GameTests {
     private val tests = HashMap<Identifier, (GameTestHelper) -> Unit>()
     private val dispatch = ResourceKey.create(Registries.TEST_FUNCTION, Foundation.id("dispatch"))
 
-    fun register(modBus: IEventBus, classes: List<Class<*>>) {
-        if (!GameTestHooks.isGametestEnabled()) return
+    fun register(modBus: IEventBus) {
         val functions = DeferredRegister.create(Registries.TEST_FUNCTION, Foundation.ID)
         functions.register(dispatch.identifier().path) { -> Consumer<GameTestHelper> { helper -> tests.getValue(helper.testInfo.id())(helper) } }
         functions.register(modBus)
         modBus.addListener { event: RegisterGameTestsEvent ->
             val environments = HashMap<String, Holder<TestEnvironmentDefinition<*>>>()
-            classes.filter(GameTestSelection::accepts).flatMap(::cases).forEach { test ->
+            testClasses().filter(GameTestSelection::accepts).flatMap(::cases).forEach { test ->
                 val batch = test.batch.ifEmpty { "default" }
                 val environment = environments.getOrPut(batch) { event.registerEnvironment(Foundation.id(batch), TestEnvironmentDefinition.AllOf(listOf())) }
                 val id = Foundation.id(test.name)
@@ -61,6 +63,13 @@ object GameTests {
                 event.registerTest(id, FunctionGameTestInstance(dispatch, data))
             }
         }
+    }
+
+    private fun testClasses(): List<Class<*>> {
+        val scan = ModList.get().getModFileById(Foundation.ID).file.scanResult
+        val annotated = scan.getAnnotatedBy(GameTest::class.java, ElementType.METHOD).map { it.clazz() }.toList()
+        val generators = scan.classes.filter { Type.getType(GameTestGenerator::class.java) in it.interfaces() }.map { it.clazz() }
+        return (annotated + generators).map { it.className }.distinct().sorted().map { Class.forName(it) }
     }
 
     private fun cases(type: Class<*>): List<DynamicTest> = type.declaredMethods.mapNotNull { method ->

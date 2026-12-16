@@ -3,7 +3,6 @@ package host.bisquit.foundation.logistics
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.Feature
 import host.bisquit.foundation.logistics.client.LogisticsClient
-import host.bisquit.foundation.logistics.test.LogisticsTests
 import net.neoforged.bus.api.EventPriority
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.loading.FMLEnvironment
@@ -29,6 +28,4 @@ object LogisticsFeature : Feature {
         NeoForge.EVENT_BUS.addListener(EventPriority.NORMAL, AutomatedFlight::leaveAtmosphere)
         if (FMLEnvironment.getDist().isClient) LogisticsClient.register(modBus)
     }
-
-    override val gameTests = listOf(LogisticsTests::class.java)
 }

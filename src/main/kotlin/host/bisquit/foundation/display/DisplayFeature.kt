@@ -3,7 +3,6 @@ package host.bisquit.foundation.display
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.Feature
 import host.bisquit.foundation.display.client.DisplayClient
-import host.bisquit.foundation.display.test.DisplayGameTests
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.world.level.block.entity.BlockEntityType
@@ -22,6 +21,4 @@ object DisplayFeature : Feature {
         modBus.addListener(DisplayNetwork::register)
         if (FMLEnvironment.getDist().isClient) DisplayClient.register(modBus)
     }
-
-    override val gameTests = listOf(DisplayGameTests::class.java)
 }

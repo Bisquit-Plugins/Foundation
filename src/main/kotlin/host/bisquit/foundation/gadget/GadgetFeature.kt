@@ -5,7 +5,6 @@ import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.Feature
 import host.bisquit.foundation.core.datagen.ExtraTags
 import host.bisquit.foundation.gadget.client.GadgetClient
-import host.bisquit.foundation.gadget.test.GadgetGameTests
 import net.minecraft.core.registries.Registries
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.world.entity.MobCategory
@@ -52,6 +51,4 @@ object GadgetFeature : Feature {
         NeoForge.EVENT_BUS.addListener(AsteroidSpawning::onTick)
         if (FMLEnvironment.getDist().isClient) GadgetClient.register(modBus)
     }
-
-    override val gameTests = listOf(GadgetGameTests::class.java)
 }

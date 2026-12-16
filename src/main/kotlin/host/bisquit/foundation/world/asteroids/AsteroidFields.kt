@@ -2,7 +2,6 @@ package host.bisquit.foundation.world.asteroids
 
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.Feature
-import host.bisquit.foundation.world.asteroids.test.AsteroidFieldTests
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceKey
@@ -20,6 +19,4 @@ object AsteroidFields : Feature {
         generators.register(modBus)
         modBus.addListener { event: NewDatapackRegistryEvent -> event.worldRegistry(FIELDS, AsteroidField.CODEC) }
     }
-
-    override val gameTests: List<Class<*>> get() = listOf(AsteroidFieldTests::class.java)
 }

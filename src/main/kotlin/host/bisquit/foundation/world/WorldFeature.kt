@@ -17,6 +17,4 @@ object WorldFeature : Feature {
     private val parts = listOf(WorldEngine, ExoWorlds, SurfaceWorlds, AsteroidFields, Settlements, Travel, Stations, Physics, Spawning, ZeroG)
 
     override fun register(modBus: IEventBus) = parts.forEach { it.register(modBus) }
-
-    override val gameTests: List<Class<*>> get() = parts.flatMap { it.gameTests }
 }

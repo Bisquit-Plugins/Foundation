@@ -4,7 +4,6 @@ import com.mojang.serialization.Codec
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.Feature
 import host.bisquit.foundation.world.travel.client.TravelClient
-import host.bisquit.foundation.world.travel.test.TravelGameTests
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
@@ -89,6 +88,4 @@ object Travel : Feature {
         NeoForge.EVENT_BUS.addListener(Respawns::onPlayerTick)
         if (FMLEnvironment.getDist().isClient) TravelClient.register(modBus)
     }
-
-    override val gameTests = listOf(TravelGameTests::class.java)
 }

@@ -4,7 +4,6 @@ import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.content.Modules
 import host.bisquit.foundation.core.Feature
 import host.bisquit.foundation.creature.client.CreatureClient
-import host.bisquit.foundation.creature.test.CreatureGameTests
 import net.minecraft.core.registries.Registries
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.InteractionResult
@@ -53,8 +52,6 @@ object CreatureFeature : Feature {
         NeoForge.EVENT_BUS.addListener(::convertWolf)
         if (FMLEnvironment.getDist().isClient) CreatureClient.register(modBus)
     }
-
-    override val gameTests = listOf(CreatureGameTests::class.java)
 
     private fun convertWolf(event: PlayerInteractEvent.EntityInteract) {
         val wolf = event.target as? Wolf ?: return

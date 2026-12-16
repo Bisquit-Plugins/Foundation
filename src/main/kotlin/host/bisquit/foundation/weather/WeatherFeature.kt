@@ -3,7 +3,6 @@ package host.bisquit.foundation.weather
 import host.bisquit.foundation.core.Feature
 import host.bisquit.foundation.space.celestialBody
 import host.bisquit.foundation.weather.client.ClientWeather
-import host.bisquit.foundation.weather.test.WeatherGameTests
 import host.bisquit.foundation.world.spawning.Meteor
 import host.bisquit.foundation.world.spawning.Spawning
 import net.minecraft.core.BlockPos
@@ -30,8 +29,6 @@ import java.util.WeakHashMap
 
 object WeatherFeature : Feature {
     private val lastCycle = WeakHashMap<ServerLevel, Boolean>()
-
-    override val gameTests = listOf(WeatherGameTests::class.java)
 
     override fun register(modBus: IEventBus) {
         ModLoadingContext.get().activeContainer.registerConfig(ModConfig.Type.SYNCED, WeatherConfig.SPEC, "foundation-weather-server.toml")

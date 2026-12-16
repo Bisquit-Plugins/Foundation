@@ -3,7 +3,6 @@ package host.bisquit.foundation.world.physics
 import com.mojang.serialization.Codec
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.Feature
-import host.bisquit.foundation.world.physics.test.GravityGameTests
 import net.minecraft.network.codec.ByteBufCodecs
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.attachment.AttachmentType
@@ -28,6 +27,4 @@ object Physics : Feature {
         NeoForge.EVENT_BUS.addListener(GravityEvents::onFall)
         NeoForge.EVENT_BUS.addListener(GravityCommand::register)
     }
-
-    override val gameTests = listOf(GravityGameTests::class.java)
 }

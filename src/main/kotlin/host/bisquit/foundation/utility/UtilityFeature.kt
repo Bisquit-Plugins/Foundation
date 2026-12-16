@@ -4,7 +4,6 @@ import com.mojang.serialization.Codec
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.Feature
 import host.bisquit.foundation.utility.client.UtilityClient
-import host.bisquit.foundation.utility.test.UtilityGameTests
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.world.level.Level
 import net.neoforged.bus.api.IEventBus
@@ -51,6 +50,4 @@ object UtilityFeature : Feature {
         NeoForge.EVENT_BUS.addListener(TelemetryLinks::onGearChanged)
         if (FMLEnvironment.getDist().isClient) UtilityClient.register(modBus)
     }
-
-    override val gameTests = listOf(UtilityGameTests::class.java)
 }

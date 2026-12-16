@@ -1,19 +1,16 @@
 package host.bisquit.foundation
 
 import host.bisquit.foundation.compat.jei.JeiRecipes
-import host.bisquit.foundation.compat.jei.RecipeCoverageGameTests
 import host.bisquit.foundation.content.Modules
 import host.bisquit.foundation.core.Features
 import host.bisquit.foundation.core.datagen.DataGen
 import host.bisquit.foundation.core.registry.CreativeTabs
 import host.bisquit.foundation.core.registry.ModSounds
-import host.bisquit.foundation.core.test.CoreGameTests
 import host.bisquit.foundation.core.test.GameTests
-import host.bisquit.foundation.core.test.GapsGameTests
-import host.bisquit.foundation.core.test.PersistenceGameTests
 import net.minecraft.resources.Identifier
 import net.neoforged.fml.common.Mod
 import net.neoforged.fml.loading.FMLEnvironment
+import net.neoforged.neoforge.gametest.GameTestHooks
 import org.apache.logging.log4j.LogManager
 import org.apache.logging.log4j.Logger
 import thedarkcolour.kotlinforforge.neoforge.forge.MOD_BUS
@@ -30,11 +27,7 @@ object Foundation {
         Features.all.forEach { it.register(MOD_BUS) }
         JeiRecipes.register()
         if (FMLEnvironment.getDist().isClient) DataGen.register(MOD_BUS)
-        GameTests.register(
-            MOD_BUS,
-            listOf(CoreGameTests::class.java, GapsGameTests::class.java, PersistenceGameTests::class.java, RecipeCoverageGameTests::class.java) +
-                Modules.gameTests + Features.all.flatMap { it.gameTests },
-        )
+        if (GameTestHooks.isGametestEnabled()) GameTests.register(MOD_BUS)
     }
 
     fun id(path: String): Identifier = Identifier.fromNamespaceAndPath(ID, path)

@@ -3,8 +3,6 @@ package host.bisquit.foundation.player
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.Feature
 import host.bisquit.foundation.player.client.GearClient
-import host.bisquit.foundation.player.test.GearGameTests
-import host.bisquit.foundation.player.test.GearRenderGameTests
 import net.minecraft.core.registries.Registries
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.flag.FeatureFlags
@@ -44,6 +42,4 @@ object PlayerFeature : Feature {
         NeoForge.EVENT_BUS.addListener(PlayerGear::onDimensionChange)
         if (FMLEnvironment.getDist().isClient) GearClient.register(modBus)
     }
-
-    override val gameTests = listOf(GearGameTests::class.java, GearRenderGameTests::class.java)
 }

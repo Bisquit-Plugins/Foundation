@@ -3,7 +3,6 @@ package host.bisquit.foundation.world.settlement
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.Feature
 import host.bisquit.foundation.world.settlement.client.SettlementClient
-import host.bisquit.foundation.world.settlement.test.SettlementTests
 import net.minecraft.core.registries.Registries
 import net.minecraft.world.flag.FeatureFlags
 import net.minecraft.world.inventory.MenuType
@@ -45,6 +44,4 @@ object Settlements : Feature {
         entities.register(modBus)
         if (FMLEnvironment.getDist().isClient) SettlementClient.register(modBus)
     }
-
-    override val gameTests = listOf(SettlementTests::class.java)
 }

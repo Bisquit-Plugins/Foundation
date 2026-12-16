@@ -4,8 +4,6 @@ import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.Feature
 import host.bisquit.foundation.machine.MachineTank
 import host.bisquit.foundation.oxygen.client.OxygenClient
-import host.bisquit.foundation.oxygen.test.BreathabilityGameTests
-import host.bisquit.foundation.oxygen.test.OxygenMachineGameTests
 import net.minecraft.core.registries.Registries
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.Level
@@ -51,6 +49,4 @@ object OxygenFeature : Feature {
         NeoForge.EVENT_BUS.addListener { event: ChunkEvent.Unload -> RoomSealing.chunkChanged(event.level, event.chunk.pos) }
         if (FMLEnvironment.getDist().isClient) OxygenClient.register(modBus)
     }
-
-    override val gameTests = listOf(BreathabilityGameTests::class.java, OxygenMachineGameTests::class.java)
 }

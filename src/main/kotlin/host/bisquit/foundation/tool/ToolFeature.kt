@@ -6,7 +6,6 @@ import host.bisquit.foundation.core.Feature
 import host.bisquit.foundation.core.datagen.ExtraTags
 import host.bisquit.foundation.tool.client.ToolClient
 import host.bisquit.foundation.tool.client.ToolClientConfig
-import host.bisquit.foundation.tool.test.ToolGameTests
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.Identifier
@@ -48,6 +47,4 @@ object ToolFeature : Feature {
             ToolClient.register(modBus)
         }
     }
-
-    override val gameTests = listOf(ToolGameTests::class.java)
 }

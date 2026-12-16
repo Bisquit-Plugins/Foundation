@@ -6,7 +6,6 @@ import host.bisquit.foundation.core.Feature
 import host.bisquit.foundation.sky.SideSun
 import host.bisquit.foundation.space.celestialBody
 import host.bisquit.foundation.world.spawning.client.MeteorClient
-import host.bisquit.foundation.world.spawning.test.SpawningGameTests
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.Registries
@@ -38,8 +37,6 @@ object Spawning : Feature {
         EntityType.Builder.of(::Meteor, MobCategory.MISC).sized(1f, 1f).fireImmune()
             .clientTrackingRange(16).updateInterval(1).build(ResourceKey.create(Registries.ENTITY_TYPE, Foundation.id("meteor")))
     }
-
-    override val gameTests = listOf(SpawningGameTests::class.java)
 
     override fun register(modBus: IEventBus) {
         entities.register(modBus)

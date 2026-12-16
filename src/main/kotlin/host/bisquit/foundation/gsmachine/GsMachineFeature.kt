@@ -3,8 +3,6 @@ package host.bisquit.foundation.gsmachine
 import host.bisquit.foundation.core.Feature
 import host.bisquit.foundation.core.datagen.ExtraTags
 import host.bisquit.foundation.gsmachine.client.GsMachineClient
-import host.bisquit.foundation.gsmachine.test.GsFluidGameTests
-import host.bisquit.foundation.gsmachine.test.GsMachineGameTests
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.Identifier
 import net.minecraft.tags.TagKey
@@ -14,7 +12,6 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
 import net.neoforged.neoforge.common.NeoForge
 
 object GsMachineFeature : Feature {
-    override val gameTests = listOf(GsMachineGameTests::class.java, GsFluidGameTests::class.java)
     private val families = listOf(GsRecipes, GsProcessing, GsUtility, GsAreas, GsHydroponics, GsModification, GsFluidRecipes, GsFluidMachines)
 
     override fun register(modBus: IEventBus) {

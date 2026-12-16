@@ -3,7 +3,6 @@ package host.bisquit.foundation.cutscene
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.Feature
 import host.bisquit.foundation.cutscene.client.CutsceneClient
-import host.bisquit.foundation.cutscene.test.CutsceneGameTests
 import io.netty.buffer.ByteBuf
 import net.minecraft.commands.CommandPermissionLevels
 import net.minecraft.commands.CommandSourceStack
@@ -63,8 +62,6 @@ object CutsceneFeature : Feature {
     private class Viewing(val until: Int, val floated: Boolean)
 
     private val viewers = mutableMapOf<UUID, Viewing>()
-
-    override val gameTests = listOf(CutsceneGameTests::class.java)
 
     override fun register(modBus: IEventBus) {
         if (FMLEnvironment.getDist().isClient) CutsceneClient.register(modBus)

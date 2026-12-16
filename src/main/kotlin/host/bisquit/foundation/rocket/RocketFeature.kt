@@ -3,7 +3,6 @@ package host.bisquit.foundation.rocket
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.Feature
 import host.bisquit.foundation.rocket.client.RocketClient
-import host.bisquit.foundation.rocket.test.RocketGameTests
 import net.minecraft.core.particles.SimpleParticleType
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
@@ -89,6 +88,4 @@ object RocketFeature : Feature {
         val rocket = event.entity.vehicle as? RocketEntity ?: return
         if (rocket.phase == RocketEntity.Phase.EXITED) event.isCanceled = true
     }
-
-    override val gameTests = listOf(RocketGameTests::class.java)
 }

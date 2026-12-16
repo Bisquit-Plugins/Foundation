@@ -157,6 +157,8 @@ tasks.jar {
     val processed = layout.buildDirectory.dir("resources/main").get().asFile
     eachFile { if (' ' in name || file.startsWith(processed) && generated.resolve(path).isFile) exclude() }
     from(generated) { exclude(".cache/**") }
+    // Game tests run from the development classpath only (tools/check.sh), so the jar leaves them and their structure out
+    exclude("host/bisquit/foundation/**/test/**", "data/foundation/structure/empty.nbt")
 }
 
 tasks.processResources {

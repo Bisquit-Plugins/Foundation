@@ -3,7 +3,6 @@ package host.bisquit.foundation.miner
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.Feature
 import host.bisquit.foundation.miner.client.MinerClient
-import host.bisquit.foundation.miner.test.MinerGameTests
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceKey
 import net.minecraft.world.entity.EntityType
@@ -42,6 +41,4 @@ object MinerFeature : Feature {
         NeoForge.EVENT_BUS.addListener(MinerOwners::logout)
         if (FMLEnvironment.getDist().isClient) MinerClient.register(modBus)
     }
-
-    override val gameTests = listOf(MinerGameTests::class.java)
 }

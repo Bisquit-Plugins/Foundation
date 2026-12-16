@@ -2,7 +2,6 @@ package host.bisquit.foundation.energy
 
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.Feature
-import host.bisquit.foundation.energy.test.EnergyGameTests
 import host.bisquit.foundation.energy.wire.WireBlock
 import host.bisquit.foundation.energy.wire.WireGrid
 import net.minecraft.core.registries.BuiltInRegistries
@@ -46,6 +45,4 @@ object EnergyFeature : Feature {
             event.registerItem(Capabilities.Energy.ITEM, { _, _ -> battery.storage }, battery)
         }
     }
-
-    override val gameTests = listOf(EnergyGameTests::class.java)
 }

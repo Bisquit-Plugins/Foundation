@@ -3,7 +3,6 @@ package host.bisquit.foundation.world.zerog
 import host.bisquit.foundation.admin.AdminConfig
 import host.bisquit.foundation.core.Feature
 import host.bisquit.foundation.world.zerog.client.ZeroGClient
-import host.bisquit.foundation.world.zerog.test.ZeroGGameTests
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.common.NeoForge
@@ -22,6 +21,4 @@ object ZeroG : Feature {
         val player = event.entity
         if (!AdminConfig.hardMode.get() && !player.onGround() && player.weightless != null && event.originalSpeed < 5f) event.newSpeed = event.originalSpeed * 5f
     }
-
-    override val gameTests = listOf(ZeroGGameTests::class.java)
 }

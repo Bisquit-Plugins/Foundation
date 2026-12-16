@@ -2,7 +2,6 @@ package host.bisquit.foundation.race
 
 import host.bisquit.foundation.core.Feature
 import host.bisquit.foundation.race.client.RaceClient
-import host.bisquit.foundation.race.test.RaceGameTests
 import net.minecraft.commands.Commands
 import net.minecraft.network.chat.Component
 import net.neoforged.bus.api.IEventBus
@@ -35,6 +34,4 @@ object RaceFeature : Feature {
         })
         event.dispatcher.register(Commands.literal("joinrace").executes(command.command).redirect(command))
     }
-
-    override val gameTests = listOf(RaceGameTests::class.java)
 }

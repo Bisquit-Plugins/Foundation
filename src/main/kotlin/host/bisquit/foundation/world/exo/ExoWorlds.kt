@@ -2,15 +2,12 @@ package host.bisquit.foundation.world.exo
 
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.Feature
-import host.bisquit.foundation.world.exo.test.ExoTerrainGameTests
-import host.bisquit.foundation.world.exo.test.ExoVegetationGameTests
 import net.minecraft.core.registries.Registries
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.registries.DeferredRegister
 
 /** The exoplanet dimensions (Proxima b, Barnarda C and C1, Tau Ceti f) and their trees and other vegetation features. */
 object ExoWorlds : Feature {
-    override val gameTests: List<Class<*>> get() = listOf(ExoTerrainGameTests::class.java, ExoVegetationGameTests::class.java)
     private val features = DeferredRegister.create(Registries.FEATURE_TYPE, Foundation.ID)
 
     internal val forest = MatrixTreeFeature(TreeMatrices.FOREST, "barnarda_c_test_log", "barnarda_c_leaves", barnardaSoil)

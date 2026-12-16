@@ -3,7 +3,6 @@ package host.bisquit.foundation.crafting
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.Feature
 import host.bisquit.foundation.crafting.client.CraftingClient
-import host.bisquit.foundation.crafting.test.CraftingGameTests
 import net.minecraft.core.registries.Registries
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.loading.FMLEnvironment
@@ -47,6 +46,4 @@ object CraftingFeature : Feature {
         NeoForge.EVENT_BUS.addListener(UnlockedSchematics::onDimensionChange)
         if (FMLEnvironment.getDist().isClient) CraftingClient.register(modBus)
     }
-
-    override val gameTests = listOf(CraftingGameTests::class.java)
 }

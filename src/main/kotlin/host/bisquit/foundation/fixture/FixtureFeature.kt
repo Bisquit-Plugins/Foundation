@@ -4,7 +4,6 @@ import com.mojang.serialization.Codec
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.Feature
 import host.bisquit.foundation.fixture.client.FixtureClient
-import host.bisquit.foundation.fixture.test.FixtureGameTests
 import host.bisquit.foundation.fluid.pipe.FluidPipes
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
@@ -22,7 +21,6 @@ object FixtureFeature : Feature {
     private val attachments = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, Foundation.ID)
     val panelBases = attachments.register("lighting_panel_bases") { -> AttachmentType.builder { -> emptyMap<String,
         BlockState>() }.serialize(Codec.unboundedMap(Codec.STRING, BlockState.CODEC).fieldOf("bases")).copyOnDeath().build() }
-    override val gameTests = listOf(FixtureGameTests::class.java)
     override fun register(modBus: IEventBus) {
         FixtureEntities.register(modBus)
         FixtureParticles.register(modBus)

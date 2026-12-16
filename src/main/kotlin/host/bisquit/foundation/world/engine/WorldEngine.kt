@@ -31,6 +31,4 @@ object WorldEngine : Feature {
         features.register(modBus)
         modBus.addListener { event: NewDatapackRegistryEvent -> event.worldRegistry(PLANETS, Planet.CODEC) }
     }
-
-    override val gameTests: List<Class<*>> get() = listOf(WorldEngineGameTests::class.java)
 }

@@ -4,7 +4,6 @@ import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.content.ContentTags
 import host.bisquit.foundation.core.Feature
 import host.bisquit.foundation.core.datagen.ExtraTags
-import host.bisquit.foundation.recipe.test.RecipeGameTests
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.Identifier
 import net.minecraft.tags.TagKey
@@ -14,7 +13,6 @@ import net.neoforged.neoforge.registries.DeferredRegister
 object RecipeFeature : Feature {
     private val serializers = DeferredRegister.create(Registries.RECIPE_SERIALIZER, Foundation.ID)
     val OXYGEN_REFILL = serializers.register("oxygen_refill") { -> OxygenRefillRecipe.SERIALIZER }
-    override val gameTests = listOf(RecipeGameTests::class.java)
 
     override fun register(modBus: IEventBus) {
         serializers.register(modBus)

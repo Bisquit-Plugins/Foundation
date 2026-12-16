@@ -7,7 +7,6 @@ import host.bisquit.foundation.oxygen.Breathability
 import host.bisquit.foundation.oxygen.environment
 import host.bisquit.foundation.space.Environment
 import host.bisquit.foundation.survival.client.SurvivalHud
-import host.bisquit.foundation.survival.test.SurvivalGameTests
 import com.mojang.serialization.Codec
 import net.minecraft.core.component.DataComponentType
 import net.minecraft.core.registries.Registries
@@ -101,8 +100,6 @@ object SurvivalFeature : Feature {
             player.setData(state, after)
         }
     }
-
-    override val gameTests = listOf(SurvivalGameTests::class.java)
 }
 
 /**
